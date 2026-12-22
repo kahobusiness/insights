@@ -8,7 +8,7 @@ export const metadata = {
 
 # 09: RAG: Attaching Traceable Knowledge to Models
 
-![A RAG grounding flow connecting external documents, retrieval and reranking, a model, and an answer with citations](/llm-first-principles/09-rag/cover.png)
+![A RAG grounding flow connecting external documents, retrieval and reranking, a model, and an answer with citations](/llm-first-principles/09-rag/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -45,7 +45,7 @@ This sentence explains both the value and the limits of RAG.
 
 ## 1. RAG Solves Missing Evidence, Not Missing Fluency
 
-![RAG anchors retrieved evidence to the answer path instead of merely improving model fluency](/llm-first-principles/09-rag/missing-evidence.png)
+![RAG anchors retrieved evidence to the answer path instead of merely improving model fluency](/llm-first-principles/09-rag/missing-evidence.webp)
 
 Many people first understand RAG as:
 
@@ -131,7 +131,7 @@ RAG connects the two instead of asking one to replace the other.
 
 ## 2. Why Not Train the Knowledge Into the Model?
 
-![Retraining model parameters is contrasted with updating an external knowledge base and retrieving evidence into context](/llm-first-principles/09-rag/retrain-vs-rag.png)
+![Retraining model parameters is contrasted with updating an external knowledge base and retrieving evidence into context](/llm-first-principles/09-rag/retrain-vs-rag.webp)
 
 If the model lacks knowledge, why not just train it again?
 
@@ -230,7 +230,7 @@ That is why many AI products start with RAG instead of training a dedicated mode
 
 ## 3. The Basic RAG Pipeline: Retrieve Evidence, Then Generate
 
-![A RAG system split into offline document preparation and online retrieval-augmented generation](/llm-first-principles/09-rag/rag-pipeline.png)
+![A RAG system split into offline document preparation and online retrieval-augmented generation](/llm-first-principles/09-rag/rag-pipeline.webp)
 
 A typical RAG pipeline has two major phases.
 
@@ -289,7 +289,7 @@ RAG is a system, not a prompt trick.
 
 ## 4. Knowledge Chunks: The Basic Unit of Retrieval Is Not the Whole Document
 
-![Documents are split into metadata-rich knowledge chunks, retrieved by keyword and vector search, reranked, and assembled into context](/llm-first-principles/09-rag/chunk-retrieval-rerank.png)
+![Documents are split into metadata-rich knowledge chunks, retrieved by keyword and vector search, reranked, and assembled into context](/llm-first-principles/09-rag/chunk-retrieval-rerank.webp)
 
 If you put a 200-page manual directly into context, it is expensive and noisy.
 
@@ -370,7 +370,7 @@ Good RAG quality is half decided during document chunking.
 
 ## 5. Retrieval: Find Evidence That May Be Relevant
 
-![A user question uses keyword, vector, and hybrid retrieval paths to recall candidate evidence chunks from a knowledge base](/llm-first-principles/09-rag/retrieval-candidates.png)
+![A user question uses keyword, vector, and hybrid retrieval paths to recall candidate evidence chunks from a knowledge base](/llm-first-principles/09-rag/retrieval-candidates.webp)
 
 The first online action in RAG is retrieval.
 
@@ -454,7 +454,7 @@ Good retrieval systems usually do not bet on one method. They merge multiple rec
 
 ## 6. Reranking: From "Possibly Relevant" to "Should Be Read"
 
-![Candidate chunks are reranked by authority, freshness, permissions, and relevance before entering the evidence packet](/llm-first-principles/09-rag/rerank-evidence.png)
+![Candidate chunks are reranked by authority, freshness, permissions, and relevance before entering the evidence packet](/llm-first-principles/09-rag/rerank-evidence.webp)
 
 Initial retrieval is usually broad.
 
@@ -514,7 +514,7 @@ the retrieved evidence must actually support the answer.
 
 ## 7. Context Assembly: Do Not Just Stuff the Top K Results
 
-![Retrieved chunks are deduplicated, completed, ordered, conflict-marked, and permission-filtered into a clean context packet](/llm-first-principles/09-rag/context-assembly.png)
+![Retrieved chunks are deduplicated, completed, ordered, conflict-marked, and permission-filtered into a clean context packet](/llm-first-principles/09-rag/context-assembly.webp)
 
 After reranking, the system still has to decide how to place evidence into model context.
 
@@ -559,7 +559,7 @@ It prepares the external world as context the model can consume.
 
 ## 8. Generation: Answer From Evidence Instead of Filling Gaps
 
-![The model generates only inside the evidence boundary and blocks unsupported guessing paths](/llm-first-principles/09-rag/faithful-generation.png)
+![The model generates only inside the evidence boundary and blocks unsupported guessing paths](/llm-first-principles/09-rag/faithful-generation.webp)
 
 Only at the final step does the model generate.
 
@@ -624,7 +624,7 @@ That is more important than producing a polished answer that sounds complete.
 
 ## 9. RAG Reduces Hallucination, But Does Not Eliminate It
 
-![A RAG pipeline still contains retrieval, chunking, context contamination, and verification risks at multiple layers](/llm-first-principles/09-rag/rag-risk-boundary.png)
+![A RAG pipeline still contains retrieval, chunking, context contamination, and verification risks at multiple layers](/llm-first-principles/09-rag/rag-risk-boundary.webp)
 
 RAG is useful, but it is not hallucination immunity.
 
@@ -686,7 +686,7 @@ Understanding this is what separates product-grade RAG from demo-grade RAG.
 
 ## 10. When to Use RAG, and When Not To
 
-![Different task types route to RAG, databases, calculation tools, action tools, or the raw model depending on the evidence needed](/llm-first-principles/09-rag/when-to-use-rag.png)
+![Different task types route to RAG, databases, calculation tools, action tools, or the raw model depending on the evidence needed](/llm-first-principles/09-rag/when-to-use-rag.webp)
 
 RAG fits scenarios where:
 
@@ -752,7 +752,7 @@ Tool calling solves "what the model can do."
 
 ## 11. Beyond RAG: Grep-Style Tool Search Is Retrieval Too
 
-![RAG uses a prepared knowledge index, while grep-style tool search explores a live code workspace and verifies results](/llm-first-principles/09-rag/rag-vs-grep-search.png)
+![RAG uses a prepared knowledge index, while grep-style tool search explores a live code workspace and verifies results](/llm-first-principles/09-rag/rag-vs-grep-search.webp)
 
 At this point, it is easy to form a misconception:
 
@@ -946,7 +946,7 @@ the agent's iterative investigation.
 
 Real systems can combine them.
 
-![A complete AI product grounding stack connects the model to RAG, workspace search, databases, web documents, code execution, and human confirmation](/llm-first-principles/09-rag/grounding-stack.png)
+![A complete AI product grounding stack connects the model to RAG, workspace search, databases, web documents, code execution, and human confirmation](/llm-first-principles/09-rag/grounding-stack.webp)
 
 A coding assistant may:
 
@@ -972,7 +972,7 @@ This is why the next post after RAG should be Tool Use. RAG connects the model t
 
 ## 12. Product and Engineering: RAG Is About Trustworthy Delivery
 
-![Product-grade RAG needs layered evaluation, visible citations, not-found states, permission filtering, and observability](/llm-first-principles/09-rag/rag-product-engineering.png)
+![Product-grade RAG needs layered evaluation, visible citations, not-found states, permission filtering, and observability](/llm-first-principles/09-rag/rag-product-engineering.webp)
 
 When putting RAG into a product, the important claim is not "we connected a vector database."
 
@@ -1067,7 +1067,7 @@ You can see that the answer is bad, but you do not know whether the issue is mis
 
 ## 13. Common Misunderstandings
 
-![Common misunderstandings about RAG, vector databases, context volume, fine-tuning, tool use, and grep-style search are filtered](/llm-first-principles/09-rag/rag-misconceptions.png)
+![Common misunderstandings about RAG, vector databases, context volume, fine-tuning, tool use, and grep-style search are filtered](/llm-first-principles/09-rag/rag-misconceptions.webp)
 
 **Misunderstanding 1: RAG is just a vector database.**
 
@@ -1095,7 +1095,7 @@ Not quite. It is not low-end RAG without an index. It is a different kind of on-
 
 ## 14. Summary: RAG Puts Evidence Into Generation
 
-![External knowledge, workspace search, and tool results enter the model's evidence boundary to produce a cited grounded answer](/llm-first-principles/09-rag/rag-summary.png)
+![External knowledge, workspace search, and tool results enter the model's evidence boundary to produce a cited grounded answer](/llm-first-principles/09-rag/rag-summary.webp)
 
 We can compress this post into a few sentences:
 

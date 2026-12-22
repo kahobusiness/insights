@@ -8,7 +8,7 @@ export const metadata = {
 
 # 12: LLM Engineering: KV Cache, Inference Cost, and Deployment Systems
 
-![An LLM inference system connects user requests, context, KV cache, GPUs, tools, and observability into a deployment architecture](/llm-first-principles/12-llm-engineering/cover.png)
+![An LLM inference system connects user requests, context, KV cache, GPUs, tools, and observability into a deployment architecture](/llm-first-principles/12-llm-engineering/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -47,7 +47,7 @@ This post follows that thread.
 
 ## 1. The Engineering Problem Is Not "Can the Model Answer?" but "Can It Answer Reliably?"
 
-![A single model answer and a scalable online service are separated by latency, cost, concurrency, context, and failure-handling bottlenecks](/llm-first-principles/12-llm-engineering/engineering-bottleneck.png)
+![A single model answer and a scalable online service are separated by latency, cost, concurrency, context, and failure-handling bottlenecks](/llm-first-principles/12-llm-engineering/engineering-bottleneck.webp)
 
 When we test a model locally or in a web UI, we usually focus on:
 
@@ -98,7 +98,7 @@ It is the runtime system between model capability and product experience.
 
 ## 2. The Starting Point: Autoregressive Generation
 
-![An LLM generates tokens one by one from the existing context, feeding each new token back into context for the next prediction](/llm-first-principles/12-llm-engineering/autoregressive-generation.png)
+![An LLM generates tokens one by one from the existing context, feeding each new token back into context for the next prediction](/llm-first-principles/12-llm-engineering/autoregressive-generation.webp)
 
 When we discussed inference and generation, we saw the basic loop:
 
@@ -185,7 +185,7 @@ This section builds the engineering intuition first. If you want to turn "moving
 
 ## 3. Prefill and Decode: Long Input and Long Output Are Expensive in Different Ways
 
-![Prefill processes the input context in parallel, while decode generates output tokens sequentially](/llm-first-principles/12-llm-engineering/prefill-decode.png)
+![Prefill processes the input context in parallel, while decode generates output tokens sequentially](/llm-first-principles/12-llm-engineering/prefill-decode.webp)
 
 Think of one request like a restaurant order.
 
@@ -279,7 +279,7 @@ Context and output are capabilities, but they are also costs.
 
 ## 4. KV Cache: The Key Mechanism That Trades Memory for Speed
 
-![KV cache stores the Key and Value tensors for previous tokens so the model does not recompute the whole context for every new token](/llm-first-principles/12-llm-engineering/kv-cache.png)
+![KV cache stores the Key and Value tensors for previous tokens so the model does not recompute the whole context for every new token](/llm-first-principles/12-llm-engineering/kv-cache.webp)
 
 Now we reach the central concept of this post: KV cache.
 
@@ -348,7 +348,7 @@ Its cost is GPU memory.
 
 ## 5. Why KV Cache Becomes the Bottleneck for Long Context and Concurrency
 
-![Context length, concurrent requests, model depth, and precision multiply KV cache GPU memory use](/llm-first-principles/12-llm-engineering/context-cost.png)
+![Context length, concurrent requests, model depth, and precision multiply KV cache GPU memory use](/llm-first-principles/12-llm-engineering/context-cost.webp)
 
 The size of KV cache is roughly related to:
 
@@ -464,7 +464,7 @@ For a deeper look at why KV cache becomes central to long-context pricing and ar
 
 ## 6. Inference Cost: The Model Call Is Not the Only Thing That Costs Money
 
-![Model weights, compute, KV cache, batching, tools, RAG, retries, and observability form the inference cost stack](/llm-first-principles/12-llm-engineering/cost-stack.png)
+![Model weights, compute, KV cache, batching, tools, RAG, retries, and observability form the inference cost stack](/llm-first-principles/12-llm-engineering/cost-stack.webp)
 
 When people first think about LLM cost, they often think about API prices:
 
@@ -528,7 +528,7 @@ If you only look at token price, you will miss latency, failure rate, and user w
 
 ## 7. Batching and Scheduling: Throughput and Latency Are Always Pulling Against Each Other
 
-![Many user requests are continuously batched onto GPUs while the system balances throughput, waiting time, and GPU memory use](/llm-first-principles/12-llm-engineering/batching-scheduling.png)
+![Many user requests are continuously batched onto GPUs while the system balances throughput, waiting time, and GPU memory use](/llm-first-principles/12-llm-engineering/batching-scheduling.webp)
 
 GPUs are good at parallel computation.
 
@@ -597,7 +597,7 @@ This section keeps the product-engineering view. If you want the cost curve itse
 
 ## 8. Deployment Systems: An LLM Product Is Not "One Model + One Endpoint"
 
-![An LLM deployment system contains a gateway, context assembly, model routing, inference service, cache, RAG, tools, safety, and monitoring](/llm-first-principles/12-llm-engineering/deployment-system.png)
+![An LLM deployment system contains a gateway, context assembly, model routing, inference service, cache, RAG, tools, safety, and monitoring](/llm-first-principles/12-llm-engineering/deployment-system.webp)
 
 A real LLM product is usually not:
 
@@ -721,7 +721,7 @@ monitoring, and failure handling.
 
 ## 9. Observability: You Cannot Optimize Tokens You Cannot See
 
-![TTFT, tokens per second, P95 latency, cost, error rate, context length, and tool latency form an LLM observability dashboard](/llm-first-principles/12-llm-engineering/observability.png)
+![TTFT, tokens per second, P95 latency, cost, error rate, context length, and tool latency form an LLM observability dashboard](/llm-first-principles/12-llm-engineering/observability.webp)
 
 Traditional software systems also need monitoring.
 
@@ -826,7 +826,7 @@ It is about letting the whole system move forward under control when models, too
 
 ## 11. Common Misunderstandings
 
-![Common misunderstandings about long context, KV cache, streaming, cheaper models, self-hosting, and agent cost being broken apart](/llm-first-principles/12-llm-engineering/misconceptions.png)
+![Common misunderstandings about long context, KV cache, streaming, cheaper models, self-hosting, and agent cost being broken apart](/llm-first-principles/12-llm-engineering/misconceptions.webp)
 
 **Misunderstanding 1: A larger context window automatically makes the product smarter.**
 
@@ -858,7 +858,7 @@ No. Agent cost comes from multi-step inference, tool calls, RAG, state managemen
 
 ## 12. Product and Engineering Implications
 
-![Product experience and engineering controls form a loop around model routing, context management, tool calls, cost guardrails, and observability](/llm-first-principles/12-llm-engineering/product-engineering-implications.png)
+![Product experience and engineering controls form a loop around model routing, context management, tool calls, cost guardrails, and observability](/llm-first-principles/12-llm-engineering/product-engineering-implications.webp)
 
 Once we understand LLM engineering, we look at AI product design differently.
 
@@ -899,7 +899,7 @@ The bridge between them is LLM engineering.
 
 ## 13. Summary: Engineering Turns Model Capability into Product Capability
 
-![LLM engineering connects token generation, KV cache, cost, scheduling, deployment, observability, and product experience](/llm-first-principles/12-llm-engineering/engineering-summary.png)
+![LLM engineering connects token generation, KV cache, cost, scheduling, deployment, observability, and product experience](/llm-first-principles/12-llm-engineering/engineering-summary.webp)
 
 We can now compress this post into a few lines:
 

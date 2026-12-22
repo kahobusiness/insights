@@ -8,7 +8,7 @@ export const metadata = {
 
 # 08: The Nature of Hallucination: Why Models Confidently Make Things Up
 
-![A model generating a fluent answer along a locally plausible token path without factual grounding](/llm-first-principles/08-hallucination/cover.png)
+![A model generating a fluent answer along a locally plausible token path without factual grounding](/llm-first-principles/08-hallucination/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -55,7 +55,7 @@ The core sentence of this post is:
 
 ## 1. First, Define Hallucination Precisely
 
-![A probabilistically plausible next-token path still needs verification against the external world](/llm-first-principles/08-hallucination/probability-not-truth.png)
+![A probabilistically plausible next-token path still needs verification against the external world](/llm-first-principles/08-hallucination/probability-not-truth.webp)
 
 We should not start by treating hallucination as deception.
 
@@ -130,7 +130,7 @@ Many hallucinations happen in that gap.
 
 ## 2. Why Next-Token Prediction Naturally Creates Hallucination Risk
 
-![A locally high-probability token path gradually diverges from an externally verified fact path, creating hallucination risk](/llm-first-principles/08-hallucination/next-token-hallucination-risk.png)
+![A locally high-probability token path gradually diverges from an externally verified fact path, creating hallucination risk](/llm-first-principles/08-hallucination/next-token-hallucination-risk.webp)
 
 Return to the bottom-level objective from the first post:
 
@@ -202,7 +202,7 @@ If the impression is vague and the system still pushes for an answer, the model 
 
 ## 3. Parameters Are Lossy Compression, Not a Fact Database
 
-![The boundary between model parameters, current context, and external facts creates an unknown gap](/llm-first-principles/08-hallucination/knowledge-boundary.png)
+![The boundary between model parameters, current context, and external facts creates an unknown gap](/llm-first-principles/08-hallucination/knowledge-boundary.webp)
 
 In post 04, we said:
 
@@ -266,7 +266,7 @@ But when the task requires factual accuracy, plausible interpolation can become 
 
 ## 4. Why Hallucinations Often Sound Confident
 
-![A fluent answer carries a strong confidence glow while the factual evidence chain beneath it is weak or broken](/llm-first-principles/08-hallucination/confident-tone.png)
+![A fluent answer carries a strong confidence glow while the factual evidence chain beneath it is weak or broken](/llm-first-principles/08-hallucination/confident-tone.webp)
 
 One of the most counterintuitive parts of hallucination is:
 
@@ -333,7 +333,7 @@ A model with strong answering ability and weak calibration can sound especially 
 
 ## 5. Autoregressive Generation Can Compound Small Errors
 
-![An early unsupported guess is appended to context and gradually grows into a complete incorrect answer](/llm-first-principles/08-hallucination/autoregressive-drift.png)
+![An early unsupported guess is appended to context and gradually grows into a complete incorrect answer](/llm-first-principles/08-hallucination/autoregressive-drift.webp)
 
 Post 07 explained that generation is not a one-shot answer object.
 
@@ -395,7 +395,7 @@ Unless the system adds external checking, reflection, retrieval, or user confirm
 
 ## 6. Common Sources of Hallucination
 
-![Missing evidence, stale knowledge, ambiguous prompts, noisy context, and absent verification converge into hallucination risk](/llm-first-principles/08-hallucination/hallucination-sources.png)
+![Missing evidence, stale knowledge, ambiguous prompts, noisy context, and absent verification converge into hallucination risk](/llm-first-principles/08-hallucination/hallucination-sources.webp)
 
 Once we separate the mechanisms, we can classify hallucinations more clearly.
 
@@ -430,7 +430,7 @@ A polished format can make users believe the data really exists.
 
 ## 7. Reducing Hallucination Requires More Than One Prompt
 
-![A product system reduces hallucination risk with retrieval, tools, context, verification, and user confirmation](/llm-first-principles/08-hallucination/grounding-stack.png)
+![A product system reduces hallucination risk with retrieval, tools, context, verification, and user confirmation](/llm-first-principles/08-hallucination/grounding-stack.webp)
 
 Many people try to solve hallucination with prompt instructions:
 
@@ -482,7 +482,7 @@ If the user cares who is responsible, preserve sources and process.
 
 ## 8. Why RAG Comes Next
 
-![RAG retrieves external evidence to anchor the generation path and pull ungrounded answers back toward verification](/llm-first-principles/08-hallucination/rag-next-step.png)
+![RAG retrieves external evidence to anchor the generation path and pull ungrounded answers back toward verification](/llm-first-principles/08-hallucination/rag-next-step.webp)
 
 Once we understand hallucination, the role of RAG becomes natural.
 
@@ -538,7 +538,7 @@ then RAG is the first system-level pattern for attaching traceable grounding to 
 
 ## 9. Common Misunderstandings
 
-![Common misunderstandings about hallucination are filtered toward the system view of evidence plus verification reducing risk](/llm-first-principles/08-hallucination/hallucination-misconceptions.png)
+![Common misunderstandings about hallucination are filtered toward the system view of evidence plus verification reducing risk](/llm-first-principles/08-hallucination/hallucination-misconceptions.webp)
 
 **Misunderstanding 1: Hallucination proves the model has no understanding at all.**
 
@@ -562,7 +562,7 @@ No. RAG provides evidence and traceability, but retrieval, chunking, ranking, ci
 
 ## 10. Summary: Hallucination Is Probabilistic Generation Without Grounding
 
-![A probabilistic generation path creates risk without evidence and verification, while retrieval, tools, and validation close the factual gap](/llm-first-principles/08-hallucination/hallucination-summary.png)
+![A probabilistic generation path creates risk without evidence and verification, while retrieval, tools, and validation close the factual gap](/llm-first-principles/08-hallucination/hallucination-summary.webp)
 
 We can compress this post into a few sentences:
 

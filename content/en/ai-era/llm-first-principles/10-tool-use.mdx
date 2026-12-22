@@ -8,7 +8,7 @@ export const metadata = {
 
 # 10: Tool Use: From Saying Things to Doing Things
 
-![A model chooses external tools from a user request, emits structured calls, executes actions, and brings results back into context](/llm-first-principles/10-tool-use/cover.png)
+![A model chooses external tools from a user request, emits structured calls, executes actions, and brings results back into context](/llm-first-principles/10-tool-use/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -55,7 +55,7 @@ This sentence explains the value of Tool Use, and also why it must be designed c
 
 ## 1. Tool Use Solves "Cannot Act," Not "Cannot Speak"
 
-![A model is limited by the language boundary and must cross a tool bridge to execute actions in external systems](/llm-first-principles/10-tool-use/cannot-act.png)
+![A model is limited by the language boundary and must cross a tool bridge to execute actions in external systems](/llm-first-principles/10-tool-use/cannot-act.webp)
 
 Many people first understand tool calling as:
 
@@ -139,7 +139,7 @@ That is the first principle of Tool Use.
 
 ## 2. Why Not Let the Model Do Things Directly?
 
-![A model's direct action path is blocked until the request passes through interface, permission, audit, and failure-handling control gates](/llm-first-principles/10-tool-use/direct-action-constraints.png)
+![A model's direct action path is blocked until the request passes through interface, permission, audit, and failure-handling control gates](/llm-first-principles/10-tool-use/direct-action-constraints.webp)
 
 A natural question follows:
 
@@ -232,7 +232,7 @@ A usable Tool Use system must make failure part of the context too.
 
 ## 3. The Basic Loop: Intent, Call, Execution, Observation
 
-![A user request passes through model understanding, structured tool call, external execution, returned observation, and continued generation](/llm-first-principles/10-tool-use/tool-call-loop.png)
+![A user request passes through model understanding, structured tool call, external execution, returned observation, and continued generation](/llm-first-principles/10-tool-use/tool-call-loop.webp)
 
 A basic tool-calling loop looks like this:
 
@@ -332,7 +332,7 @@ It alternates between emitting calls and reading observations.
 
 ## 4. Tool Schema: The Contract Between Language and the World
 
-![Natural-language intent is compressed into a structured tool schema, validated, and connected to an external API](/llm-first-principles/10-tool-use/schema-contract.png)
+![Natural-language intent is compressed into a structured tool schema, validated, and connected to an external API](/llm-first-principles/10-tool-use/schema-contract.webp)
 
 A tool is not just arbitrary code exposed to the model.
 
@@ -420,7 +420,7 @@ Can the system validate, execute, and trace that call?
 
 ## 5. Tool Selection: The Model Decides Intent, the System Controls Boundaries
 
-![A model chooses one suitable tool from several candidates, and the system boundary validates that choice before execution](/llm-first-principles/10-tool-use/tool-selection.png)
+![A model chooses one suitable tool from several candidates, and the system boundary validates that choice before execution](/llm-first-principles/10-tool-use/tool-selection.webp)
 
 Tool calling hides an easy-to-miss question:
 
@@ -481,7 +481,7 @@ Good Tool Use does not hand all control to the model. It creates a clean divisio
 
 ## 6. Read Tools and Write Tools Have Different Risk
 
-![Low-risk read tools and high-risk write tools are separated into two regions, with confirmation and permission gates between them](/llm-first-principles/10-tool-use/read-action-tools.png)
+![Low-risk read tools and high-risk write tools are separated into two regions, with confirmation and permission gates between them](/llm-first-principles/10-tool-use/read-action-tools.webp)
 
 Not all tools are equally dangerous.
 
@@ -540,7 +540,7 @@ They are product-responsibility problems.
 
 ## 7. Permission Boundaries: The Model Does Not Own the User's Authority
 
-![User identity, permission policy, allowed actions, blocked actions, and audit logs form the tool permission boundary](/llm-first-principles/10-tool-use/permissions-boundary.png)
+![User identity, permission policy, allowed actions, blocked actions, and audit logs form the tool permission boundary](/llm-first-principles/10-tool-use/permissions-boundary.webp)
 
 Tool Use must preserve one principle:
 
@@ -595,7 +595,7 @@ Permission boundaries decide whether it can do those things safely.
 
 ## 8. Tool Results Enter Context: Observation Is Evidence Too
 
-![Successful and failed tool results return as observations, entering context so the model can continue or retry](/llm-first-principles/10-tool-use/observation-loop.png)
+![Successful and failed tool results return as observations, entering context so the model can continue or retry](/llm-first-principles/10-tool-use/observation-loop.webp)
 
 After a tool executes, the system returns a result to the model.
 
@@ -661,7 +661,7 @@ If an error is clear, the model can explain the problem, ask for confirmation, o
 
 ## 9. Tool Use vs. RAG
 
-![RAG retrieves evidence from documents, while Tool Use reads live systems or executes actions through APIs, and both enter model context](/llm-first-principles/10-tool-use/tool-use-vs-rag.png)
+![RAG retrieves evidence from documents, while Tool Use reads live systems or executes actions through APIs, and both enter model context](/llm-first-principles/10-tool-use/tool-use-vs-rag.webp)
 
 RAG and Tool Use often appear together.
 
@@ -708,7 +708,7 @@ It is collaborating inside a system made of knowledge, tools, permissions, and w
 
 ## 10. Product and Engineering: Tools Are Capability Boundaries, Not Button Collections
 
-![Tool registry, schemas, validation, execution, observability, confirmation UI, and evaluation form the product engineering stack](/llm-first-principles/10-tool-use/product-engineering.png)
+![Tool registry, schemas, validation, execution, observability, confirmation UI, and evaluation form the product engineering stack](/llm-first-principles/10-tool-use/product-engineering.webp)
 
 A common mistake in Tool Use products is:
 
@@ -819,7 +819,7 @@ This is closer to end-to-end product testing than ordinary text evaluation.
 
 ## 11. Common Misunderstandings
 
-![Common misunderstandings about tool calling, model permission, API exposure, confirmation flow, and agents being filtered out](/llm-first-principles/10-tool-use/tool-use-misconceptions.png)
+![Common misunderstandings about tool calling, model permission, API exposure, confirmation flow, and agents being filtered out](/llm-first-principles/10-tool-use/tool-use-misconceptions.webp)
 
 **Misunderstanding 1: Tool Use means giving the model internet access.**
 
@@ -847,7 +847,7 @@ Not necessarily. The model can ignore, misread, or over-interpret tool results. 
 
 ## 12. Summary: Tool Use Connects Intent to the Outside World
 
-![User intent, model, structured call, external tool, execution result, and the next Agent layer form the Tool Use summary](/llm-first-principles/10-tool-use/tool-use-summary.png)
+![User intent, model, structured call, external tool, execution result, and the next Agent layer form the Tool Use summary](/llm-first-principles/10-tool-use/tool-use-summary.webp)
 
 We can compress this post into a few sentences:
 

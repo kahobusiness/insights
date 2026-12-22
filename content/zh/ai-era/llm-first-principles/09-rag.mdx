@@ -8,7 +8,7 @@ export const metadata = {
 
 # 09：RAG：给大模型外挂可追溯的知识
 
-![外部文档、检索重排层、大模型和带引用答案共同组成 RAG grounding 流程的封面图](/llm-first-principles/09-rag/cover.png)
+![外部文档、检索重排层、大模型和带引用答案共同组成 RAG grounding 流程的封面图](/llm-first-principles/09-rag/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -43,7 +43,7 @@ RAG 全称是 Retrieval-Augmented Generation，检索增强生成。
 
 ## 一、RAG 要解决的不是「模型不会说」，而是「模型没有依据」
 
-![RAG 不是提升模型流畅度，而是把检索证据锚定到回答路径上的示意图](/llm-first-principles/09-rag/missing-evidence.png)
+![RAG 不是提升模型流畅度，而是把检索证据锚定到回答路径上的示意图](/llm-first-principles/09-rag/missing-evidence.webp)
 
 很多人第一次理解 RAG 时，会把它想成：
 
@@ -128,7 +128,7 @@ RAG 不是让其中一个替代另一个，而是把两者接起来。
 
 ## 二、为什么不直接把知识训练进模型里
 
-![重新训练模型参数与更新外部知识库后检索证据这两条路线的对比示意图](/llm-first-principles/09-rag/retrain-vs-rag.png)
+![重新训练模型参数与更新外部知识库后检索证据这两条路线的对比示意图](/llm-first-principles/09-rag/retrain-vs-rag.webp)
 
 既然模型缺知识，为什么不直接重新训练模型？
 
@@ -227,7 +227,7 @@ RAG 可以在检索前后加入权限过滤。
 
 ## 三、RAG 的基本链路：先找证据，再生成回答
 
-![RAG 系统分为离线文档准备和在线检索生成两条链路的示意图](/llm-first-principles/09-rag/rag-pipeline.png)
+![RAG 系统分为离线文档准备和在线检索生成两条链路的示意图](/llm-first-principles/09-rag/rag-pipeline.webp)
 
 一个典型 RAG 链路可以拆成两大阶段。
 
@@ -286,7 +286,7 @@ RAG 是一个系统，不是一个 prompt 技巧。
 
 ## 四、知识块：检索的基本单位不是整篇文档
 
-![文档被拆成带元数据的知识块，再经过关键词和向量检索、重排后进入上下文包的示意图](/llm-first-principles/09-rag/chunk-retrieval-rerank.png)
+![文档被拆成带元数据的知识块，再经过关键词和向量检索、重排后进入上下文包的示意图](/llm-first-principles/09-rag/chunk-retrieval-rerank.webp)
 
 如果把一本 200 页的手册直接塞进模型上下文，成本很高，也会让模型淹没在无关信息里。
 
@@ -364,7 +364,7 @@ RAG 是一个系统，不是一个 prompt 技巧。
 
 ## 五、检索：找到「可能相关」的证据
 
-![用户问题通过关键词、向量和混合检索从知识库召回候选证据片段的示意图](/llm-first-principles/09-rag/retrieval-candidates.png)
+![用户问题通过关键词、向量和混合检索从知识库召回候选证据片段的示意图](/llm-first-principles/09-rag/retrieval-candidates.webp)
 
 RAG 的第一步在线动作是检索。
 
@@ -448,7 +448,7 @@ embedding 模型也会有语言、领域和格式偏差。
 
 ## 六、重排：从「可能相关」到「真正该读」
 
-![候选知识块经过权威性、时效性、权限和相关性判断后被重排成证据包的示意图](/llm-first-principles/09-rag/rerank-evidence.png)
+![候选知识块经过权威性、时效性、权限和相关性判断后被重排成证据包的示意图](/llm-first-principles/09-rag/rerank-evidence.webp)
 
 检索召回通常会比较宽。
 
@@ -508,7 +508,7 @@ embedding 模型也会有语言、领域和格式偏差。
 
 ## 七、上下文组装：不是把 Top K 全塞进去
 
-![检索片段经过去重、补全、排序、冲突标记和权限过滤后组装成干净上下文包的示意图](/llm-first-principles/09-rag/context-assembly.png)
+![检索片段经过去重、补全、排序、冲突标记和权限过滤后组装成干净上下文包的示意图](/llm-first-principles/09-rag/context-assembly.webp)
 
 拿到排序后的证据后，还要决定怎么放进模型上下文。
 
@@ -552,7 +552,7 @@ RAG 并不是把外部世界原样倒进模型。
 
 ## 八、生成：模型应该基于证据回答，而不是替证据补戏
 
-![模型只在证据边界内生成回答，并阻断证据外猜测路径的示意图](/llm-first-principles/09-rag/faithful-generation.png)
+![模型只在证据边界内生成回答，并阻断证据外猜测路径的示意图](/llm-first-principles/09-rag/faithful-generation.webp)
 
 到最后一步，模型才开始生成。
 
@@ -616,7 +616,7 @@ RAG 并不是把外部世界原样倒进模型。
 
 ## 九、RAG 能降低幻觉，但不能消灭幻觉
 
-![RAG 链路各层仍可能出现检索、切分、上下文污染和验证不足等风险的示意图](/llm-first-principles/09-rag/rag-risk-boundary.png)
+![RAG 链路各层仍可能出现检索、切分、上下文污染和验证不足等风险的示意图](/llm-first-principles/09-rag/rag-risk-boundary.webp)
 
 RAG 很有用，但不要把它理解成「幻觉免疫系统」。
 
@@ -678,7 +678,7 @@ RAG 降低的是「缺少依据导致凭空生成」的风险。
 
 ## 十、什么时候该用 RAG，什么时候不该用
 
-![不同任务根据所需依据分流到 RAG、数据库、计算工具、动作工具或裸模型的决策示意图](/llm-first-principles/09-rag/when-to-use-rag.png)
+![不同任务根据所需依据分流到 RAG、数据库、计算工具、动作工具或裸模型的决策示意图](/llm-first-principles/09-rag/when-to-use-rag.webp)
 
 RAG 适合这些场景：
 
@@ -744,7 +744,7 @@ RAG 解决的是「模型读什么」。
 
 ## 十一、RAG 之外：grep-style 工具搜索也是一种检索
 
-![RAG 使用预先整理的知识索引，而 grep-style 工具搜索直接探索当前代码工作区并运行验证的对比图](/llm-first-principles/09-rag/rag-vs-grep-search.png)
+![RAG 使用预先整理的知识索引，而 grep-style 工具搜索直接探索当前代码工作区并运行验证的对比图](/llm-first-principles/09-rag/rag-vs-grep-search.webp)
 
 讲到这里，很容易产生一个误解：
 
@@ -938,7 +938,7 @@ grep-style 搜索的 grounding 来自：
 
 真实系统里，两者经常可以结合。
 
-![完整 AI 产品通过 RAG、工作区搜索、数据库、网页文档、代码执行和人工确认获得外部依据的系统图](/llm-first-principles/09-rag/grounding-stack.png)
+![完整 AI 产品通过 RAG、工作区搜索、数据库、网页文档、代码执行和人工确认获得外部依据的系统图](/llm-first-principles/09-rag/grounding-stack.webp)
 
 比如一个代码助手可以：
 
@@ -964,7 +964,7 @@ grep-style 搜索的 grounding 来自：
 
 ## 十二、产品和工程：RAG 的关键不是炫技，而是可信交付
 
-![产品级 RAG 需要分层评估、引用展示、拒答状态、权限过滤和可观测性的示意图](/llm-first-principles/09-rag/rag-product-engineering.png)
+![产品级 RAG 需要分层评估、引用展示、拒答状态、权限过滤和可观测性的示意图](/llm-first-principles/09-rag/rag-product-engineering.webp)
 
 把 RAG 放进产品时，最重要的不是说「我们接了向量数据库」。
 
@@ -1059,7 +1059,7 @@ RAG 的价值之一是可追溯。
 
 ## 十三、常见误解
 
-![关于 RAG、向量数据库、上下文数量、微调、工具调用和 grep-style 搜索的常见误解被过滤的示意图](/llm-first-principles/09-rag/rag-misconceptions.png)
+![关于 RAG、向量数据库、上下文数量、微调、工具调用和 grep-style 搜索的常见误解被过滤的示意图](/llm-first-principles/09-rag/rag-misconceptions.webp)
 
 **误解一：RAG 就是向量数据库。**
 
@@ -1087,7 +1087,7 @@ RAG 的价值之一是可追溯。
 
 ## 十四、总结：RAG 是把证据放进生成过程
 
-![外部知识、工作区搜索和工具结果共同进入模型证据边界，并生成带引用回答的总结图](/llm-first-principles/09-rag/rag-summary.png)
+![外部知识、工作区搜索和工具结果共同进入模型证据边界，并生成带引用回答的总结图](/llm-first-principles/09-rag/rag-summary.webp)
 
 现在我们可以把本文压缩成几句话：
 

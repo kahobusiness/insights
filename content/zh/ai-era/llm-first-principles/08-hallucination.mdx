@@ -8,7 +8,7 @@ export const metadata = {
 
 # 08：幻觉的本质：大模型为什么会一本正经地胡说
 
-![大模型在缺少事实 grounding 时沿着局部合理的 token 路径生成看似可信回答的示意图](/llm-first-principles/08-hallucination/cover.png)
+![大模型在缺少事实 grounding 时沿着局部合理的 token 路径生成看似可信回答的示意图](/llm-first-principles/08-hallucination/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -46,7 +46,7 @@ export const metadata = {
 
 ## 一、先把「幻觉」定义清楚
 
-![概率上合理的下一个 token 路径仍然需要外部世界验证的示意图](/llm-first-principles/08-hallucination/probability-not-truth.png)
+![概率上合理的下一个 token 路径仍然需要外部世界验证的示意图](/llm-first-principles/08-hallucination/probability-not-truth.webp)
 
 先不要急着把幻觉理解成「模型骗人」。
 
@@ -119,7 +119,7 @@ export const metadata = {
 
 ## 二、为什么 next-token prediction 会天然带来幻觉风险
 
-![局部高概率 token 路径与外部事实路径逐渐分叉，从而形成幻觉风险的示意图](/llm-first-principles/08-hallucination/next-token-hallucination-risk.png)
+![局部高概率 token 路径与外部事实路径逐渐分叉，从而形成幻觉风险的示意图](/llm-first-principles/08-hallucination/next-token-hallucination-risk.webp)
 
 回到第一篇我们讲过的大语言模型核心机制：
 
@@ -190,7 +190,7 @@ export const metadata = {
 
 ## 三、模型参数是有损压缩，不是事实数据库
 
-![模型参数、上下文和外部世界之间的知识边界与未知缺口示意图](/llm-first-principles/08-hallucination/knowledge-boundary.png)
+![模型参数、上下文和外部世界之间的知识边界与未知缺口示意图](/llm-first-principles/08-hallucination/knowledge-boundary.webp)
 
 第 4 篇我们说过：
 
@@ -254,7 +254,7 @@ export const metadata = {
 
 ## 四、为什么幻觉经常听起来很自信
 
-![流畅答案表面带有强置信度光环，但底部事实证据链薄弱或断裂的示意图](/llm-first-principles/08-hallucination/confident-tone.png)
+![流畅答案表面带有强置信度光环，但底部事实证据链薄弱或断裂的示意图](/llm-first-principles/08-hallucination/confident-tone.webp)
 
 幻觉还有一个很反直觉的地方：
 
@@ -321,7 +321,7 @@ RLHF 或其他对齐训练常常会让回答更有帮助、更顺滑，但如果
 
 ## 五、自回归生成会让小错误越滚越大
 
-![自回归生成中早期小猜测被接回上下文并逐步放大成完整错误回答的示意图](/llm-first-principles/08-hallucination/autoregressive-drift.png)
+![自回归生成中早期小猜测被接回上下文并逐步放大成完整错误回答的示意图](/llm-first-principles/08-hallucination/autoregressive-drift.webp)
 
 第 7 篇讲过，大模型生成不是一次性产生完整答案，而是逐 token 输出：
 
@@ -381,7 +381,7 @@ RLHF 或其他对齐训练常常会让回答更有帮助、更顺滑，但如果
 
 ## 六、幻觉有几种常见来源
 
-![缺少证据、知识过期、问题歧义、上下文噪音和缺少验证等因素共同造成幻觉的示意图](/llm-first-principles/08-hallucination/hallucination-sources.png)
+![缺少证据、知识过期、问题歧义、上下文噪音和缺少验证等因素共同造成幻觉的示意图](/llm-first-principles/08-hallucination/hallucination-sources.webp)
 
 把机制拆开后，我们可以更清楚地分类。
 
@@ -413,7 +413,7 @@ RLHF 或其他对齐训练常常会让回答更有帮助、更顺滑，但如果
 
 ## 七、减少幻觉，不能只靠一句 prompt
 
-![通过检索、工具、上下文、校验和用户确认降低幻觉风险的 AI 产品系统示意图](/llm-first-principles/08-hallucination/grounding-stack.png)
+![通过检索、工具、上下文、校验和用户确认降低幻觉风险的 AI 产品系统示意图](/llm-first-principles/08-hallucination/grounding-stack.webp)
 
 很多人会尝试用 prompt 解决幻觉：
 
@@ -465,7 +465,7 @@ RAG 负责把可追溯资料放进上下文；
 
 ## 八、RAG 为什么是下一步
 
-![RAG 通过检索外部证据锚定生成路径，把无依据回答拉回可验证轨道的示意图](/llm-first-principles/08-hallucination/rag-next-step.png)
+![RAG 通过检索外部证据锚定生成路径，把无依据回答拉回可验证轨道的示意图](/llm-first-principles/08-hallucination/rag-next-step.webp)
 
 理解幻觉之后，就能自然理解 RAG 的位置。
 
@@ -521,7 +521,7 @@ RAG 加入了第三类信息：
 
 ## 九、常见误解
 
-![关于幻觉的常见误解被过滤，并指向证据与验证共同降低风险的系统方案](/llm-first-principles/08-hallucination/hallucination-misconceptions.png)
+![关于幻觉的常见误解被过滤，并指向证据与验证共同降低风险的系统方案](/llm-first-principles/08-hallucination/hallucination-misconceptions.webp)
 
 **误解一：幻觉说明模型没有任何理解能力。**
 
@@ -545,7 +545,7 @@ RAG 加入了第三类信息：
 
 ## 十、总结：幻觉是概率生成缺少可靠事实依据的结果
 
-![概率生成路径在缺少证据和验证时产生风险，而检索、工具和校验能缩小事实缺口的总结图](/llm-first-principles/08-hallucination/hallucination-summary.png)
+![概率生成路径在缺少证据和验证时产生风险，而检索、工具和校验能缩小事实缺口的总结图](/llm-first-principles/08-hallucination/hallucination-summary.webp)
 
 现在我们可以把本文压缩成几句话：
 

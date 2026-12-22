@@ -8,7 +8,7 @@ export const metadata = {
 
 # 03: Transformer and Attention: How Models "See" Context
 
-![Abstract token sequence entering layered Transformer blocks, using attention connections to generate next-token probabilities](/llm-first-principles/03-transformer-and-attention/cover.png)
+![Abstract token sequence entering layered Transformer blocks, using attention connections to generate next-token probabilities](/llm-first-principles/03-transformer-and-attention/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -64,7 +64,7 @@ That is the problem Transformer is built to solve:
 
 ## 1. A Model Builds Understanding by Merging Context
 
-![Token vectors passing through Transformer layers and gradually absorbing contextual information](/llm-first-principles/03-transformer-and-attention/context-update.png)
+![Token vectors passing through Transformer layers and gradually absorbing contextual information](/llm-first-principles/03-transformer-and-attention/context-update.webp)
 
 Start with one idea: after a sentence enters the model, the model cannot read its intended "meaning" all at once.
 
@@ -107,7 +107,7 @@ Without this contextual updating, the model would only see isolated symbols. Wit
 
 ## 2. The Core Question of Attention: Where Should This Token Look?
 
-![A current token uses attention links of different strengths to choose which context tokens to reference](/llm-first-principles/03-transformer-and-attention/attention-focus.png)
+![A current token uses attention links of different strengths to choose which context tokens to reference](/llm-first-principles/03-transformer-and-attention/attention-focus.webp)
 
 The most famous mechanism inside Transformer is Attention.
 
@@ -153,7 +153,7 @@ Underneath all of these abilities is the same need: the model has to build relat
 
 ## 3. Self-Attention: Finding References Inside the Same Context
 
-![Attention arcs in generative self-attention where the current token references earlier tokens only](/llm-first-principles/03-transformer-and-attention/self-attention.png)
+![Attention arcs in generative self-attention where the current token references earlier tokens only](/llm-first-principles/03-transformer-and-attention/self-attention.webp)
 
 When people talk about Attention in large language models, they usually mean self-attention.
 
@@ -201,7 +201,7 @@ many Transformer layers update that position again and again.
 
 ## 4. Q, K, and V: How Attention Is Computed
 
-![A Query matching multiple Keys, then gathering information from relevant Values back into the current token](/llm-first-principles/03-transformer-and-attention/qkv-attention.png)
+![A Query matching multiple Keys, then gathering information from relevant Values back into the current token](/llm-first-principles/03-transformer-and-attention/qkv-attention.webp)
 
 If we only say "the current token looks at the right places," Attention can sound a little mystical. So let's step one level closer to the mechanism.
 
@@ -249,7 +249,7 @@ The real model uses much larger dimensions, matrices, and many layers. But the c
 
 ## 5. Multi-Head Attention: More Than One Relationship Happens at Once
 
-![The same token context entering multiple attention heads in parallel before merging into an updated output sequence](/llm-first-principles/03-transformer-and-attention/multi-head-attention.png)
+![The same token context entering multiple attention heads in parallel before merging into an updated output sequence](/llm-first-principles/03-transformer-and-attention/multi-head-attention.webp)
 
 Context usually contains more than one kind of relationship.
 
@@ -282,7 +282,7 @@ This is one reason large models can handle complex prompts. A user instruction m
 
 ## 6. Position: The Model Also Needs to Know Order
 
-![The same tokens in different orders become distinguishable once positional information is added](/llm-first-principles/03-transformer-and-attention/positional-information.png)
+![The same tokens in different orders become distinguishable once positional information is added](/llm-first-principles/03-transformer-and-attention/positional-information.webp)
 
 Attention has an interesting problem: it is very good at modeling relationships between tokens, but sequence order also matters.
 
@@ -310,7 +310,7 @@ When critical information is far away from the current generation position, the 
 
 ## 7. Transformer Layers: Attention Is Not the Whole Layer
 
-![A Transformer layer updates token vectors through attention, feed-forward processing, and residual pathways](/llm-first-principles/03-transformer-and-attention/transformer-block.png)
+![A Transformer layer updates token vectors through attention, feed-forward processing, and residual pathways](/llm-first-principles/03-transformer-and-attention/transformer-block.webp)
 
 Attention is important, but Transformer is not only Attention.
 
@@ -342,7 +342,7 @@ Use: predict the next token from the final position
 
 ## 8. To Generate the Next Token, the Model Reads the Whole Context State
 
-![The context window passes through Transformer layers to form a full context state that produces next-token candidates](/llm-first-principles/03-transformer-and-attention/context-state-next-token.png)
+![The context window passes through Transformer layers to form a full context state that produces next-token candidates](/llm-first-principles/03-transformer-and-attention/context-state-next-token.webp)
 
 Now we can connect this post back to the first one.
 
@@ -386,7 +386,7 @@ Clear context makes correct relationships easier to build. Messy context, vague 
 
 ## 9. What This Means for Products and Engineering
 
-![Messy context scatters attention while organized context helps the model focus on relevant information](/llm-first-principles/03-transformer-and-attention/attention-product-engineering.png)
+![Messy context scatters attention while organized context helps the model focus on relevant information](/llm-first-principles/03-transformer-and-attention/attention-product-engineering.webp)
 
 Once you understand Transformer and Attention, many practical tips stop feeling like superstition.
 
@@ -453,7 +453,7 @@ inside the model's context.
 
 ## 10. Common Misunderstandings
 
-![Common misunderstandings about attention are filtered toward the correct view of multi-head relationship modeling](/llm-first-principles/03-transformer-and-attention/attention-misconceptions.png)
+![Common misunderstandings about attention are filtered toward the correct view of multi-head relationship modeling](/llm-first-principles/03-transformer-and-attention/attention-misconceptions.webp)
 
 **Misunderstanding 1: Attention is the same as human attention.**
 
@@ -473,7 +473,7 @@ Not necessarily. More tokens can also mean more distraction. An unstructured lon
 
 ## 11. Summary: How Models See Context
 
-![A model sees context through position, repeated Transformer layers, multi-head attention, and a next-token distribution](/llm-first-principles/03-transformer-and-attention/context-seeing-summary.png)
+![A model sees context through position, repeated Transformer layers, multi-head attention, and a next-token distribution](/llm-first-principles/03-transformer-and-attention/context-seeing-summary.webp)
 
 We can compress this third post into one chain:
 
