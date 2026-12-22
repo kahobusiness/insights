@@ -8,7 +8,7 @@ export const metadata = {
 
 # 12：大模型工程：KV Cache、推理成本与部署系统
 
-![大模型推理系统把用户请求、上下文、KV Cache、GPU、工具和可观测性连接成部署架构的封面图](/llm-first-principles/12-llm-engineering/cover.png)
+![大模型推理系统把用户请求、上下文、KV Cache、GPU、工具和可观测性连接成部署架构的封面图](/llm-first-principles/12-llm-engineering/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -47,7 +47,7 @@ Agent 让模型围绕目标持续推进任务。
 
 ## 一、工程要解决的问题不是「模型不会答」，而是「模型要怎么稳定地答」
 
-![单次模型回答和规模化在线服务之间隔着延迟、成本、并发、上下文和故障处理的工程瓶颈图](/llm-first-principles/12-llm-engineering/engineering-bottleneck.png)
+![单次模型回答和规模化在线服务之间隔着延迟、成本、并发、上下文和故障处理的工程瓶颈图](/llm-first-principles/12-llm-engineering/engineering-bottleneck.webp)
 
 在本地或网页里试一个大模型时，我们通常关注的是：
 
@@ -96,7 +96,7 @@ Agent 让模型围绕目标持续推进任务。
 
 ## 二、问题的起点：自回归生成
 
-![大模型根据已有上下文逐个生成 token，并把新 token 回流到上下文继续预测的自回归生成示意图](/llm-first-principles/12-llm-engineering/autoregressive-generation.png)
+![大模型根据已有上下文逐个生成 token，并把新 token 回流到上下文继续预测的自回归生成示意图](/llm-first-principles/12-llm-engineering/autoregressive-generation.webp)
 
 前面讲推理与生成时，我们已经看过大模型回答问题的基本循环：
 
@@ -183,7 +183,7 @@ Tokens per second：后续输出速度有多快。
 
 ## 三、Prefill 与 Decode：输入长和输出长贵在不同地方
 
-![Prefill 阶段并行处理输入上下文，Decode 阶段按顺序逐 token 生成输出的流程图](/llm-first-principles/12-llm-engineering/prefill-decode.png)
+![Prefill 阶段并行处理输入上下文，Decode 阶段按顺序逐 token 生成输出的流程图](/llm-first-principles/12-llm-engineering/prefill-decode.webp)
 
 我们可以把一次请求想成餐厅出餐。
 
@@ -277,7 +277,7 @@ RAG 资料要塞几段；
 
 ## 四、KV Cache：用显存换速度的关键机制
 
-![KV Cache 在生成新 token 时保存历史 token 的 Key 和 Value，避免重复计算整段上下文的示意图](/llm-first-principles/12-llm-engineering/kv-cache.png)
+![KV Cache 在生成新 token 时保存历史 token 的 Key 和 Value，避免重复计算整段上下文的示意图](/llm-first-principles/12-llm-engineering/kv-cache.webp)
 
 现在进入这篇文章最关键的概念：KV Cache。
 
@@ -346,7 +346,7 @@ KV Cache 还能再进一步。
 
 ## 五、KV Cache 为什么会成为长上下文和并发的瓶颈
 
-![上下文长度、并发请求、模型层数和精度共同放大 KV Cache 显存占用的示意图](/llm-first-principles/12-llm-engineering/context-cost.png)
+![上下文长度、并发请求、模型层数和精度共同放大 KV Cache 显存占用的示意图](/llm-first-principles/12-llm-engineering/context-cost.webp)
 
 KV Cache 的大小大致和这些因素相关：
 
@@ -462,7 +462,7 @@ Agent 不只是一次问答。
 
 ## 六、推理成本：贵的不只是模型调用本身
 
-![模型权重、计算、KV Cache、批处理、工具、RAG、重试和可观测性共同构成推理成本栈的示意图](/llm-first-principles/12-llm-engineering/cost-stack.png)
+![模型权重、计算、KV Cache、批处理、工具、RAG、重试和可观测性共同构成推理成本栈的示意图](/llm-first-principles/12-llm-engineering/cost-stack.webp)
 
 很多人理解大模型成本时，会先想到 API 价格：
 
@@ -526,7 +526,7 @@ RAG 检索、重排和数据库查询；
 
 ## 七、Batching 与调度：吞吐和延迟永远在拉扯
 
-![多个用户请求被连续批处理调度到 GPU，同时在吞吐、等待时间和显存占用之间权衡的示意图](/llm-first-principles/12-llm-engineering/batching-scheduling.png)
+![多个用户请求被连续批处理调度到 GPU，同时在吞吐、等待时间和显存占用之间权衡的示意图](/llm-first-principles/12-llm-engineering/batching-scheduling.webp)
 
 GPU 擅长并行计算。
 
@@ -595,7 +595,7 @@ KV Cache 改善重复计算；
 
 ## 八、部署系统：大模型产品不是「一个模型 + 一个接口」
 
-![大模型部署系统由网关、上下文组装、模型路由、推理服务、缓存、RAG、工具、安全和监控组成的架构图](/llm-first-principles/12-llm-engineering/deployment-system.png)
+![大模型部署系统由网关、上下文组装、模型路由、推理服务、缓存、RAG、工具、安全和监控组成的架构图](/llm-first-principles/12-llm-engineering/deployment-system.webp)
 
 一个真实的大模型产品，通常不会是：
 
@@ -718,7 +718,7 @@ RAG、工具调用、数据库、工作流和审批，不是模型外面的装�
 
 ## 九、可观测性：你不能优化看不见的 token
 
-![TTFT、tokens per second、P95 延迟、成本、错误率、上下文长度和工具延迟共同组成大模型可观测性面板的示意图](/llm-first-principles/12-llm-engineering/observability.png)
+![TTFT、tokens per second、P95 延迟、成本、错误率、上下文长度和工具延迟共同组成大模型可观测性面板的示意图](/llm-first-principles/12-llm-engineering/observability.webp)
 
 传统软件系统也需要监控。
 
@@ -823,7 +823,7 @@ RAG 没检索到证据；
 
 ## 十一、常见误解
 
-![关于长上下文、KV Cache、流式输出、便宜模型、自托管和 Agent 成本的常见误解被逐一拆解的示意图](/llm-first-principles/12-llm-engineering/misconceptions.png)
+![关于长上下文、KV Cache、流式输出、便宜模型、自托管和 Agent 成本的常见误解被逐一拆解的示意图](/llm-first-principles/12-llm-engineering/misconceptions.webp)
 
 **误解一：上下文窗口越大，产品就越聪明。**
 
@@ -855,7 +855,7 @@ GPU 增加的是资源，不自动解决调度、KV Cache、网络、批处理�
 
 ## 十二、产品与工程含义
 
-![产品体验和工程控制围绕模型路由、上下文管理、工具调用、成本护栏和可观测性形成闭环的示意图](/llm-first-principles/12-llm-engineering/product-engineering-implications.png)
+![产品体验和工程控制围绕模型路由、上下文管理、工具调用、成本护栏和可观测性形成闭环的示意图](/llm-first-principles/12-llm-engineering/product-engineering-implications.webp)
 
 理解大模型工程后，我们会重新看 AI 产品设计。
 
@@ -896,7 +896,7 @@ AI 产品里的同一个按钮，背后可能是一段概率生成、上下文�
 
 ## 十三、总结：工程把模型能力变成产品能力
 
-![从 token 生成、KV Cache、成本、调度、部署、可观测性到产品体验的大模型工程总结图](/llm-first-principles/12-llm-engineering/engineering-summary.png)
+![从 token 生成、KV Cache、成本、调度、部署、可观测性到产品体验的大模型工程总结图](/llm-first-principles/12-llm-engineering/engineering-summary.webp)
 
 现在我们可以把这篇文章压缩成几句话：
 

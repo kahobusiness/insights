@@ -8,7 +8,7 @@ export const metadata = {
 
 # 10：Tool Use：让大模型从「会说」走向「会做」
 
-![大模型根据用户请求选择外部工具、生成结构化调用、执行动作并把结果带回上下文的封面图](/llm-first-principles/10-tool-use/cover.png)
+![大模型根据用户请求选择外部工具、生成结构化调用、执行动作并把结果带回上下文的封面图](/llm-first-principles/10-tool-use/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -51,7 +51,7 @@ RAG 解决的是证据问题；
 
 ## 一、Tool Use 要解决的不是「模型不会说」，而是「模型不能做」
 
-![大模型被语言边界限制，必须通过工具桥接外部系统才能执行动作的示意图](/llm-first-principles/10-tool-use/cannot-act.png)
+![大模型被语言边界限制，必须通过工具桥接外部系统才能执行动作的示意图](/llm-first-principles/10-tool-use/cannot-act.webp)
 
 很多人第一次听到工具调用时，会把它想成：
 
@@ -133,7 +133,7 @@ SKU-1024 当前可售库存为 37 件，其中另有 8 件已被预留，数据�
 
 ## 二、为什么不能让模型直接做事
 
-![大模型的直接动作路径被阻断，必须经过接口、权限、审计和失败处理等控制门后才能连接外部系统的示意图](/llm-first-principles/10-tool-use/direct-action-constraints.png)
+![大模型的直接动作路径被阻断，必须经过接口、权限、审计和失败处理等控制门后才能连接外部系统的示意图](/llm-first-principles/10-tool-use/direct-action-constraints.webp)
 
 一个自然的问题是：
 
@@ -224,7 +224,7 @@ Tool Use 的第一步，就是把自然语言意图压成一个确定的调用�
 
 ## 三、工具调用的基本循环：意图、调用、执行、观察
 
-![用户请求经过模型理解、结构化工具调用、外部执行、观察结果返回和继续生成的循环图](/llm-first-principles/10-tool-use/tool-call-loop.png)
+![用户请求经过模型理解、结构化工具调用、外部执行、观察结果返回和继续生成的循环图](/llm-first-principles/10-tool-use/tool-call-loop.webp)
 
 一个最基本的工具调用循环，可以写成这样：
 
@@ -324,7 +324,7 @@ Tool Use 的第一步，就是把自然语言意图压成一个确定的调用�
 
 ## 四、Tool Schema：语言和世界之间的契约
 
-![自然语言意图被压缩成结构化 tool schema，并经过校验后连接外部 API 的示意图](/llm-first-principles/10-tool-use/schema-contract.png)
+![自然语言意图被压缩成结构化 tool schema，并经过校验后连接外部 API 的示意图](/llm-first-principles/10-tool-use/schema-contract.webp)
 
 工具不是随便暴露给模型的一段代码。
 
@@ -412,7 +412,7 @@ Tool Use 的第一步，就是把自然语言意图压成一个确定的调用�
 
 ## 五、工具选择：模型决定意图，系统控制边界
 
-![模型从多个候选工具中选择一个合适工具，并在系统边界内通过校验后执行的示意图](/llm-first-principles/10-tool-use/tool-selection.png)
+![模型从多个候选工具中选择一个合适工具，并在系统边界内通过校验后执行的示意图](/llm-first-principles/10-tool-use/tool-selection.webp)
 
 工具调用里有一个容易被忽略的问题：
 
@@ -475,7 +475,7 @@ cancel_order
 
 ## 六、读工具和写工具：风险完全不同
 
-![低风险读工具和高风险写工具被分成两个区域，并通过确认和权限门控区分的示意图](/llm-first-principles/10-tool-use/read-action-tools.png)
+![低风险读工具和高风险写工具被分成两个区域，并通过确认和权限门控区分的示意图](/llm-first-principles/10-tool-use/read-action-tools.webp)
 
 不是所有工具都一样危险。
 
@@ -532,7 +532,7 @@ cancel_order
 
 ## 七、权限边界：模型不能替用户拥有权限
 
-![用户身份、权限策略、允许动作、被拒绝动作和审计日志共同组成工具权限边界的示意图](/llm-first-principles/10-tool-use/permissions-boundary.png)
+![用户身份、权限策略、允许动作、被拒绝动作和审计日志共同组成工具权限边界的示意图](/llm-first-principles/10-tool-use/permissions-boundary.webp)
 
 Tool Use 里有一个必须守住的原则：
 
@@ -587,7 +587,7 @@ Tool Use 让模型能做事。
 
 ## 八、工具结果进入上下文：观察也是一种证据
 
-![工具成功或失败的结果作为观察返回上下文，模型据此继续生成或重试的循环图](/llm-first-principles/10-tool-use/observation-loop.png)
+![工具成功或失败的结果作为观察返回上下文，模型据此继续生成或重试的循环图](/llm-first-principles/10-tool-use/observation-loop.webp)
 
 工具执行后，系统会把结果返回给模型。
 
@@ -653,7 +653,7 @@ RAG 的证据通常来自外部知识；
 
 ## 九、Tool Use 和 RAG 的区别
 
-![RAG 从文档检索证据，Tool Use 通过 API 读取实时系统或执行动作，两者进入模型上下文的对比图](/llm-first-principles/10-tool-use/tool-use-vs-rag.png)
+![RAG 从文档检索证据，Tool Use 通过 API 读取实时系统或执行动作，两者进入模型上下文的对比图](/llm-first-principles/10-tool-use/tool-use-vs-rag.webp)
 
 RAG 和 Tool Use 经常一起出现。
 
@@ -700,7 +700,7 @@ Tool Use 的核心是：
 
 ## 十、产品和工程：工具是能力边界，不是按钮集合
 
-![工具注册、schema、校验、执行、可观测性、确认界面和评估共同构成产品工程栈的示意图](/llm-first-principles/10-tool-use/product-engineering.png)
+![工具注册、schema、校验、执行、可观测性、确认界面和评估共同构成产品工程栈的示意图](/llm-first-principles/10-tool-use/product-engineering.webp)
 
 做 Tool Use 产品时，一个常见误区是：
 
@@ -811,7 +811,7 @@ Tool Use 的评估不能只看答案像不像。
 
 ## 十一、常见误解
 
-![关于工具调用、模型权限、API 暴露、确认流程和 Agent 的常见误解被过滤的示意图](/llm-first-principles/10-tool-use/tool-use-misconceptions.png)
+![关于工具调用、模型权限、API 暴露、确认流程和 Agent 的常见误解被过滤的示意图](/llm-first-principles/10-tool-use/tool-use-misconceptions.webp)
 
 **误解一：Tool Use 就是让模型联网。**
 
@@ -839,7 +839,7 @@ Tool Use 的评估不能只看答案像不像。
 
 ## 十二、总结：Tool Use 是把意图接到外部世界
 
-![用户意图、模型、结构化调用、外部工具、执行结果和下一步 Agent 系统共同构成 Tool Use 总结图](/llm-first-principles/10-tool-use/tool-use-summary.png)
+![用户意图、模型、结构化调用、外部工具、执行结果和下一步 Agent 系统共同构成 Tool Use 总结图](/llm-first-principles/10-tool-use/tool-use-summary.webp)
 
 现在我们可以把本文压缩成几句话：
 

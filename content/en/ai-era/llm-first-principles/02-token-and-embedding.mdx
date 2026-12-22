@@ -8,7 +8,7 @@ export const metadata = {
 
 # 02: Token and Embedding: How Language Becomes Numbers
 
-![Abstract language symbols split into tokens, mapped into embedding vectors, and passed into a neural network](/llm-first-principles/02-token-and-embedding/cover.png)
+![Abstract language symbols split into tokens, mapped into embedding vectors, and passed into a neural network](/llm-first-principles/02-token-and-embedding/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -41,7 +41,7 @@ This post explains "how the thing being predicted becomes computable."
 
 ## 1. Why We Cannot Just Feed Sentences to a Model
 
-![Abstract characters and word fragments receive naive independent ids, then become fragmented and misaligned](/llm-first-principles/02-token-and-embedding/naive-numbering.png)
+![Abstract characters and word fragments receive naive independent ids, then become fragmented and misaligned](/llm-first-principles/02-token-and-embedding/naive-numbering.webp)
 
 Let's think about neural networks in the plainest possible way.
 
@@ -77,7 +77,7 @@ So how is a sentence split into tokens?
 
 ## 2. Tokenizer: Cutting Continuous Language into Discrete Tokens
 
-![A continuous abstract text stream split by a tokenizer into token cards of different widths](/llm-first-principles/02-token-and-embedding/tokenization.png)
+![A continuous abstract text stream split by a tokenizer into token cards of different widths](/llm-first-principles/02-token-and-embedding/tokenization.webp)
 
 The component that cuts text into tokens is called a tokenizer. Despite the Chinese translation sometimes sounding like "word segmentation," this is not the same as dictionary-based Chinese word segmentation such as jieba. Modern tokenizers often work with bytes, characters, or subword fragments. They may merge adjacent Chinese characters into one token, or split text more finely depending on the vocabulary.
 
@@ -151,7 +151,7 @@ Token is not a tiny implementation detail. It determines the resolution at which
 
 ## 3. Token Id: The Model Sees an Index Before It Sees Meaning
 
-![Tokens first become arbitrary ids before a lookup table maps them into embedding vectors](/llm-first-principles/02-token-and-embedding/token-id-lookup.png)
+![Tokens first become arbitrary ids before a lookup table maps them into embedding vectors](/llm-first-principles/02-token-and-embedding/token-id-lookup.webp)
 
 After tokens are produced, they still cannot directly enter the neural network. Each token is first mapped to an integer called a token id.
 
@@ -189,7 +189,7 @@ That is why the model needs the next step: mapping token ids into embeddings.
 
 ## 4. Embedding: Turning Discrete Symbols into Learnable Vectors
 
-![Colored tokens map to ids, then look up high-dimensional embedding vectors before flowing into a neural network](/llm-first-principles/02-token-and-embedding/id-to-embedding.png)
+![Colored tokens map to ids, then look up high-dimensional embedding vectors before flowing into a neural network](/llm-first-principles/02-token-and-embedding/id-to-embedding.webp)
 
 An embedding is a vector representation of a token in a high-dimensional space.
 
@@ -226,7 +226,7 @@ This is the key value of embedding: it turns discrete symbols into points in a c
 
 ## 5. Embedding Is Not a Dictionary. It Is a Space of Relationships.
 
-![Similar tokens cluster in a high-dimensional vector space while one token moves along context-dependent paths to different semantic regions](/llm-first-principles/02-token-and-embedding/embedding-space.png)
+![Similar tokens cluster in a high-dimensional vector space while one token moves along context-dependent paths to different semantic regions](/llm-first-principles/02-token-and-embedding/embedding-space.webp)
 
 Many introductions describe embeddings as "meaning vectors." That is helpful, but it can also mislead.
 
@@ -282,7 +282,7 @@ In the next post, when we discuss Transformer and Attention, we will continue th
 
 ## 6. Why Can Vectors Express Meaning?
 
-![High-dimensional vector space represents meaning through relative positions, clusters, and directional relationships](/llm-first-principles/02-token-and-embedding/vector-semantics.png)
+![High-dimensional vector space represents meaning through relative positions, clusters, and directional relationships](/llm-first-principles/02-token-and-embedding/vector-semantics.webp)
 
 There is an intuitive hurdle here:
 
@@ -320,7 +320,7 @@ It is not "where the model's soul lives." It is simply a very effective mathemat
 
 ## 7. Tokenization Shapes Product Experience
 
-![The same input can split into token streams of different lengths, affecting cost, latency, and context budget](/llm-first-principles/02-token-and-embedding/tokenization-product-impact.png)
+![The same input can split into token streams of different lengths, affecting cost, latency, and context budget](/llm-first-principles/02-token-and-embedding/tokenization-product-impact.webp)
 
 Once you understand tokens and embeddings, many product and engineering issues become easier to reason about.
 
@@ -366,7 +366,7 @@ This is why bilingual products should not merely translate English prompts into 
 
 ## 8. Common Misconceptions
 
-![Common misconceptions about tokens and embeddings are filtered toward the correct view of vector relationships](/llm-first-principles/02-token-and-embedding/token-misconceptions.png)
+![Common misconceptions about tokens and embeddings are filtered toward the correct view of vector relationships](/llm-first-principles/02-token-and-embedding/token-misconceptions.webp)
 
 **Misconception 1: A token is a word.**
 
@@ -386,7 +386,7 @@ No. The model first cuts text into tokens, maps them into vectors, computes cont
 
 ## 9. Returning to the Question: How Language Becomes Numbers
 
-![Language becomes model-computable numbers through text, tokens, ids, embeddings, contextual vectors, and neural computation](/llm-first-principles/02-token-and-embedding/language-to-numbers-summary.png)
+![Language becomes model-computable numbers through text, tokens, ids, embeddings, contextual vectors, and neural computation](/llm-first-principles/02-token-and-embedding/language-to-numbers-summary.webp)
 
 We can now compress the whole flow into one chain:
 

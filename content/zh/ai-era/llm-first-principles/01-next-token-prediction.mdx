@@ -8,7 +8,7 @@ export const metadata = {
 
 # 01：LLM 的第一性原理：预测下一个 token
 
-![抽象 token 方块穿过神经网络并分叉成候选下一个 token 的封面图](/llm-first-principles/01-next-token-prediction/cover.png)
+![抽象 token 方块穿过神经网络并分叉成候选下一个 token 的封面图](/llm-first-principles/01-next-token-prediction/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -64,7 +64,7 @@ export const metadata = {
 
 ## 一、模型看到的不是句子，而是 token
 
-![一条连续内容被分割成不同大小 token 方块并进入模型输入层的示意图](/llm-first-principles/01-next-token-prediction/tokens.png)
+![一条连续内容被分割成不同大小 token 方块并进入模型输入层的示意图](/llm-first-principles/01-next-token-prediction/tokens.webp)
 
 我们不妨从大模型的使用体验开始聊起，现在的你大概已经很习惯这样使用大模型了：
 
@@ -150,7 +150,7 @@ function add(a, b) { return
 
 ## 二、模型训练的任务很简单：预测下一个 token
 
-![模型用真实下一个 token 作为训练目标，通过预测分布和误差反馈更新参数的示意图](/llm-first-principles/01-next-token-prediction/training-next-token.png)
+![模型用真实下一个 token 作为训练目标，通过预测分布和误差反馈更新参数的示意图](/llm-first-principles/01-next-token-prediction/training-next-token.webp)
 
 知道了 token，再看训练。大模型最基础的训练任务叫 next-token prediction，也就是预测下一个 token。
 
@@ -188,7 +188,7 @@ function add(a, b) { return
 
 ## 三、模型不是给答案，而是给概率
 
-![模型从上下文计算出多个候选 token 概率，并在低温到高温之间呈现不同采样范围的示意图](/llm-first-principles/01-next-token-prediction/probability-distribution.png)
+![模型从上下文计算出多个候选 token 概率，并在低温到高温之间呈现不同采样范围的示意图](/llm-first-principles/01-next-token-prediction/probability-distribution.webp)
 
 那么模型真的知道正确答案么？其实不然。它的每一步输出，都是一组概率。
 
@@ -237,7 +237,7 @@ temperature 高：更多样、更发散
 
 ## 四、Transformer 与注意力机制：「现在该看哪里」
 
-![不同强度的注意力连线从上下文 token 指向当前 token，表示模型在生成时选择重点参考位置的示意图](/llm-first-principles/01-next-token-prediction/attention.png)
+![不同强度的注意力连线从上下文 token 指向当前 token，表示模型在生成时选择重点参考位置的示意图](/llm-first-principles/01-next-token-prediction/attention.webp)
 
 每次预测 token 时，模型都要参考前方所有内容。但上下文里那么多东西，且相关性有强有弱，当前 token 的生成到底该参考哪里？
 
@@ -273,7 +273,7 @@ Transformer 之所以重要，很大一部分原因就在这里。它里面的 A
 
 ## 五、让「预测」看起来像是「理解」
 
-![大量语言痕迹被模型压缩成可复用结构，并在输出中表现出类似理解能力的示意图](/llm-first-principles/01-next-token-prediction/prediction-as-understanding.png)
+![大量语言痕迹被模型压缩成可复用结构，并在输出中表现出类似理解能力的示意图](/llm-first-principles/01-next-token-prediction/prediction-as-understanding.webp)
 
 到这里，最关键的问题来了：
 
@@ -301,7 +301,7 @@ Transformer 之所以重要，很大一部分原因就在这里。它里面的 A
 
 ## 六、Scaling Law：通过规模，把简单任务，推到复杂能力
 
-![模型规模、数据和计算增长后，简单预测任务逐步跨过复杂能力阈值的示意图](/llm-first-principles/01-next-token-prediction/scaling-bridge.png)
+![模型规模、数据和计算增长后，简单预测任务逐步跨过复杂能力阈值的示意图](/llm-first-principles/01-next-token-prediction/scaling-bridge.webp)
 
 如果只看「猜下一个 token」，大模型似乎不应该这么厉害。但当几个维度一起放大，事情就会变得很不一样：
 
@@ -342,7 +342,7 @@ Transformer 之所以重要，很大一部分原因就在这里。它里面的 A
 
 ## 七、今天的 AI 产品不只是一个模型
 
-![现代 AI 产品由模型、检索、工具、安全边界、界面和反馈循环共同组成的系统示意图](/llm-first-principles/01-next-token-prediction/system-stack.png)
+![现代 AI 产品由模型、检索、工具、安全边界、界面和反馈循环共同组成的系统示意图](/llm-first-principles/01-next-token-prediction/system-stack.webp)
 
 还有一点也很重要。
 
@@ -389,7 +389,7 @@ Agent 框架让模型围绕目标一步步行动。
 
 ## 八、重新回答：大模型到底是什么
 
-![大语言模型由概率预测、世界结构压缩和产品系统共同组成的总结示意图](/llm-first-principles/01-next-token-prediction/llm-summary.png)
+![大语言模型由概率预测、世界结构压缩和产品系统共同组成的总结示意图](/llm-first-principles/01-next-token-prediction/llm-summary.webp)
 
 现在我们可以回到开头的问题。大模型到底是什么？
 

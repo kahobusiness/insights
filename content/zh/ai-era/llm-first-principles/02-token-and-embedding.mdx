@@ -8,7 +8,7 @@ export const metadata = {
 
 # 02：Token 与 Embedding：语言如何变成模型能处理的数字
 
-![抽象语言符号被切分成 token，再映射成 embedding 向量并进入神经网络的封面图](/llm-first-principles/02-token-and-embedding/cover.png)
+![抽象语言符号被切分成 token，再映射成 embedding 向量并进入神经网络的封面图](/llm-first-principles/02-token-and-embedding/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -40,7 +40,7 @@ export const metadata = {
 
 ## 一、为什么不能直接把句子丢给模型
 
-![抽象字符和词片段被逐个编号后出现碎片化和错位问题的示意图](/llm-first-principles/02-token-and-embedding/naive-numbering.png)
+![抽象字符和词片段被逐个编号后出现碎片化和错位问题的示意图](/llm-first-principles/02-token-and-embedding/naive-numbering.webp)
 
 让我们把大模型的神经网络掰开来看，模型内部由很多矩阵乘法、加法、归一化和非线性变换。无论它外面包装得多像一个聊天对象，其底层逻辑依然是数字运算。
 
@@ -74,7 +74,7 @@ I like apples
 
 ## 二、Tokenizer：把连续语言切成离散 token
 
-![一条连续的抽象文本流被 tokenizer 切分成不同宽度 token 卡片的示意图](/llm-first-principles/02-token-and-embedding/tokenization.png)
+![一条连续的抽象文本流被 tokenizer 切分成不同宽度 token 卡片的示意图](/llm-first-principles/02-token-and-embedding/tokenization.webp)
 
 负责把句子切分成 token 的组件叫 tokenizer，也常被翻译成「分词器」。不过这里的「分词」不要理解成 jieba 那种按中文词语做语言学分词；主流 tokenizer 往往基于字节、字符或子词片段，有时会把相邻汉字合并成一个 token，有时也会拆得更细。
 
@@ -132,7 +132,7 @@ un / believe / able
 
 ## 三、Token id：模型先看到的是编号，不是意义
 
-![token 先变成任意编号，再通过查表进入 embedding 向量空间的示意图](/llm-first-principles/02-token-and-embedding/token-id-lookup.png)
+![token 先变成任意编号，再通过查表进入 embedding 向量空间的示意图](/llm-first-principles/02-token-and-embedding/token-id-lookup.webp)
 
 token 被切出来以后，还不能直接进入神经网络。它会先被映射成一个整数编号，也就是 token id。
 
@@ -170,7 +170,7 @@ token id 本身没有语义。
 
 ## 四、Embedding：把离散符号变成可学习的向量
 
-![彩色 token 先映射成编号，再查表变成高维 embedding 向量并流入神经网络的示意图](/llm-first-principles/02-token-and-embedding/id-to-embedding.png)
+![彩色 token 先映射成编号，再查表变成高维 embedding 向量并流入神经网络的示意图](/llm-first-principles/02-token-and-embedding/id-to-embedding.webp)
 
 embedding 可以理解成每个 token 在高维空间里的一个向量表示。
 
@@ -207,7 +207,7 @@ token id → embedding 向量
 
 ## 五、Embedding 不是词典，而是关系空间
 
-![高维向量空间中相似 token 聚成不同簇，同一个 token 沿上下文轨迹移动到不同语义位置的示意图](/llm-first-principles/02-token-and-embedding/embedding-space.png)
+![高维向量空间中相似 token 聚成不同簇，同一个 token 沿上下文轨迹移动到不同语义位置的示意图](/llm-first-principles/02-token-and-embedding/embedding-space.webp)
 
 很多介绍会说 embedding 是「词义向量」。这个说法有帮助，但也容易让人误会。
 
@@ -263,7 +263,7 @@ Transformer 根据上下文，把初始表示更新成上下文表示。
 
 ## 六、为什么向量能表达语义
 
-![高维向量空间中 token 通过相对位置、聚类和方向关系表达语义的示意图](/llm-first-principles/02-token-and-embedding/vector-semantics.png)
+![高维向量空间中 token 通过相对位置、聚类和方向关系表达语义的示意图](/llm-first-principles/02-token-and-embedding/vector-semantics.webp)
 
 这里可能会有一个直觉上的坎：
 
@@ -301,7 +301,7 @@ Transformer 根据上下文，把初始表示更新成上下文表示。
 
 ## 七、Tokenization 会影响产品体验
 
-![同一段输入被切成不同长度 token 流，从而影响成本、延迟和上下文预算的示意图](/llm-first-principles/02-token-and-embedding/tokenization-product-impact.png)
+![同一段输入被切成不同长度 token 流，从而影响成本、延迟和上下文预算的示意图](/llm-first-principles/02-token-and-embedding/tokenization-product-impact.webp)
 
 理解 token 和 embedding 以后，很多产品和工程问题会变得更清楚。
 
@@ -347,7 +347,7 @@ Transformer 根据上下文，把初始表示更新成上下文表示。
 
 ## 八、常见误解
 
-![关于 token 和 embedding 的常见误解被过滤，并指向向量关系空间的示意图](/llm-first-principles/02-token-and-embedding/token-misconceptions.png)
+![关于 token 和 embedding 的常见误解被过滤，并指向向量关系空间的示意图](/llm-first-principles/02-token-and-embedding/token-misconceptions.webp)
 
 **误解一：token 就是词。**
 
@@ -367,7 +367,7 @@ Transformer 根据上下文，把初始表示更新成上下文表示。
 
 ## 九、总结：语言如何变成模型能处理的数字
 
-![语言从连续文本变成 token、编号、embedding 和上下文向量并进入神经计算的总结图](/llm-first-principles/02-token-and-embedding/language-to-numbers-summary.png)
+![语言从连续文本变成 token、编号、embedding 和上下文向量并进入神经计算的总结图](/llm-first-principles/02-token-and-embedding/language-to-numbers-summary.webp)
 
 现在我们可以把整个过程压缩成一条链路：
 

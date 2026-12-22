@@ -8,7 +8,7 @@ export const metadata = {
 
 # 07: Inference and Generation: Temperature, Context Window, and Token-by-Token Output
 
-![A context window enters a model, becomes a next-token probability distribution, and is sampled into a token stream](/llm-first-principles/07-inference-and-generation/cover.png)
+![A context window enters a model, becomes a next-token probability distribution, and is sampled into a token stream](/llm-first-principles/07-inference-and-generation/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -53,7 +53,7 @@ The core sentence of this post is:
 
 ## 1. Inference Is Not "Thinking of the Whole Answer First"
 
-![The model does not prepare a complete answer first; it gradually traces a token path through probability space](/llm-first-principles/07-inference-and-generation/not-prewritten-answer.png)
+![The model does not prepare a complete answer first; it gradually traces a token path through probability space](/llm-first-principles/07-inference-and-generation/not-prewritten-answer.webp)
 
 Start with an intuitive mistake.
 
@@ -120,7 +120,7 @@ They are not commands injected into a human-like mind. They shape the context vi
 
 ## 2. The Next-Token Distribution: A Ranked Table of Possibilities
 
-![The model turns the current context into a probability distribution over candidate next tokens instead of producing a full paragraph at once](/llm-first-principles/07-inference-and-generation/probability-distribution.png)
+![The model turns the current context into a probability distribution over candidate next tokens instead of producing a full paragraph at once](/llm-first-principles/07-inference-and-generation/probability-distribution.webp)
 
 During inference, the first thing the model produces is not a sentence. It produces a set of scores.
 
@@ -189,7 +189,7 @@ During inference, the parameters are already fixed. The model is no longer learn
 
 ## 3. Sampling and Temperature: Why the Same Model Can Answer Differently
 
-![Low, medium, and high temperature respectively make the next-token distribution sharper, balanced, or flatter](/llm-first-principles/07-inference-and-generation/temperature-effect.png)
+![Low, medium, and high temperature respectively make the next-token distribution sharper, balanced, or flatter](/llm-first-principles/07-inference-and-generation/temperature-effect.webp)
 
 Once we have the next-token distribution, the system must choose.
 
@@ -278,7 +278,7 @@ Together, these parameters shape the stability and diversity of model output.
 
 ## 4. Context Window: The Model Remembers Tokens Placed in the Window
 
-![In a long conversation, only tokens inside the active context window can be used by the model for the next generation step](/llm-first-principles/07-inference-and-generation/context-window.png)
+![In a long conversation, only tokens inside the active context window can be used by the model for the next generation step](/llm-first-principles/07-inference-and-generation/context-window.webp)
 
 Now let us talk about the context window.
 
@@ -348,7 +348,7 @@ important constraints are not buried.
 
 ## 5. Token-by-Token Output: Why Answers Appear Gradually
 
-![In the autoregressive generation loop, the model repeatedly moves through context, forward pass, probability distribution, sampling, and token appending](/llm-first-principles/07-inference-and-generation/autoregressive-loop.png)
+![In the autoregressive generation loop, the model repeatedly moves through context, forward pass, probability distribution, sampling, and token appending](/llm-first-principles/07-inference-and-generation/autoregressive-loop.webp)
 
 Now let us return to one of the most visible behaviors:
 
@@ -424,7 +424,7 @@ without a stopping strategy, the model may keep adding irrelevant content.
 
 ## 6. Stopping: How Does the Model Know It Is Done?
 
-![A token stream stops after passing through end tokens, length limits, stop sequences, and structure validation](/llm-first-principles/07-inference-and-generation/stop-generation.png)
+![A token stream stops after passing through end tokens, length limits, stop sequences, and structure validation](/llm-first-principles/07-inference-and-generation/stop-generation.webp)
 
 If the model generates one token at a time, when does it stop?
 
@@ -509,7 +509,7 @@ Stopping is not merely a writing issue. It is part of the generation system.
 
 ## 7. Product and Engineering: Treat Generation Settings as Experience Controls
 
-![Generation settings such as randomness, length, stop boundaries, and structure validation act as product experience controls](/llm-first-principles/07-inference-and-generation/generation-controls-product.png)
+![Generation settings such as randomness, length, stop boundaries, and structure validation act as product experience controls](/llm-first-principles/07-inference-and-generation/generation-controls-product.webp)
 
 Once we understand inference and generation, we can design AI products more clearly.
 
@@ -564,7 +564,7 @@ This is the difference between "can talk" and "is usable."
 
 ## 8. Common Misunderstandings
 
-![Common misunderstandings about inference and generation are filtered toward the correct view of an autoregressive probability path](/llm-first-principles/07-inference-and-generation/generation-misconceptions.png)
+![Common misunderstandings about inference and generation are filtered toward the correct view of an autoregressive probability path](/llm-first-principles/07-inference-and-generation/generation-misconceptions.webp)
 
 **Misunderstanding 1: Higher temperature makes the model smarter.**
 
@@ -608,7 +608,7 @@ So a reasoning model is not a model that suddenly escapes token generation. It i
 
 ## 10. Summary: Generation Is a Probability Path, Not Answer Printing
 
-![Context, probability distribution, sampling, token appending, and stopping conditions form the generation loop](/llm-first-principles/07-inference-and-generation/generation-summary.png)
+![Context, probability distribution, sampling, token appending, and stopping conditions form the generation loop](/llm-first-principles/07-inference-and-generation/generation-summary.webp)
 
 We can compress this post into a few sentences:
 

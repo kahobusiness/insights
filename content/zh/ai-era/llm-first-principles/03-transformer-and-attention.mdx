@@ -8,7 +8,7 @@ export const metadata = {
 
 # 03：Transformer 与 Attention：模型如何「看见」上下文
 
-![抽象 token 序列进入多层 Transformer，并通过注意力连接生成下一个 token 概率的封面图](/llm-first-principles/03-transformer-and-attention/cover.png)
+![抽象 token 序列进入多层 Transformer，并通过注意力连接生成下一个 token 概率的封面图](/llm-first-principles/03-transformer-and-attention/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -62,7 +62,7 @@ embedding 已经把每个 token 变成了向量，
 
 ## 一、模型无法一眼读懂句子，它需要不断融合上下文来「理解」
 
-![token 向量穿过多层 Transformer 后逐渐吸收上下文信息的示意图](/llm-first-principles/03-transformer-and-attention/context-update.png)
+![token 向量穿过多层 Transformer 后逐渐吸收上下文信息的示意图](/llm-first-principles/03-transformer-and-attention/context-update.webp)
 
 先建立一个概念：句子进入模型后，模型并不能一下子就读懂句中要表达的「意思」。
 
@@ -107,7 +107,7 @@ function add(a, b) {
 
 ## 二、Attention 解决的核心问题：当前 token 应该看哪里
 
-![当前 token 通过不同强度的注意力连线选择上下文中该参考哪些 token 的示意图](/llm-first-principles/03-transformer-and-attention/attention-focus.png)
+![当前 token 通过不同强度的注意力连线选择上下文中该参考哪些 token 的示意图](/llm-first-principles/03-transformer-and-attention/attention-focus.webp)
 
 Transformer 里最出名的机制叫 Attention，通常翻译成「注意力机制」。
 
@@ -153,7 +153,7 @@ Transformer 里最出名的机制叫 Attention，通常翻译成「注意力机�
 
 ## 三、Self-Attention：在同一段上下文里找参考对象
 
-![生成式 self-attention 中当前 token 只参考前文 token 的注意力弧线示意图](/llm-first-principles/03-transformer-and-attention/self-attention.png)
+![生成式 self-attention 中当前 token 只参考前文 token 的注意力弧线示意图](/llm-first-principles/03-transformer-and-attention/self-attention.webp)
 
 大模型里常说的 Attention，多数时候指的是 self-attention，也就是「自注意力」。
 
@@ -201,7 +201,7 @@ self-attention 根据上下文重新定位它；
 
 ## 四、Q、K、V：Attention 是怎么算出来的
 
-![Query 与多个 Key 匹配后，从相关 Value 汇总信息回当前 token 的示意图](/llm-first-principles/03-transformer-and-attention/qkv-attention.png)
+![Query 与多个 Key 匹配后，从相关 Value 汇总信息回当前 token 的示意图](/llm-first-principles/03-transformer-and-attention/qkv-attention.webp)
 
 如果只停留在「当前 token 看哪里」这个比喻，容易觉得 Attention 有点玄学。我们稍微往技术机制里走一步。看看技术上，每个 token 是如何决定自己应该看哪里的。
 
@@ -249,7 +249,7 @@ Value：如果别人要参考我，我能提供什么内容？
 
 ## 五、Multi-Head Attention：模型需要同时计算上下文中的多种关系
 
-![同一段 token 上下文并行进入多组 attention head 并合并输出的示意图](/llm-first-principles/03-transformer-and-attention/multi-head-attention.png)
+![同一段 token 上下文并行进入多组 attention head 并合并输出的示意图](/llm-first-principles/03-transformer-and-attention/multi-head-attention.webp)
 
 现实世界中，上下文里的关系通常不止一种。
 
@@ -282,7 +282,7 @@ Value：如果别人要参考我，我能提供什么内容？
 
 ## 六、位置信息：模型还需要知道谁在前、谁在后
 
-![相同 token 在不同顺序中加入位置信息后，模型才能区分前后关系的示意图](/llm-first-principles/03-transformer-and-attention/positional-information.png)
+![相同 token 在不同顺序中加入位置信息后，模型才能区分前后关系的示意图](/llm-first-principles/03-transformer-and-attention/positional-information.webp)
 
 Attention 有一个很有意思的问题：它天然更关注 token 之间的相关性，但序列里的位置也很重要。
 
@@ -310,7 +310,7 @@ Attention 让模型知道 token 之间该建立什么关系；
 
 ## 七、Transformer 层：Attention 之后还要加工
 
-![一个 Transformer 层中 token 向量经过 attention、前馈加工和残差路径后更新的示意图](/llm-first-principles/03-transformer-and-attention/transformer-block.png)
+![一个 Transformer 层中 token 向量经过 attention、前馈加工和残差路径后更新的示意图](/llm-first-principles/03-transformer-and-attention/transformer-block.webp)
 
 Attention 很重要，但 Transformer 不只有 Attention。
 
@@ -342,7 +342,7 @@ Layer normalization：让数值分布更稳定，训练更容易。
 
 ## 八、生成下一个 token 时，模型看的是整个上下文状态
 
-![上下文窗口经过多层 Transformer 后形成整体上下文状态，并输出下一 token 候选分布的示意图](/llm-first-principles/03-transformer-and-attention/context-state-next-token.png)
+![上下文窗口经过多层 Transformer 后形成整体上下文状态，并输出下一 token 候选分布的示意图](/llm-first-principles/03-transformer-and-attention/context-state-next-token.webp)
 
 现在我们把这篇文章和第一篇连起来。
 
@@ -386,7 +386,7 @@ Layer normalization：让数值分布更稳定，训练更容易。
 
 ## 九、这对产品和工程意味着什么
 
-![混乱上下文与清晰上下文会让模型注意力分别分散或聚焦的产品工程示意图](/llm-first-principles/03-transformer-and-attention/attention-product-engineering.png)
+![混乱上下文与清晰上下文会让模型注意力分别分散或聚焦的产品工程示意图](/llm-first-principles/03-transformer-and-attention/attention-product-engineering.webp)
 
 理解 Transformer 和 Attention 以后，很多实践经验会变得没那么玄学。
 
@@ -450,7 +450,7 @@ RAG 不是把模型变成数据库。它更像是在生成前，把最可能有�
 
 ## 十、常见误解
 
-![关于 attention 的常见误解被过滤，并指向多头注意力关系网络的示意图](/llm-first-principles/03-transformer-and-attention/attention-misconceptions.png)
+![关于 attention 的常见误解被过滤，并指向多头注意力关系网络的示意图](/llm-first-principles/03-transformer-and-attention/attention-misconceptions.webp)
 
 **误解一：Attention 就等于人类注意力。**
 
@@ -470,7 +470,7 @@ RAG 不是把模型变成数据库。它更像是在生成前，把最可能有�
 
 ## 十一、总结：模型如何看见上下文
 
-![模型通过位置信息、多层 Transformer 和多头 attention 看见上下文并生成下一 token 的总结图](/llm-first-principles/03-transformer-and-attention/context-seeing-summary.png)
+![模型通过位置信息、多层 Transformer 和多头 attention 看见上下文并生成下一 token 的总结图](/llm-first-principles/03-transformer-and-attention/context-seeing-summary.webp)
 
 现在我们可以把第 3 篇压缩成一条链：
 

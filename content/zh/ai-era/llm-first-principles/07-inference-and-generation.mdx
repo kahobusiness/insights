@@ -8,7 +8,7 @@ export const metadata = {
 
 # 07：推理与生成：temperature、上下文窗口和逐 token 输出
 
-![上下文窗口进入模型后生成下一 token 概率分布，再通过采样逐步输出 token 流的封面图](/llm-first-principles/07-inference-and-generation/cover.png)
+![上下文窗口进入模型后生成下一 token 概率分布，再通过采样逐步输出 token 流的封面图](/llm-first-principles/07-inference-and-generation/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -53,7 +53,7 @@ export const metadata = {
 
 ## 一、推理不是「把答案想好再吐出来」
 
-![大模型不是先准备完整答案，而是在概率空间中逐步走出 token 路径的示意图](/llm-first-principles/07-inference-and-generation/not-prewritten-answer.png)
+![大模型不是先准备完整答案，而是在概率空间中逐步走出 token 路径的示意图](/llm-first-principles/07-inference-and-generation/not-prewritten-answer.webp)
 
 先从一个直觉误区开始。
 
@@ -120,7 +120,7 @@ export const metadata = {
 
 ## 二、下一 token 分布：模型每一步都在给候选项打分
 
-![模型根据当前上下文生成下一 token 候选概率分布，而不是一次性生成完整段落](/llm-first-principles/07-inference-and-generation/probability-distribution.png)
+![模型根据当前上下文生成下一 token 候选概率分布，而不是一次性生成完整段落](/llm-first-principles/07-inference-and-generation/probability-distribution.webp)
 
 推理时，模型输出的第一样东西不是一句话，而是一组分数。
 
@@ -189,7 +189,7 @@ token C：概率 15%
 
 ## 三、采样与 temperature：同一个模型为什么会有不同回答
 
-![低、中、高 temperature 会分别让下一 token 分布变得尖锐、均衡或更平坦](/llm-first-principles/07-inference-and-generation/temperature-effect.png)
+![低、中、高 temperature 会分别让下一 token 分布变得尖锐、均衡或更平坦](/llm-first-principles/07-inference-and-generation/temperature-effect.webp)
 
 有了下一 token 分布后，系统要做一个选择。
 
@@ -278,7 +278,7 @@ top-p 的直觉是：
 
 ## 四、上下文窗口：模型记住的是被放进窗口的 token
 
-![长对话中只有处在当前上下文窗口里的 token 能被模型用于下一步生成](/llm-first-principles/07-inference-and-generation/context-window.png)
+![长对话中只有处在当前上下文窗口里的 token 能被模型用于下一步生成](/llm-first-principles/07-inference-and-generation/context-window.webp)
 
 接下来讲上下文窗口。
 
@@ -348,7 +348,7 @@ top-p 的直觉是：
 
 ## 五、逐 token 输出：为什么回答会一小段一小段出现
 
-![自回归生成循环中，模型反复经历上下文、前向计算、概率分布、采样和追加 token](/llm-first-principles/07-inference-and-generation/autoregressive-loop.png)
+![自回归生成循环中，模型反复经历上下文、前向计算、概率分布、采样和追加 token](/llm-first-principles/07-inference-and-generation/autoregressive-loop.webp)
 
 现在我们再回到一个最直观的体验：
 
@@ -424,7 +424,7 @@ KV cache 会随着上下文和输出变长而变大；
 
 ## 六、停止生成：模型什么时候知道该结束
 
-![token 流经过结束符、长度限制、停止序列和结构校验等条件后停止生成的示意图](/llm-first-principles/07-inference-and-generation/stop-generation.png)
+![token 流经过结束符、长度限制、停止序列和结构校验等条件后停止生成的示意图](/llm-first-principles/07-inference-and-generation/stop-generation.webp)
 
 既然模型是一 token 一 token 地生成，那它什么时候停下来？
 
@@ -509,7 +509,7 @@ JSON 结构没闭合；
 
 ## 七、产品和工程：把生成参数当成体验旋钮
 
-![temperature、长度、停止边界和结构校验等生成参数作为产品体验旋钮的示意图](/llm-first-principles/07-inference-and-generation/generation-controls-product.png)
+![temperature、长度、停止边界和结构校验等生成参数作为产品体验旋钮的示意图](/llm-first-principles/07-inference-and-generation/generation-controls-product.webp)
 
 理解推理与生成后，我们就能更清楚地设计 AI 产品。
 
@@ -564,7 +564,7 @@ system prompt 可以表达规则，但不能替代权限、校验和评估。
 
 ## 八、常见误解
 
-![关于推理与生成的常见误解被过滤，并指向自回归概率路径的正确解释](/llm-first-principles/07-inference-and-generation/generation-misconceptions.png)
+![关于推理与生成的常见误解被过滤，并指向自回归概率路径的正确解释](/llm-first-principles/07-inference-and-generation/generation-misconceptions.webp)
 
 **误解一：temperature 越高，模型越聪明。**
 
@@ -608,7 +608,7 @@ test-time compute：把更多计算放到推理阶段，而不只是训练阶段
 
 ## 十、总结：生成是概率路径，不是答案打印
 
-![上下文、概率分布、采样、追加 token 和停止条件共同组成生成循环的总结图](/llm-first-principles/07-inference-and-generation/generation-summary.png)
+![上下文、概率分布、采样、追加 token 和停止条件共同组成生成循环的总结图](/llm-first-principles/07-inference-and-generation/generation-summary.webp)
 
 现在我们可以把本文压缩成几句话：
 

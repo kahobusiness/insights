@@ -8,7 +8,7 @@ export const metadata = {
 
 # 01: The First Principle of LLMs: Predicting the Next Token
 
-![Abstract token tiles flowing through a neural network and branching into candidate next tokens](/llm-first-principles/01-next-token-prediction/cover.png)
+![Abstract token tiles flowing through a neural network and branching into candidate next tokens](/llm-first-principles/01-next-token-prediction/cover.webp)
 
 <Callout type="info" emoji="🧭">
 
@@ -62,7 +62,7 @@ Next, we will look inside the core mechanism of large language models and gradua
 
 ## 1. The Model Sees Tokens, Not Sentences
 
-![A continuous stream of content split into token tiles of different sizes before entering a model input layer](/llm-first-principles/01-next-token-prediction/tokens.png)
+![A continuous stream of content split into token tiles of different sizes before entering a model input layer](/llm-first-principles/01-next-token-prediction/tokens.webp)
 
 Let's start from the way we use these models today. You are probably already used to asking things like:
 
@@ -148,7 +148,7 @@ Because tokens are the model's basic unit for processing the world.
 
 ## 2. The Training Task Is Simple: Predict the Next Token
 
-![The model uses the true next token as the training target and updates parameters through prediction error feedback](/llm-first-principles/01-next-token-prediction/training-next-token.png)
+![The model uses the true next token as the training target and updates parameters through prediction error feedback](/llm-first-principles/01-next-token-prediction/training-next-token.webp)
 
 Once we understand tokens, we can look at training. The most basic training task of a large language model is called next-token prediction.
 
@@ -186,7 +186,7 @@ That is why a task as small as "predict the next token" can grow into such large
 
 ## 3. The Model Does Not Give an Answer; It Gives Probabilities
 
-![A model turns context into many candidate next tokens with different probabilities, from narrow low-temperature sampling to wider high-temperature sampling](/llm-first-principles/01-next-token-prediction/probability-distribution.png)
+![A model turns context into many candidate next tokens with different probabilities, from narrow low-temperature sampling to wider high-temperature sampling](/llm-first-principles/01-next-token-prediction/probability-distribution.webp)
 
 So does the model really know the correct answer? Not exactly. At every step, what it produces is a set of probabilities.
 
@@ -235,7 +235,7 @@ So during inference, a large language model does not first "think through the wh
 
 ## 4. Transformer and Attention: "Where Should I Look Now?"
 
-![Attention lines of different strengths point from earlier context tokens to the current token being generated](/llm-first-principles/01-next-token-prediction/attention.png)
+![Attention lines of different strengths point from earlier context tokens to the current token being generated](/llm-first-principles/01-next-token-prediction/attention.webp)
 
 Every time the model predicts a token, it has to refer to everything that came before. But the context holds so much, and its pieces vary in relevance — so where exactly should the current prediction look?
 
@@ -271,7 +271,7 @@ Later, when we talk about context engineering, RAG, and tool use, they are all, 
 
 ## 5. How Prediction Starts to Look Like Understanding
 
-![Many language traces are compressed into reusable structure, making prediction look like understanding at the output layer](/llm-first-principles/01-next-token-prediction/prediction-as-understanding.png)
+![Many language traces are compressed into reusable structure, making prediction look like understanding at the output layer](/llm-first-principles/01-next-token-prediction/prediction-as-understanding.webp)
 
 At this point, we reach the central question:
 
@@ -299,7 +299,7 @@ They are powerful because language really does contain a huge amount of human ci
 
 ## 6. Scaling Law: Pushing a Simple Task Into Complex Capability
 
-![As model scale, data, and compute grow, the simple prediction task crosses increasingly complex capability thresholds](/llm-first-principles/01-next-token-prediction/scaling-bridge.png)
+![As model scale, data, and compute grow, the simple prediction task crosses increasingly complex capability thresholds](/llm-first-principles/01-next-token-prediction/scaling-bridge.webp)
 
 If we only look at "guess the next token," large language models should not seem this capable. But when several dimensions scale together, things change:
 
@@ -340,7 +340,7 @@ But emergence is not magic. It does not mean a tiny person who truly understands
 
 ## 7. Today's AI Products Are Not Just One Model
 
-![A modern AI product system composed of a model, retrieval, tools, safety boundaries, interface, and feedback loop](/llm-first-principles/01-next-token-prediction/system-stack.png)
+![A modern AI product system composed of a model, retrieval, tools, safety boundaries, interface, and feedback loop](/llm-first-principles/01-next-token-prediction/system-stack.webp)
 
 One more point matters.
 
@@ -387,7 +387,7 @@ The model itself provides powerful language and reasoning ability. The product c
 
 ## 8. So What Is a Large Language Model?
 
-![A large language model summarized as probabilistic prediction, compressed world structure, and a surrounding product system](/llm-first-principles/01-next-token-prediction/llm-summary.png)
+![A large language model summarized as probabilistic prediction, compressed world structure, and a surrounding product system](/llm-first-principles/01-next-token-prediction/llm-summary.webp)
 
 Now we can return to the opening question. What is a large language model?
 
