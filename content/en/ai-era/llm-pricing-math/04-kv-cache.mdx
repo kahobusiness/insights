@@ -1,19 +1,18 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "04: Cracking Open the KV Cache",
+  heading: "✏️ The Math Behind LLM Pricing 04: Cracking Open the KV Cache, the Villain",
+  seoTitle: "✏️ The Math Behind LLM Pricing 04: Cracking Open the KV Cache, the Villain",
   description: 'Cracking open the KV cache — what those bytes actually contain, what GQA / MLA / cross-layer sharing each solve, and a reverse-engineering of Gemini\'s internal architecture from its public long-context pricing. Plus a three-way framework for telling apart "faster compute" vs "amortization fix" vs "hardware shift" innovations.',
   publishedAt: '2026-05-12'
 }
 
-# ✏️ The Math Behind LLM Pricing 04: Cracking Open the KV Cache, the Villain
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 So far, the KV cache has appeared in our equations as two innocent-looking symbols: `L` (context length) and `b` (bytes per token). We've said it "can't be amortized," but we haven't actually opened it up. This time, we crack it open: what those tens of KB per token actually contain, what GQA / MLA / cross-layer sharing each solve, and — the fun part — **reverse-engineering Gemini's internal architecture from its public long-context pricing**. At the end, we step back and hand you a three-way framework — "faster compute" vs "amortization fix" vs "hardware shift" — so you can classify any AI architecture innovation you read about.
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **Recap**: in the previous post, [From Inference Latency to Inference Cost](./03-latency-to-cost.mdx), we switched to the operator's view and saw what the same equations say when the Y-axis becomes "cost per token." But the KV cache villain only ever appeared as symbols — never opened up. This post fixes that.
 
@@ -27,7 +26,7 @@ Recall the first post's metaphor: the KV cache is "the model's notebook on what 
 
 The core mechanism inside a Transformer is **attention**. Every token **fed into the model** takes its own **Q (Query)** vector and "looks at" the prior context — it dot-products against every historical token's **K** for similarity, then weighted-averages their **V**s by those similarity scores. The result is that token's "hidden state" at its position, which is then used for one thing: **predict the next token**.
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **The easy-to-trip-on point**: every token is **first predicted out**, and only on the **next round, when it gets fed back into the model**, does it compute its own Q/K/V. The actual flow:
 
@@ -413,7 +412,7 @@ So "every innovation is about lowering cost" isn't an illusion — it's the **cu
 
 ## VI. One Recap Box
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **KV cache in one line**: each token carries tens to hundreds of KB of notes, scaling linearly with batch and context length, and **can't be amortized by batching**.
 
@@ -442,7 +441,7 @@ All three reduce cost, but via fundamentally different geometric paths. Being ab
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **Up next**: so far we've stayed **inside a single GPU**. The next post leaves one machine and enters the **multi-GPU cluster** world — what each of the three parallelisms (expert / pipeline / tensor) is actually slicing, what it means that NVLink is 8× faster than InfiniBand, why MoE strongly prefers "within one rack," why Blackwell pushes scale-up from 8 to 72, and the most important question of all: **why model scale was stuck at 1T for so many years before it finally started moving again.**
 

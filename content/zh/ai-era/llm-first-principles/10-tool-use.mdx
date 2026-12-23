@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Tool Use：让大模型从「会说」走向「会做」',
+export const frontmatter = {
+  title: "10：Tool Use",
+  heading: "10：Tool Use：让大模型从「会说」走向「会做」",
+  seoTitle: 'Tool Use：让大模型从「会说」走向「会做」',
   description: '从工具 schema、结构化调用、执行循环、权限边界、读写风险和 RAG 对比出发，解释大模型如何通过 Tool Use 从生成语言走向执行动作。',
   publishedAt: '2026-06-26'
 }
 
-# 10：Tool Use：让大模型从「会说」走向「会做」
-
 ![大模型根据用户请求选择外部工具、生成结构化调用、执行动作并把结果带回上下文的封面图](/llm-first-principles/10-tool-use/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 10 篇。[第 9 篇：RAG](./09-rag.mdx) 解释了如何把外部知识放进上下文，让模型从「凭印象生成」走向「基于证据生成」。现在我们继续往前走一步：如果任务不只是读资料，而是要查库存、计算费用、创建日程、发送邮件、运行代码，大模型应该怎样从「会说」走向「会做」？
 

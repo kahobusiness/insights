@@ -4,7 +4,7 @@
 
 👉 [点击访问](https://insights.kaho.io)
 
-* 基于 [nextra](https://nextra.site)
+* 基于 Next.js + [Fumadocs](https://www.fumadocs.dev/)
 * 利用 Vercel 部署
 * 利用 GitHub 托管
 * 在 PC 端利用 VSCode 对站点进行开发，利用 Typora 进行 Markdown 内容编辑
@@ -20,7 +20,7 @@ This is a casual blog about AI, product design, and travel.
 
 👉 [Visit the blog](https://insights.kaho.io)
 
-* Built with [nextra](https://nextra.site)
+* Built with Next.js + [Fumadocs](https://www.fumadocs.dev/)
 * Deployed via Vercel
 * Hosted on GitHub
 * On PC, site development is done with VSCode, and Markdown content is edited with Typora
@@ -32,3 +32,22 @@ This site will be updated from time to time with insights from a product manager
 
 
 ![preview](public/preview.png)
+## 本地开发 / Development
+
+使用 Node.js 24 和 pnpm 11.9.0。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+生产构建会生成 Pagefind 双语搜索索引。开发环境使用上一次构建的索引。
+
+```sh
+node --test scripts/*.test.mjs
+pnpm build
+node scripts/check-build.mjs
+pnpm start
+```
+
+新增文章时，在 `content/en` 和 `content/zh` 下创建同路径的 MDX，并同步更新各语言目录的 `meta.json` 和 `logs.mdx`。使用 `export const frontmatter` 声明字段，具体要求见 [AGENTS.md](./AGENTS.md)。

@@ -1,13 +1,12 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "01: How Inference Actually Works",
+  heading: "✏️ The Math Behind LLM Pricing 01: How Inference Actually Works — Starting with \"Moving Stuff vs. Computing Stuff\"",
+  seoTitle: "✏️ The Math Behind LLM Pricing 01: How Inference Actually Works — Starting with \"Moving Stuff vs. Computing Stuff\"",
   description: 'A non-technical primer on LLM inference — moving stuff vs. computing stuff. Why ChatGPT outputs one token at a time, why long contexts suddenly cost more, and why no money buys instant answers. Builds intuition for memory-bound, batching, and KV cache.',
   publishedAt: '2026-05-08'
 }
 
-# ✏️ The Math Behind LLM Pricing 01: How Inference Actually Works — Starting with "Moving Stuff vs. Computing Stuff"
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 This is the opening post in a series on LLM inference. Across the series we'll use a bit of math to dig into how LLM inference services get priced — and the structural quirks that come with it: AI's strong scale economies, the small-player trap, and why some pricing tricks just don't work. This first post stays away from formulas and just builds intuition — let's get a feel for things first.
 
@@ -108,7 +107,7 @@ This is what **batching** is fundamentally trying to do:
 
 This also incidentally explains something you may have wondered about: **why can ChatGPT serve so many people at once, with everyone feeling roughly the same speed?** Because everyone is sharing the same parameter move.
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 Note: batch only amortizes across "the same generation step from different users" — it **cannot amortize across different tokens of the same user**. Because tokens for the same user must be serial: token N depends on token N-1.
 
@@ -195,7 +194,7 @@ So "100× more money for 100× more speed" simply isn't possible. The "fast tier
 
 ## VII. One-Picture Summary
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **Inference = "moving stuff" + "computing stuff"**
 

@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Tool Use: From Saying Things to Doing Things',
+export const frontmatter = {
+  title: "10: Tool Use",
+  heading: "10: Tool Use: From Saying Things to Doing Things",
+  seoTitle: 'Tool Use: From Saying Things to Doing Things',
   description: 'A first-principles explanation of tool schemas, structured calls, execution loops, permission boundaries, read/write risk, and how Tool Use differs from RAG.',
   publishedAt: '2026-06-26'
 }
 
-# 10: Tool Use: From Saying Things to Doing Things
-
 ![A model chooses external tools from a user request, emits structured calls, executes actions, and brings results back into context](/llm-first-principles/10-tool-use/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the tenth post in the "Understanding LLMs from First Principles" series. [Post 09: RAG](./09-rag.mdx) explained how external knowledge enters context so a model can move from "generated from impression" to "generated from evidence." Now we take one step further: if a task is not just reading material, but checking inventory, calculating a refund, creating a calendar event, sending an email, or running code, how does a model move from "can say" to "can do"?
 

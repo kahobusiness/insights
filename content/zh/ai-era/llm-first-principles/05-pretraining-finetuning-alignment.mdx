@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: '预训练、微调与对齐：大模型如何从续写机器变成助手',
+export const frontmatter = {
+  title: "05：预训练、微调与对齐",
+  heading: "05：预训练、微调与对齐：大模型如何从续写机器变成助手",
+  seoTitle: '预训练、微调与对齐：大模型如何从续写机器变成助手',
   description: '从预训练、监督微调和偏好对齐出发，解释大模型如何从预测下一个 token 的续写系统，变成能听指令、会协作、有边界感的助手。',
   publishedAt: '2026-06-26'
 }
 
-# 05：预训练、微调与对齐：大模型如何从续写机器变成助手
-
 ![文档、代码和对话 token 流经过预训练、微调和对齐模块后，变成助手界面的封面图](/llm-first-principles/05-pretraining-finetuning-alignment/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 5 篇。[第 4 篇：语言是世界的压缩](./04-language-as-world-compression.mdx) 解释了为什么预测文字会迫使模型学习世界结构。现在我们继续问：如果预训练模型的本质是「续写下一个 token」，它为什么后来会变成一个愿意回答问题、遵守格式、拒绝危险请求、还能像助手一样配合用户的系统？这篇文章就来回答这个问题：预训练、微调与对齐。
 

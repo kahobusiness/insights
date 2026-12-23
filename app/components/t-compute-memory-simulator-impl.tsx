@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
-import { useTheme } from 'nextra-theme-docs'
+import { useTheme } from 'next-themes'
 import {
   CartesianGrid,
   Legend,

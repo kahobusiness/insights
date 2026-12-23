@@ -1,20 +1,20 @@
-import { Callout } from 'nextra/components'
 import { CostBatchSimulator } from '@app/components/cost-batch-simulator'
 
-export const metadata = {
+export const frontmatter = {
+  title: "03: From Inference Latency to Inference Cost",
+  heading: "✏️ The Math Behind LLM Pricing 03: From Inference Latency to Inference Cost",
+  seoTitle: "✏️ The Math Behind LLM Pricing 03: From Inference Latency to Inference Cost",
   description: 'From the latency chart to the cost chart — splitting per-token cost into "amortizable parameter movement + non-amortizable KV + non-amortizable compute." Geometrically shows why running without batching is thousands of times worse, where AI scale economies actually come from, and why "cheap + slow" is physically impossible.',
   publishedAt: '2026-05-13'
 }
 
-# ✏️ The Math Behind LLM Pricing 03: From Inference Latency to Inference Cost
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 Last post we wrote inference as equations and solved for the latency-optimal "sweet spot." This post, let's look at the same equations from a different angle — switch from the user's perspective to the operator's. Same underlying formulas; the Y-axis changes, and the whole story changes with it. By the end, you'll understand why running without batching costs thousands of times more than at the sweet spot, where AI services' famous scale economies actually come from, what the real business logic of third-party inference providers is, and why "expensive + fast" is doable while "cheap + slow" hits a physical wall.
 
 </Callout>
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 **Recap**: in the previous post, [Writing Inference as Equations](./02-inference-as-equations.mdx), we derived "sweet spot ≈ 300 × inverse sparsity" — the latency-optimal batch size. But that chart answers a **user-side** question — "how long do I wait?" This post switches to the **operator side** — "how much do I spend per token produced?"
 
@@ -114,7 +114,7 @@ The latter is exactly what we kept saying — "**KV doesn't amortize**." No matt
 
 ### Putting it together: cost per token
 
-<Callout type="info" emoji="🎯">
+<Callout type="info" icon="🎯">
 
 $$
 \text{Cost/token} = \max\left(\underbrace{\frac{N_{total}}{B \times BW}}_{\text{move-params (hyperbola)}} + \underbrace{\frac{L \times b}{BW}}_{\text{move-KV (constant)}},\ \underbrace{\frac{N_{active}}{C}}_{\text{compute (constant)}}\right)
@@ -386,7 +386,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **Up next**: that "troublemaker" we've been hinting at in the background — **the KV cache** — finally gets unpacked head-on. What exactly is that mysterious `b` (bytes per token)? Why do different models differ so wildly? What problem does each of GQA, MLA, and cross-layer sharing actually solve? The most fun part: we'll **reverse-engineer per-token bytes from Gemini 1.5 Pro's historical long-context tier pricing** — any AI API's pricing structure works like an X-ray, letting you see the internal architecture from the outside.
 

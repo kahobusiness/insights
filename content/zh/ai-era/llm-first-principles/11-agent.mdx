@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Agent：从聊天机器人到任务执行系统',
+export const frontmatter = {
+  title: "11：Agent",
+  heading: "11：Agent：从聊天机器人到任务执行系统",
+  seoTitle: 'Agent：从聊天机器人到任务执行系统',
   description: '从目标、状态、计划、工具循环、记忆、失败恢复、停止条件和工程边界出发，解释大模型 Agent 如何从对话走向持续任务执行。',
   publishedAt: '2026-06-26'
 }
 
-# 11：Agent：从聊天机器人到任务执行系统
-
 ![大模型围绕目标、计划、工具、观察、状态和停止条件组成 Agent 任务执行系统的封面图](/llm-first-principles/11-agent/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 11 篇。[第 10 篇：Tool Use](./10-tool-use.mdx) 解释了大模型如何通过结构化工具调用，从「会说」走向「会做」。现在我们继续往前走一步：如果任务不是调用一次工具，而是需要拆解目标、连续行动、观察结果、修正计划并最终交付，系统应该如何从聊天机器人变成 Agent？
 

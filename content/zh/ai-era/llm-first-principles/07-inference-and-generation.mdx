@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: '推理与生成：temperature、上下文窗口和逐 token 输出',
+export const frontmatter = {
+  title: "07：推理与生成",
+  heading: "07：推理与生成：temperature、上下文窗口和逐 token 输出",
+  seoTitle: '推理与生成：temperature、上下文窗口和逐 token 输出',
   description: '从概率分布、采样、temperature、top-p、上下文窗口和逐 token 生成出发，解释大模型推理时如何把同一个模型变成保守、发散或稳定的回答。',
   publishedAt: '2026-06-26'
 }
 
-# 07：推理与生成：temperature、上下文窗口和逐 token 输出
-
 ![上下文窗口进入模型后生成下一 token 概率分布，再通过采样逐步输出 token 流的封面图](/llm-first-principles/07-inference-and-generation/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 7 篇。[第 6 篇：Scaling Law 与涌现](./06-scaling-laws-and-emergence.mdx) 解释了为什么规模会改变模型的能力边界。现在我们看模型真正回答问题时发生了什么：同一个模型，为什么有时稳定、有时发散？为什么调 temperature 会改变风格？为什么上下文窗口会限制模型记忆？为什么它总是一个 token 一个 token 地输出？
 

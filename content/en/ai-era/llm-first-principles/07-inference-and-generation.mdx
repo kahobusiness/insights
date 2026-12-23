@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Inference and Generation: Temperature, Context Window, and Token-by-Token Output',
+export const frontmatter = {
+  title: "07: Inference and Generation",
+  heading: "07: Inference and Generation: Temperature, Context Window, and Token-by-Token Output",
+  seoTitle: 'Inference and Generation: Temperature, Context Window, and Token-by-Token Output',
   description: 'A first-principles explanation of LLM inference, sampling, temperature, top-p, context windows, stop conditions, and why models generate one token at a time.',
   publishedAt: '2026-06-26'
 }
 
-# 07: Inference and Generation: Temperature, Context Window, and Token-by-Token Output
-
 ![A context window enters a model, becomes a next-token probability distribution, and is sampled into a token stream](/llm-first-principles/07-inference-and-generation/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the seventh post in the "Understanding LLMs from First Principles" series. [Post 06: Scaling Laws and Emergence](./06-scaling-laws-and-emergence.mdx) explained why scale changes model capability boundaries. Now we look at what happens when a model actually answers: why can the same model be stable or exploratory? Why does temperature change style? Why does the context window limit memory? Why does the answer appear one token at a time?
 

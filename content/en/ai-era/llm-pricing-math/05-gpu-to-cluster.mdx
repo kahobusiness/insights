@@ -1,19 +1,18 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "05: From One GPU to a Cluster",
+  heading: "✏️ The Math Behind LLM Pricing 05: From One GPU to a Cluster — Parallelism and Interconnect",
+  seoTitle: "✏️ The Math Behind LLM Pricing 05: From One GPU to a Cluster — Parallelism and Interconnect",
   description: "The first four posts stayed inside a single GPU. This one goes out to the cluster — how models are sliced (pipeline / expert / tensor), what a rack actually is, why MoE strongly prefers a single rack, why scale-up solves bandwidth rather than capacity, and why 1T-scale models only became economically feasible with Blackwell.",
   publishedAt: '2026-05-14'
 }
 
-# ✏️ The Math Behind LLM Pricing 05: From One GPU to a Cluster — Parallelism and Interconnect
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 So far we've been analyzing what happens **inside a single GPU** — what gets moved, what gets computed, who waits for whom. But in reality, frontier models **don't fit on one GPU**: a 700B model at FP8 is 700 GB, while an H100 holds only 80 GB — **you need at least 9 GPUs just to hold one whole model**. The moment we go multi-GPU, a whole new set of questions opens up: how do these GPUs cooperate? Who owns what? How do they pass messages between each other? This post is about that new dimension.
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **Recap**: in [Cracking Open the KV Cache](./04-kv-cache.mdx) we opened up the KV cache and sorted every architecture innovation into three buckets: "faster compute," "amortization fix," and "hardware shift." The "bigger scale-up domains" we discuss here are squarely in the third bucket — push the physical wall back. But the specific problem they solve isn't what your intuition probably thinks.
 
@@ -311,7 +310,7 @@ Training can lean on more elaborate parallelism strategies to make do; but **inf
 
 ## IX. One Recap Box
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **Key facts from this post**:
 
@@ -336,7 +335,7 @@ Training can lean on more elaborate parallelism strategies to make do; but **inf
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **Up next**: so far every post has been about deploying one model. The next one steps back from "one model" to look at an AI company's **whole compute ledger** — how pretraining, RL, and inference balance against each other, where the mysterious "6ND" formula comes from, why GPT-5-class models are roughly **100× over-trained relative to Chinchilla optimal**, and what that means for the industry. The algebra density steps up a notch, but the tools from the first five posts are everything you'll need.
 

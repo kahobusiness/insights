@@ -1,19 +1,18 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "05：从单卡到集群",
+  heading: "✏️ LLM 定价的数学原理 05：从单卡到集群——并行与互联",
+  seoTitle: "✏️ LLM 定价的数学原理 05：从单卡到集群——并行与互联",
   description: '前四篇咱们都在一台 GPU 内部分析——这一篇走出去，看多 GPU 集群：模型怎么切（pipeline / expert / tensor）、rack 是什么、为什么 MoE 偏好一个机柜内、为什么 scale-up 真正解决的是带宽而不是容量、为什么 1T 模型直到 Blackwell 才经济地可行。',
   publishedAt: '2026-05-14'
 }
 
-# ✏️ LLM 定价的数学原理 05：从单卡到集群——并行与互联
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 到目前为止，咱们一直在分析「**一台 GPU 内部**」发生的事——搬什么、算什么、谁等谁。但现实里前沿模型**装不进一张 GPU**：700B 模型在 FP8 下占 700GB，而一张 H100 只有 80GB——**至少 9 张 GPU 才能装下一个完整模型**。一旦涉及多卡，就有了全新的问题：这些 GPU 之间怎么协作？谁负责哪部分？它们之间怎么传消息？这一篇咱们就打开这个新维度。
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **前情提要**：上一篇 [拆开 KV cache 这个「反派」](./04-kv-cache.mdx) 咱们正面拆了 KV cache 的物理构成，并把所有架构创新分成了「算得快 / 经济学优化 / 硬件常数」三类。这一篇要看的「scale-up domain 加大」，本质上就是第三类——硬件常数（让物理墙整体后退）。但它解决的具体问题，跟你直觉里想的可能不一样。
 
@@ -311,7 +310,7 @@ $$
 
 ## 九、一段话总结
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **这一篇的关键事实**：
 
@@ -336,7 +335,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **下一篇预告**：到现在为止咱们都在看「一个模型怎么部署」。下一篇咱们离开「单个模型」的视角，去看一家 AI 公司的**总算力账本**——预训练、RL、推理三者的算力如何平衡、那个神秘的「6ND 公式」是怎么来的、为什么 GPT-5 级模型相对 Chinchilla optimal **过训了约 100 倍**、以及它对产业意味着什么。代数密度会上一个台阶，但你前五篇打下的工具完全够用。
 

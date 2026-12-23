@@ -1,16 +1,14 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: '大模型工程：KV Cache、推理成本与部署系统',
+export const frontmatter = {
+  title: "12：大模型工程",
+  heading: "12：大模型工程：KV Cache、推理成本与部署系统",
+  seoTitle: '大模型工程：KV Cache、推理成本与部署系统',
   description: '从 prefill、decode、KV Cache、长上下文、批处理、推理成本、可观测性和部署架构出发，解释大模型能力如何变成可规模化的产品服务。',
   publishedAt: '2026-06-26'
 }
 
-# 12：大模型工程：KV Cache、推理成本与部署系统
-
 ![大模型推理系统把用户请求、上下文、KV Cache、GPU、工具和可观测性连接成部署架构的封面图](/llm-first-principles/12-llm-engineering/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 12 篇。[第 11 篇：Agent](./11-agent.mdx) 解释了大模型如何从聊天机器人变成任务执行系统。现在我们带入工程视角：如果每个回答都要一个 token 一个 token 地生成，那么成本、延迟、KV Cache、并发和部署架构会对 AI 产品产生哪些影响？它们为什么会成为产品能否规模化的关键？
 
@@ -175,7 +173,7 @@ Tokens per second：后续输出速度有多快。
 
 理解这一点，后面的 KV Cache、成本和部署架构才会变得自然。
 
-<Callout type="important">
+<Callout type="idea">
 
 这一节先建立工程直觉。如果你想把「搬参数」和「做计算」进一步写成公式，并理解为什么 output token 往往比 input token 更贵、batch 的甜蜜点为什么会从硬件常数里推出来，可以继续读《LLM 定价的数学原理》系列的 [01：工作原理、推理速度及推理成本](../llm-pricing-math/01-how-inference-works.mdx) 和 [02：把推理过程写成方程](../llm-pricing-math/02-inference-as-equations.mdx)。
 
@@ -454,7 +452,7 @@ Agent 不只是一次问答。
 
 这就是 KV Cache 和上下文工程之间的关系。
 
-<Callout type="important">
+<Callout type="idea">
 
 如果你想更深入地理解 KV Cache 为什么会成为长上下文定价和架构优化的核心，可以读《LLM 定价的数学原理》[04：拆开 KV cache](../llm-pricing-math/04-kv-cache.mdx)。那一篇会把每个 token 的 KV 字节数、GQA / MLA / 跨层共享，以及如何从长上下文阶梯定价反推出内部架构讲得更细。
 
@@ -587,7 +585,7 @@ KV Cache 改善重复计算；
 调度系统负责在它们之间做权衡。
 ```
 
-<Callout type="important">
+<Callout type="idea">
 
 这一节只保留产品工程层面的判断。如果你想看「每 token 成本」如何由可摊销的参数搬运、摊不掉的 KV、算力下界共同构成，可以读 [03：从推理耗时到推理成本](../llm-pricing-math/03-latency-to-cost.mdx)。如果你还想继续看单卡之外的 GPU 集群、expert / pipeline parallelism、rack、scale-up 与互联如何影响成本下界，可以接着读 [05：从单卡到集群](../llm-pricing-math/05-gpu-to-cluster.mdx)。
 

@@ -1,5 +1,3 @@
-import Gallery from '../../app/components/gallery'
-
 import image0 from '../../public/japan-journey/1st.jpg'
 import image1 from '../../public/japan-journey/321Cheese.jpg'
 import image2 from '../../public/japan-journey/Ashar.jpg'
@@ -35,13 +33,12 @@ export const images = [
    image0, image1, image2, image3, image4, image5, image6, image7, image8, image9, image10, image11, image12, image13, image14, image15, image16, image17, image18, image19, image20, image21, image22, image23, image24, image25, image26, image27, image28, image29
 ];
 
-export const metadata = {
+export const frontmatter = {
+  title: "📷 旅行画册：日本",
+  heading: "📷 旅行画册：日本",
+  seoTitle: "📷 旅行画册：日本",
   description: '端午日本之行的旅行画册：大阪、京都、奈良的街拍、风景与人文瞬间。',
   publishedAt: '2025-07-01'
 }
 
-# 📷 旅行画册：日本
-
-<br/>
-
-<Gallery images={images} />
+<Album images={images} />

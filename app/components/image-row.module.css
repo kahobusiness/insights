@@ -6,7 +6,7 @@
 }
 
 .imageRow > div {
-    flex: 1; /* 默认平分，可通过 ratios prop 覆盖 */
+    flex: 1;
     min-width: 0;
 }
 

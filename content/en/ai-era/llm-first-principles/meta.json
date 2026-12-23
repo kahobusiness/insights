@@ -1,0 +1,19 @@
+{
+  "title": "🌍 LLMs from First Principles",
+  "pages": [
+    "01-next-token-prediction",
+    "02-token-and-embedding",
+    "03-transformer-and-attention",
+    "04-language-as-world-compression",
+    "05-pretraining-finetuning-alignment",
+    "06-scaling-laws-and-emergence",
+    "07-inference-and-generation",
+    "08-hallucination",
+    "09-rag",
+    "10-tool-use",
+    "11-agent",
+    "12-llm-engineering",
+    "13-ai-native-product-design",
+    "14-commercialization-and-future"
+  ]
+}
