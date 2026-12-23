@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: '语言是世界的压缩：为什么预测文字会长出智能',
+export const frontmatter = {
+  title: "04：语言是世界的压缩",
+  heading: "04：语言是世界的压缩：为什么预测文字会长出智能",
+  seoTitle: '语言是世界的压缩：为什么预测文字会长出智能',
   description: '从语言分布、压缩和世界模型出发，解释为什么 next-token prediction 不只是续写文字，也会迫使大模型学习知识、关系和推理结构。',
+  firstPublishedAt: '2026-05-25',
   publishedAt: '2026-06-26'
 }
 
-# 04：语言是世界的压缩：为什么预测文字会长出智能
-
 ![真实世界活动留下文本痕迹，经过语言压缩进入模型，并重新展开成知识、关系和规划结构的封面图](/llm-first-principles/04-language-as-world-compression/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 4 篇。[第 3 篇：Transformer 与 Attention](./03-transformer-and-attention.mdx) 解释了模型如何在上下文里建立 token 之间的关系。现在我们继续往下问：如果模型的训练目标只是预测下一个 token，为什么它会表现出知识、推理、翻译、写代码、规划和解释能力？这篇文章要拆的就是这个问题：语言为什么可以成为世界的压缩。
 

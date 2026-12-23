@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'RAG: Attaching Traceable Knowledge to Models',
+export const frontmatter = {
+  title: "09: RAG",
+  heading: "09: RAG: Attaching Traceable Knowledge to Models",
+  seoTitle: 'RAG: Attaching Traceable Knowledge to Models',
   description: 'A first-principles explanation of RAG, grep-style tool search, retrieval, reranking, context assembly, citations, and evidence-grounded generation.',
+  firstPublishedAt: '2026-06-11',
   publishedAt: '2026-06-26'
 }
 
-# 09: RAG: Attaching Traceable Knowledge to Models
-
 ![A RAG grounding flow connecting external documents, retrieval and reranking, a model, and an answer with citations](/llm-first-principles/09-rag/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the ninth post in the "Understanding LLMs from First Principles" series. [Post 08: The Nature of Hallucination](./08-hallucination.mdx) explained why models can confidently make things up when reliable evidence is missing. Now we look at one of the most common system-level solutions: RAG. How do we connect an external knowledge base to a model so answers move from "generated from impression" to "generated from evidence"?
 

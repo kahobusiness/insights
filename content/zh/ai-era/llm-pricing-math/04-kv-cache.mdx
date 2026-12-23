@@ -1,19 +1,19 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "04：拆开 KV cache",
+  heading: "✏️ LLM 定价的数学原理 04：拆开 KV cache 这个「反派」",
+  seoTitle: "✏️ LLM 定价的数学原理 04：拆开 KV cache 这个「反派」",
   description: '拆开 KV cache 这个一直在背景里念叨的反派：每 token 占多少字节、GQA / MLA / 跨层共享分别在解决什么、从 Gemini 长上下文阶梯定价反推内部架构。最后送你一套「算得快 vs 经济学优化 vs 硬件常数」的三分框架。',
+  firstPublishedAt: '2026-05-12',
   publishedAt: '2026-05-12'
 }
 
-# ✏️ LLM 定价的数学原理 04：拆开 KV cache 这个「反派」
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 到目前为止，KV cache 一直以 `L`（上下文长度）和 `b`（每 token 字节数）两个符号出现在咱们的方程里。咱们说过它「摊不掉」，但还没真正打开看里面是什么。这一篇咱们正面把它拆开：每 token 那几十 KB 字节到底装的是什么、GQA / MLA / 跨层共享这些技术分别在解决什么问题、以及最有意思的——**从 Gemini 公开的长上下文定价反推它的内部架构**。最后咱们退一步，把「算得快 vs 经济学优化 vs 硬件常数」这套三分框架交给你，让你能给任何架构创新分类。
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **前情提要**：上一篇 [从推理耗时到推理成本](./03-latency-to-cost.mdx) 咱们换到运营方视角，看清了同一套方程在 Y 轴换成「每 token 成本」后能讲什么故事。但 KV cache 这个反派一直只以符号出现，没真正拆开看——这一篇咱们补上。
 
@@ -27,7 +27,7 @@ export const metadata = {
 
 Transformer 的核心是 **attention（注意力机制）**。每一个**被喂进模型**的 token 都要拿自己的 **Q（Query，查询向量）** 去 attend 前文——跟历史 token 的 **K** 做相似度匹配，按相似度加权融合它们的 **V**，得到自己位置的一份 **hidden state**，用来预测再下一个 token。
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **一个容易绕晕的点**：每个 token 都是**先被预测出来**，**下一轮被喂回模型时**才算自己的 Q/K/V。真实流程是：
 
@@ -413,7 +413,7 @@ $$
 
 ## 六、一段话总结
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **KV cache 一句话**：每 token 几十到几百 KB 的笔记，跟着 batch 和上下文长度线性放大，没办法被 Batch 摊销。
 
@@ -442,7 +442,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **下一篇预告**：到目前为止，咱们都还在「**一台 GPU 内部**」看问题。下一篇咱们走出这一台机器，进入**多 GPU 集群**的世界——三种并行（expert / pipeline / tensor）分别在切什么、NVLink 比 InfiniBand 快 8 倍意味着什么、为什么 MoE 强烈偏好「一个机柜内」、为什么 Blackwell 把 scale-up 从 8 推到 72，以及最关键的——「**为什么模型规模卡在 1T 这么多年才动起来**」的答案。
 

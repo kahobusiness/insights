@@ -1,20 +1,21 @@
-import { Callout } from 'nextra/components'
 import { TComputeMemorySimulator } from '@app/components/t-compute-memory-simulator'
 
-export const metadata = {
+export const frontmatter = {
+  title: "02: Writing Inference as Equations",
+  heading: "✏️ The Math Behind LLM Pricing 02: Writing Inference as Equations",
+  seoTitle: "✏️ The Math Behind LLM Pricing 02: Writing Inference as Equations",
   description: 'Inference intuition turned into equations — roofline analysis, T_compute / T_memory, the mysterious "300", and a physically-derived optimal batch size. Includes an interactive simulator.',
+  firstPublishedAt: '2026-05-07',
   publishedAt: '2026-05-08'
 }
 
-# ✏️ The Math Behind LLM Pricing 02: Writing Inference as Equations
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 Last post we just got "a feel" for how LLM inference works at the hardware level. This time, let's pick up the pen and **turn those intuitions into equations** — and you'll see why every modern LLM inference service runs batch sizes squarely in the "thousands" range, and why long conversations push that optimal value even larger. These numbers aren't engineers' rules of thumb; they fall straight out of the hardware specs.
 
 </Callout>
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 **Recap**: in the previous post, [How Inference Actually Works — Starting with "Moving Stuff vs. Computing Stuff"](./01-how-inference-works.mdx), we built the core intuition: inference time = move time + compute time, whichever is slower wins; batching amortizes the cost of moving parameters, but it cannot amortize the KV cache.
 
@@ -68,7 +69,7 @@ Analogy: you have a 700-page cookbook at home, but tonight you're only making to
 
 For example DeepSeek V3: `N_total = 671B`, `N_active = 37B`.
 
-<Callout type="info" emoji="📎">
+<Callout type="info" icon="📎">
 
 **A quick technical aside**: MoE's sparse activation only happens in the **FFN (feed-forward) layers** — the attention layers' Q/K/V/O projections still participate fully for every token. So `N_active` isn't "the whole model scaled down by some ratio"; it's "the full attention layers + only the experts the router selects in each FFN." The 37B figure DeepSeek V3 reports already accounts for this.
 
@@ -113,7 +114,7 @@ $$
 T_{\text{move-params}} = \frac{N_{total}}{BW}
 $$
 
-<Callout type="info" emoji="💡">
+<Callout type="info" icon="💡">
 
 **Note: there's no B in this term.** No matter how many users, the time to move parameters is the same — that's the fundamental reason batching can amortize parameter movement.
 
@@ -131,7 +132,7 @@ $$
 T_{\text{move-KV}} = \frac{B \times L \times b}{BW}
 $$
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **This term has B** — bigger batch means more KV to move, **non-amortizable**. This difference decides everything.
 
@@ -268,7 +269,7 @@ That's the mysterious **300** engineers talk about. It's a **physical constant o
 
 ### Final result
 
-<Callout type="info" emoji="🎯">
+<Callout type="info" icon="🎯">
 Putting it together, the sweet-spot formula (when KV is negligible):
 
 $$
@@ -391,7 +392,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **Up next**: we can compute latency now, but **a latency chart isn't a cost chart** — same equations, different Y-axis, completely different story. Next post we switch to the operator's perspective: why does running without batching cost thousands of times more? Where do AI services' famous scale economies actually come from? And why does "expensive + fast" work, while "cheap + slow" runs straight into a physical wall?
 

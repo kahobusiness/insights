@@ -1,19 +1,20 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "06：训练、RL 与推理的算力总账",
+  heading: "✏️ LLM 定价的数学原理 06：训练、RL 与推理的算力总账",
+  seoTitle: "✏️ LLM 定价的数学原理 06：训练、RL 与推理的算力总账",
   description: '从单次推理走到模型生命周期总账：用 6ND 训练公式、2N 推理公式和 RL 的有效成本系数，解释预训练、强化学习与推理算力为什么会在产业里趋向同一数量级，以及为什么模型会相对 Chinchilla 过训。',
+  cover: '/home/training.webp',
+  firstPublishedAt: '2026-06-30',
   publishedAt: '2026-07-01'
 }
 
-# ✏️ LLM 定价的数学原理 06：训练、RL 与推理的算力总账
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 到目前为止，咱们一直在分析「**推理时一台机器或一个集群上发生什么**」：参数怎么搬、KV cache 怎么长、Batch 怎么摊、GPU 之间怎么通信。这一篇把镜头再往后拉一层：**一个模型从无到有，再到被用户大规模使用，整个生命周期的算力应该怎么分配？**
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **前情提要**：上一篇 [从单卡到集群](./05-gpu-to-cluster.mdx) 咱们把视角从单张 GPU 扩到 rack / cluster，理解了为什么 scale-up 真正解决的是带宽。这一篇要看的不是「某一次请求怎么跑」，而是「一家 AI 公司怎么做算力预算」：预训练、RL、推理三本账怎么互相牵制。
 
@@ -98,7 +99,7 @@ $$
 C_{\text{pretrain}} \approx 6N D_{\text{pretrain}}
 $$
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **别把 6 当成自然常数**。真实训练还会受 attention、optimizer、并行通信、checkpointing、序列长度和硬件利用率影响。但在讨论「数量级」时，`6ND` 是非常好用的起点。
 
@@ -160,7 +161,7 @@ $$
 - 如果 `D_RL` 指**真正进入梯度更新的高质量 token**，那很多 rollout / verifier / 多次采样的成本都被藏进每个 update token 背后，等效 `α` 反而可能大于 `6`。
 - 如果任务需要大量采样、自我验证、长链路推理，`α` 到底变大还是变小，取决于你把这些生成 token 记进分母，还是把它们当作隐藏开销。
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **口径一定要说清楚**：后文讨论「RL token 数会不会超过预训练」时，默认 `D_RL` 指 **RL 回路里的 rollout / 生成 / 评估 token**。在这个口径下，`α` 变小会让 `D_RL` 变大。若只数「被拿来反向更新的 token」，结论可能反过来。
 
@@ -419,7 +420,7 @@ MoE 为什么重要？因为它让 `N_compute` 低于 `N_total`。
 
 ## 十二、一段话总结
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **这一篇的关键事实**：
 
@@ -538,7 +539,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **下一篇预告**：最后咱们回到一个更硬的物理问题：**内存墙、长上下文上限、为什么 context length 卡在 200K / 1M 附近很难继续免费往上加**。前面几篇的参数搬运、KV cache、rack 带宽、生命周期总账，都会在那里收束到同一个结论：LLM 的价格不是随便标的，它是物理、架构和商业模式共同压出来的。
 

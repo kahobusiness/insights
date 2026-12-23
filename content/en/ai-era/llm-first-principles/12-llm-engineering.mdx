@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'LLM Engineering: KV Cache, Inference Cost, and Deployment Systems',
+export const frontmatter = {
+  title: "12: LLM Engineering",
+  heading: "12: LLM Engineering: KV Cache, Inference Cost, and Deployment Systems",
+  seoTitle: 'LLM Engineering: KV Cache, Inference Cost, and Deployment Systems',
   description: 'A first-principles explanation of prefill, decode, KV cache, long context, batching, inference cost, observability, and deployment architecture for scalable LLM products.',
+  firstPublishedAt: '2026-06-16',
   publishedAt: '2026-06-26'
 }
 
-# 12: LLM Engineering: KV Cache, Inference Cost, and Deployment Systems
-
 ![An LLM inference system connects user requests, context, KV cache, GPUs, tools, and observability into a deployment architecture](/llm-first-principles/12-llm-engineering/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the twelfth post in the "Understanding LLMs from First Principles" series. [Post 11: Agents](./11-agent.mdx) explained how models move from chatbots to task-execution systems. Now we bring in an engineering lens: if every answer is generated one token at a time, how do cost, latency, KV cache, concurrency, and deployment architecture shape AI products? Why do they become decisive for whether a product can scale?
 
@@ -177,7 +176,7 @@ It is context processing plus a strongly sequential token-generation loop.
 
 Once this is clear, KV cache, cost, and deployment architecture become much easier to understand.
 
-<Callout type="important">
+<Callout type="idea">
 
 This section builds the engineering intuition first. If you want to turn "moving parameters" and "doing compute" into equations, and understand why output tokens are often more expensive than input tokens and why the batch-size sweet spot falls out of hardware constants, continue with [The Math Behind LLM Pricing 01: How Inference Actually Works](../llm-pricing-math/01-how-inference-works.mdx) and [02: Writing Inference as Equations](../llm-pricing-math/02-inference-as-equations.mdx).
 
@@ -456,7 +455,7 @@ Some should be discarded.
 
 That is the relationship between KV cache and context engineering.
 
-<Callout type="important">
+<Callout type="idea">
 
 For a deeper look at why KV cache becomes central to long-context pricing and architecture optimization, see [The Math Behind LLM Pricing 04: Cracking Open the KV Cache](../llm-pricing-math/04-kv-cache.mdx). That post digs into KV bytes per token, GQA / MLA / cross-layer sharing, and how long-context tiered pricing can reveal clues about internal architecture.
 
@@ -589,7 +588,7 @@ KV cache avoids repeated computation.
 Scheduling balances all of them.
 ```
 
-<Callout type="important">
+<Callout type="idea">
 
 This section keeps the product-engineering view. If you want the cost curve itself, read [The Math Behind LLM Pricing 03: From Inference Latency to Inference Cost](../llm-pricing-math/03-latency-to-cost.mdx): it decomposes cost per token into amortizable parameter movement, non-amortizable KV, and the compute floor. If you want to go beyond one GPU into clusters, expert / pipeline parallelism, racks, scale-up, and interconnect, continue with [05: From One GPU to a Cluster](../llm-pricing-math/05-gpu-to-cluster.mdx).
 

@@ -1,11 +1,15 @@
-import { Steps } from 'nextra/components'
+import { Step, Steps } from 'fumadocs-ui/components/steps'
 
-export const metadata = {
+export const frontmatter = {
+  title: "🔗 RAG Intro",
+  heading: "🔗 RAG Intro",
+  seoTitle: "🔗 RAG Intro",
   description: 'A practical intro to Retrieval-Augmented Generation — break the "find sources, then generate" loop into clear steps and see how it grounds LLMs for chatbots, enterprise knowledge bases, and AI search.',
+  firstPublishedAt: '2024-03-08',
   publishedAt: '2025-06-27'
 }
 
-# 🔗 RAG Intro
+
 
 This is a basic introduction to Retrieval-Augmented Generation (RAG), for a detailed explanation of the RAG link, please move to: [🔗 Details of RAG R4 Link](../ai-era/rag-r4.mdx)
 
@@ -55,6 +59,9 @@ Next, I will share a practical example to illustrate how the RAG link works:
 Suppose we are building a "Travel Assistant" that can provide users with recommendations for attractions around their destination.
 
 <Steps>
+
+<Step>
+
 ### Data acquisition
 
 - **Goal**: Get travel guides, attractions recommendations, etc. from the Internet, and store them as the original dataset
@@ -79,6 +86,10 @@ For those who love nature and adventure, the natural landscapes around Hangzhou 
 In general, Hangzhou and its surrounding areas have become popular destinations for domestic and foreign tourists with their unique culture and natural landscapes. Whether it's immersing in the atmosphere of classical culture, or seeking solace in the arms of nature, there is always a landscape here that can meet your needs."
 
 ```
+
+</Step>
+
+<Step>
 
 ### Data stripping
 
@@ -126,6 +137,10 @@ After the original text is divided into knowledge blocks by question and answer,
     "Answer 2": "The surrounding ancient towns are also not to be missed. Wuzhen and Xitang, as two of the six major ancient towns in the south of the Yangtze River, are famous for their well-preserved ancient water town layout and rich cultural heritage. The water alleys and ancient bridges of Wuzhen retain hundreds of years of history and are the ideal place to explore traditional southern culture. The night scene of Xitang, where the lights reflect the water, has a unique flavor. Tourists can not only visit ancient relics, taste authentic southern snacks, but also enjoy the fun of making traditional handicrafts. These ancient towns are not just sightseeing spots, they are living cultural heritage."
 ```
 
+</Step>
+
+<Step>
+
 ### Data processing
 
 - **Goal**: Extract metadata from knowledge blocks to facilitate content filtering during recall phase and improve accuracy
@@ -142,6 +157,10 @@ After the original text is divided into knowledge blocks by question and answer,
 After these steps, the data preparation work of the "Travel Assistant" is completed. Next, we will show how the assistant obtains content and responds to users during actual use.
 
 We assume that the user asks the "Travel Assistant": "What are the fun places around Hangzhou?"
+
+</Step>
+
+<Step>
 
 ### Question Rewriting (Rewriter)
 
@@ -164,6 +183,10 @@ We assume that the user asks the "Travel Assistant": "What are the fun places ar
 
 - As such, in the next step of Retriever recalling relevant content, the keywords that can be used can be expanded from the original: `Hangzhou`, `surroundings`, `fun places`, to: `Hangzhou`, `surroundings`, `historical and cultural attractions`, `West Lake`, `mountain and water garden`, `Song City`, `historical and cultural theme park` and so on, greatly increasing the amount of content that can be recalled
 
+</Step>
+
+<Step>
+
 ### Keyword Retrieves (Retriever)
 
 - **Goal**: Use the question and answer pairs provided by Rewriter, use vector matching, keyword matching, search engine technology, etc., to recall content from the database
@@ -175,6 +198,10 @@ We assume that the user asks the "Travel Assistant": "What are the fun places ar
 
 According to the question and answer pairs provided by the Rewriter in step 1 and the keywords contained therein (`Hangzhou`, `surroundings`, `historical and cultural attractions`, `West Lake`, `mountain and water garden`, `Song City`, etc.), recall 50 related contents from the database for each question and answer pair
 
+</Step>
+
+<Step>
+
 ### Data Reranker
 
 - **Goal**: According to the user's original input question, find n most relevant data from the text content provided by the Retriever
@@ -185,6 +212,10 @@ According to the question and answer pairs provided by the Rewriter in step 1 an
 #### Case
 
 According to the user's original question "What are the fun places around Hangzhou?", find the Top n from the bunch of text content provided by the Retriever in step 2
+
+</Step>
+
+<Step>
 
 ### Summary Answer (Reader)
 
@@ -207,6 +238,8 @@ There are many fun places worth exploring around Hangzhou, suitable for differen
 Sources: [1], [2], [3]
 
 ```
+
+</Step>
 
 </Steps>
 

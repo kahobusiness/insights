@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: '幻觉的本质：大模型为什么会一本正经地胡说',
+export const frontmatter = {
+  title: "08：幻觉的本质",
+  heading: "08：幻觉的本质：大模型为什么会一本正经地胡说",
+  seoTitle: '幻觉的本质：大模型为什么会一本正经地胡说',
   description: '从 next-token prediction、概率生成、知识边界和缺少外部验证出发，解释大模型幻觉为什么会出现，以及如何用 RAG、工具和校验降低风险。',
+  firstPublishedAt: '2026-06-09',
   publishedAt: '2026-06-26'
 }
 
-# 08：幻觉的本质：大模型为什么会一本正经地胡说
-
 ![大模型在缺少事实 grounding 时沿着局部合理的 token 路径生成看似可信回答的示意图](/llm-first-principles/08-hallucination/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 8 篇。[第 7 篇：推理与生成](./07-inference-and-generation.mdx) 解释了模型在回答问题时如何根据上下文计算下一 token 分布，并通过采样一步步生成。现在我们继续看这个生成过程最典型的副作用：幻觉。为什么一个模型会把不存在的论文、错误的事实、虚构的链接和不可靠的推理说得像真的一样？
 

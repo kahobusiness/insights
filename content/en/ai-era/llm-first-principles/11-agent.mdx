@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Agents: From Chatbots to Task-Execution Systems',
+export const frontmatter = {
+  title: "11: Agents",
+  heading: "11: Agents: From Chatbots to Task-Execution Systems",
+  seoTitle: 'Agents: From Chatbots to Task-Execution Systems',
   description: 'A first-principles explanation of agents through goals, state, planning, tool loops, memory, failure recovery, stop conditions, and engineering boundaries.',
+  firstPublishedAt: '2026-06-15',
   publishedAt: '2026-06-26'
 }
 
-# 11: Agents: From Chatbots to Task-Execution Systems
-
 ![A model forms an agent task-execution system around a goal, plan, tools, observations, state, and stop conditions](/llm-first-principles/11-agent/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the eleventh post in the "Understanding LLMs from First Principles" series. [Post 10: Tool Use](./10-tool-use.mdx) explained how models move from "can say" to "can do" through structured tool calls. Now we take one step further: if a task is not a single tool call, but requires decomposing a goal, acting repeatedly, observing results, revising the plan, and eventually delivering an outcome, how does a system move from chatbot to agent?
 

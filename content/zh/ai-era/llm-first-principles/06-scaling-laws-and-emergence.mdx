@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Scaling Law 与涌现：为什么规模会改变能力边界',
+export const frontmatter = {
+  title: "06：Scaling Law 与涌现",
+  heading: "06：Scaling Law 与涌现：为什么规模会改变能力边界",
+  seoTitle: 'Scaling Law 与涌现：为什么规模会改变能力边界',
   description: '从 loss、参数、数据和计算的关系出发，解释 Scaling Law 为什么让大模型能力边界移动，以及涌现为什么更像任务阈值被跨过，而不是魔法。',
+  firstPublishedAt: '2026-06-02',
   publishedAt: '2026-06-26'
 }
 
-# 06：Scaling Law 与涌现：为什么规模会改变能力边界
-
 ![参数、数据和计算三条尺度轴共同推动模型越过能力边界的封面图](/llm-first-principles/06-scaling-laws-and-emergence/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 6 篇。[第 5 篇：预训练、微调与对齐](./05-pretraining-finetuning-alignment.mdx) 解释了一个续写系统如何被训练成助手。现在，让我们继续深入：如果底层目标一直都是预测下一个 token，为什么模型变大、数据变多、计算变强之后，模型的能力边界，会发生这么明显的变化？这篇文章将为你揭晓 Scaling Law 与涌现。
 

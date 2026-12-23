@@ -15,7 +15,7 @@ export function groupArticleVital<T extends { url: string; route?: string }>(eve
   const sanitized = sanitizeInsightEvent(event)
   if (!sanitized) return null
 
-  // Nextra serves every article through /[lang]/[[...mdxPath]]. Use the
+  // Next.js serves every article through /[lang]/[...slug]. Use the
   // concrete path to distinguish image-heavy galleries and interactive posts.
   return { ...sanitized, route: new URL(sanitized.url).pathname }
 }

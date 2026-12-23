@@ -1,20 +1,21 @@
-import { Callout } from 'nextra/components'
 import { CostBatchSimulator } from '@app/components/cost-batch-simulator'
 
-export const metadata = {
+export const frontmatter = {
+  title: "03：从推理耗时到推理成本",
+  heading: "✏️ LLM 定价的数学原理 03：从推理耗时到推理成本",
+  seoTitle: "✏️ LLM 定价的数学原理 03：从推理耗时到推理成本",
   description: '从延迟图到成本图：把每 token 成本拆成「可摊销的搬参数 + 摊不掉的 KV + 摊不掉的算力」，几何上看清不 batch 为什么差 5400 倍、规模经济从哪里来、为什么「便宜+慢」物理上不可行。',
+  firstPublishedAt: '2026-05-08',
   publishedAt: '2026-05-13'
 }
 
-# ✏️ LLM 定价的数学原理 03：从推理耗时到推理成本
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 上一篇咱们把推理过程写成了方程，解出了延迟最优的「甜蜜点」。这一篇，咱们换个视角看同一套方程——从用户视角换成运营方视角。同一套底层公式，Y 轴一换，整张图就讲一个完全不同的故事。看完你会理解：为什么不 Batch 的运营成本会比甜蜜点贵几千倍、AI 服务的规模经济到底来自哪里、第三方 inference provider 的商业逻辑是什么，以及为什么「贵 + 快」做得到、而「便宜 + 慢」物理上不可行。
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **前情提要**：上一篇 [把推理过程写成方程](./02-inference-as-equations.mdx) 解出了「甜蜜点 ≈ 300 × 稀疏度倒数」这个延迟最优的 Batch 大小。但那张图回答的是**用户视角**的问题——「我要等多久」。这一篇咱们换成**运营方视角**——「我每生产一个 token 要花多少钱」。
 
@@ -114,7 +115,7 @@ $$
 
 ### 合起来：每 token 成本
 
-<Callout type="info" emoji="🎯">
+<Callout type="info" icon="🎯">
 
 $$
 \text{Cost/token} = \max\left(\underbrace{\frac{N_{total}}{B \times BW}}_{\text{搬参数（双曲线）}} + \underbrace{\frac{L \times b}{BW}}_{\text{搬 KV（常数）}},\ \underbrace{\frac{N_{active}}{C}}_{\text{算力（常数）}}\right)
@@ -386,7 +387,7 @@ $$
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **下一篇预告**：咱们一直在背景里念叨的那个「麻烦制造者」——**KV cache**——下一篇就正面拆它：那个神秘的 `b`（每 token 占多少字节）到底是什么、为什么不同模型之间差距这么大、GQA / MLA / 跨层共享这些技术各自在解决什么问题。最有意思的一段：咱们会**从 Gemini 1.5 Pro 当年的长上下文阶梯定价反推出每 token 字节数**——任何 AI API 的定价结构，都像 X 光片一样让你看见内部架构。
 

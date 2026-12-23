@@ -4,60 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a bilingual (English/Chinese) blog built with Nextra 4 and Next.js 16, deployed on Vercel. The site covers AI, product design, and travel topics.
+Insights is a bilingual Next.js 16 blog built with Fumadocs Core, UI and MDX, deployed on Vercel.
 
 ## Development Commands
 
-```bash
-pnpm dev      # Start dev server (runs `next dev --webpack` — see gotcha below)
-pnpm build    # Build for production (includes pagefind search index generation)
-pnpm start    # Start production server
-```
+Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml in sync with dependency changes and mirror overrides in pnpm-workspace.yaml and package.json.
 
-`pnpm dev` intentionally uses **webpack, not Turbopack**. Under Turbopack, editing an `.mdx` file triggers an incremental recompile that intermittently resolves a barrel-exported component (e.g. `Callout` from `nextra/components`, which Nextra force-adds to `optimizePackageImports`) to `undefined`, 500-ing the page with "Element type is invalid ... got: undefined" until a full restart. Webpack's MDX pipeline doesn't have this HMR race. Trade-off: slightly slower cold start.
+- `pnpm install --frozen-lockfile` installs the locked dependency tree.
+- `pnpm dev` runs Turbopack. Webpack is available via `pnpm dev:webpack`.
+- `pnpm new-post ai-era/my-post --zh "中文标题" --en "English title"` creates paired MDX files and updates both navigation files and change logs in an existing section. Fill in descriptions and bodies before building.
+- `pnpm check:content` checks bilingual structure, metadata, navigation and log links. `pnpm verify` runs it with tests, a production build and output checks.
+- `pnpm build` generates static pages, share cards and the bilingual Pagefind index. The dev server reads the last built index.
+- `node scripts/check-build.mjs` verifies local production HTML, metadata, sitemap visibility, share images and internal links after building.
+- `pnpm start` serves the production build.
 
 ## Architecture
 
-The whole site is a single Nextra 4 catch-all route. There are no hand-written page files for articles — every `.mdx` under `content/{locale}/` is compiled on demand and served through one dynamic route. Understanding how a URL turns into a rendered, SEO-complete page requires tracing across `proxy.ts` → `app/[lang]/[[...mdxPath]]/page.tsx` → `mdx-components.js`, which is the core flow described below.
-
-### Content Structure
-- `content/en/` and `content/zh/` - MDX content files mirrored for both locales
-- `content/{locale}/_meta.js` - Navigation structure and page titles for Nextra
-- Navigation supports separators and hidden pages via `_meta.js` configuration
-- Frontmatter is authored as `export const metadata = { title, description, publishedAt, ... }` at the top of each `.mdx` (not YAML). See the commit gate below for required fields.
-
-### Internationalization
-- Locales: `en` (default), `zh`
-- `i18n-config.ts` - Locale configuration and types (imported by routing, sitemap, and metadata code — the single source of truth for the locale list)
-- `proxy.ts` - Handles locale detection (cookie → browser preference), redirects root to `/say-hello` (Next.js 16 proxy convention)
-- `dictionaries/` - UI strings for each locale (JSON files)
-- `get-dictionary.ts` - Server-only dictionary loader
-
-### Routing & rendering flow
-- Dynamic route: `app/[lang]/[[...mdxPath]]/page.tsx` handles all MDX pages via Nextra's `importPage`; `generateStaticParams` pre-renders every path
-- Root path and locale roots redirect to `/{locale}/say-hello`; `proxy.ts` auto-prepends locale to paths missing it
-- `app/[lang]/layout.tsx` wraps everything in the Nextra `Layout` (Navbar/Footer/Search/Banner), loads theme + KaTeX + `globals.css` (order matters — project CSS must come last), and mounts the auto-hide chrome components. It rejects non-locale first segments with `notFound()` (e.g. DevTools probing `/.well-known/...`) before calling `getPageMap`
-
-### SEO pipeline (spread across three files — change them together)
-- `page.tsx` emits per-page **JSON-LD**: articles render `BlogPosting`, while top-level non-articles listed in `NON_ARTICLE_SLUGS` (`say-hello`, `logs`, `japan-gallery`) render `WebPage` to avoid missing-`datePublished` warnings. It also builds `canonical` + `hreflang` alternates in `generateMetadata`
-- `layout.tsx` sets site-level defaults: `metadataBase`, title template `%s | Insights`, OG/Twitter cards using `/preview.png`
-- `app/sitemap.ts` walks `content/{locale}/` at build time, emitting hreflang alternates per path and skipping `HIDDEN_SEGMENTS`. Pages hidden from nav or non-indexable must be added to that set or they leak into the sitemap
-- `next.config.mjs` sets `unstable_shouldAddLocaleToLinks: true` so Nextra emits locale-prefixed internal hrefs (`/zh/...`). Without it, links are locale-less, every crawl hop goes through a `proxy.ts` 307, and Googlebot files pages under "Page with redirect" instead of indexing them
-- The commit gate's SEO checks (description / alt / anchor text) exist because these fields feed directly into the JSON-LD and cards above
-
-### MDX components & interactivity
-- `mdx-components.js` extends the Nextra theme and **globally registers** `ImageRow` and `RecentPosts` (usable in any `.mdx` without import). Its `Wrapper` translates author-controlled `metadata.publishedAt` into Nextra's `timestamp` (see commit gate check 6 for why `timestamp` can't be used directly)
-- Heavier interactive widgets (`CostBatchSimulator`, `TComputeMemorySimulator`, both recharts-based) are **imported per-file** in the MDX that uses them via the `@app/*` alias, not globally registered
-- `app/components/gallery.tsx` - LightGallery-based image gallery for photo pages
-- LaTeX is enabled (`latex: true` in `next.config.mjs`), rendered with KaTeX
-
-### Build & config gotchas
-- **Do NOT add `turbopack.resolveAlias['next-mdx-import-source-file']` to `next.config.mjs`.** Nextra already aliases it to `@vercel/turbopack-next/mdx-import-source` (its HMR-stable MDX provider); overriding it with a raw `./mdx-components.js` path replaces that machinery and 500s on cold compile. This alias was removed — see `next.config.mjs` comment. (Dev on webpack sidesteps the Turbopack MDX HMR issues entirely; see Development Commands.)
-- `pnpm build` runs `next build` then `pagefind` to generate the client-side search index into `public/_pagefind` — search is broken in a plain `next build` without this step
-- Package manager is **pnpm** locally and on Vercel, and **`pnpm-lock.yaml` is committed**. Vercel installs in CI mode (frozen lockfile), so any dependency change must regenerate the lockfile in the same commit or the build fails with `ERR_PNPM_OUTDATED_LOCKFILE`. The project env var `ENABLE_EXPERIMENTAL_COREPACK=1` (Production + Preview) pins Vercel to the `packageManager` version (pnpm 11.9.0); without it Vercel would pick pnpm 10 from the lockfile version, not 11. `pnpm-workspace.yaml` (not `.npmrc`, per pnpm 11) holds the dependency overrides (`zod: ~4.1.12`, `@xmldom/xmldom: ^0.9.12`), duplicated in `package.json` `overrides` as a safety net for npm — keep both in sync; the yaml comments explain each one. Nextra 4.6.1's `<Layout>` crashes the whole site under zod 4.2+ (a build that misses the override fails at prerender with `expected nonoptional, received undefined → at children`). Dependabot (`.github/dependabot.yml`) opens weekly grouped version-update PRs against `dev`; security updates always target `main`
-
-### Path Alias
-- `@app/*` maps to `./app/*`
+- `i18n-config.ts` defines en (default) and zh. Keep the static matcher in `proxy.ts` synchronized. Locale roots redirect to say-hello. Locale-prefixed content bypasses negotiation. Remember preferences only on real visits.
+- `lib/source.ts` defines Fumadocs collections, schema and directory-based i18n. Each MDX file exports frontmatter with title (navigation), description, firstPublishedAt (first public release) and publishedAt (content update, YYYY-MM-DD). The optional heading defaults to title, and seoTitle defaults to heading. Do not repeat the H1 in the body. Use meta.json for navigation.
+- `app/[lang]/[...slug]/page.tsx` renders home, album and DocsLayout pages. Use official MDX components directly. Preserve per-article dynamic imports for interactive simulators with SSR enabled. The @app/* alias maps to app/*.
+- `source.config.ts` registers remark-math, conditional MathStyles and rehype-katex before syntax highlighting. Keep KaTeX styles scoped to formula pages.
+- Keep canonical URLs, actual translation alternates, JSON-LD, app/sitemap.ts and app/share in sync. Use robots.index=false to exclude pages from the sitemap, recent posts and search. Navigation visibility is separate.
+- `scripts/build-search.mjs` supports both standard Next builds and the Vercel adapter route cache. Keep the copy to .next/output/static/_pagefind for Vercel.
 
 ## Commit 门禁检测机制
 
@@ -81,20 +49,20 @@ The whole site is a single Nextra 4 catch-all route. There are no hand-written p
 2. 比较核心结构：标题层级、图片引用、代码块数量
 3. 若本次修改的内容在另一语言版本中未同步更新，提醒用户
 
-### 检查 2: _meta.js 导航配置检查
+### 检查 2: meta.json 导航配置检查
 
 **关键文件**:
-- `content/en/_meta.js` / `content/zh/_meta.js` - 根目录导航
-- `content/{locale}/{subfolder}/_meta.js` - 子目录导航
+- `content/en/meta.json` / `content/zh/meta.json` - 根目录导航
+- `content/{locale}/{subfolder}/meta.json` - 子目录导航
 
 **检查步骤**:
 1. 识别新增 MDX 文件所在的文件夹
-2. 读取该文件夹对应的 `_meta.js` 文件
+2. 读取该文件夹对应的 `meta.json` 文件
 3. 检查新文件的 basename (不含扩展名) 是否已在 meta 配置中定义
 
 **若未定义**:
 - 提示用户该文件未在导航中配置
-- 建议添加配置格式: `"new-file": "页面标题"`
+- 建议在 `pages` 数组中添加 `"new-file"`，标题取自 frontmatter.title
 
 ### 检查 3: logs.mdx 更新日志检查
 
@@ -120,13 +88,13 @@ The whole site is a single Nextra 4 catch-all route. There are no hand-written p
 **触发条件**: 本次 commit 在 `content/en/` 或 `content/zh/` 下新增 `.mdx` 文件
 
 **检查步骤**:
-1. 读取新增文件，确认顶部存在 `export const metadata = { description: '...' }`
+1. 读取新增文件，确认顶部存在 `export const frontmatter = { description: '...' }`
 2. `description` 字段不能为空字符串，且建议长度在 60–160 字符（搜索结果摘要常见上限）
 3. 该 `description` 会被 `BlogPosting` JSON-LD schema 与 OG/Twitter card 复用，缺失会让搜索引擎与社交分享退化为站点级默认描述
 
 **若缺失**:
 - 提示用户该文件缺少 `description`
-- 建议在 `import` 之后、H1 之前补充 `export const metadata = { description: '一句话描述本文要点' }`
+- 建议在文件顶部补充 `export const frontmatter = { description: '一句话描述本文要点' }`
 
 ### 检查 5: 图片 alt 与内链锚文本检查
 
@@ -144,7 +112,7 @@ The whole site is a single Nextra 4 catch-all route. There are no hand-written p
 ### 检查 6: 文章 publishedAt 是否需要更新
 
 **背景**:
-站点底部显示的「最后更新于 xxx」取自每篇文章 `metadata.publishedAt` 字段（手动维护，由 `mdx-components.js` 里的 wrapper 转换为 Nextra 的 `timestamp` 渲染）。**注意：不能直接用 `timestamp` 字段** —— Nextra 的 `remark-assign-frontmatter` 会用每个文件的 git 最后修改时间无条件覆盖 `timestamp`，导致 SEO 批量改一行也会让所有文章显示同一天。
+文章的最后更新日期由作者在 `frontmatter.publishedAt` 中手动维护，交给 Fumadocs 的 PageLastUpdate 显示。不要使用 Git 提交时间覆盖该日期。
 
 这个时间是给读者看的「内容代表更新日期」，应该只在文章内容**实质性更新**时才往后调，避免 SEO 改一行字、修一个错别字也让所有文章看起来像刚翻新过。
 
@@ -171,7 +139,7 @@ The whole site is a single Nextra 4 catch-all route. There are no hand-written p
 | 检查项 | 通过 | 未通过 |
 |--------|------|--------|
 | 双语对应 | 继续 | 询问是否创建对应语言文件 |
-| _meta.js | 继续 | 提示并建议配置 |
+| meta.json | 继续 | 提示并建议配置 |
 | logs.mdx | 继续 | 提示并建议日志内容 |
 | SEO description | 继续 | 提示并建议补充 metadata.description |
 | 图片 alt / 链接锚文本 | 继续 | 列出问题并建议改写 |

@@ -1,19 +1,20 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
+export const frontmatter = {
+  title: "06: Training, RL, and Inference Compute",
+  heading: "✏️ The Math Behind LLM Pricing 06: The Compute Ledger of Training, RL, and Inference",
+  seoTitle: "✏️ The Math Behind LLM Pricing 06: The Compute Ledger of Training, RL, and Inference",
   description: 'A lifecycle compute ledger for LLMs: 6ND training, 2N inference, RL effective cost, and why pretraining, RL, and inference converge to similar scale.',
+  cover: '/home/training.webp',
+  firstPublishedAt: '2026-06-30',
   publishedAt: '2026-07-01'
 }
 
-# ✏️ The Math Behind LLM Pricing 06: The Compute Ledger of Training, RL, and Inference
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 So far we've mostly analyzed **what happens on one machine or one cluster during inference**: which bytes move, what gets computed, how KV cache grows, how batching amortizes cost, and how GPUs communicate. This post zooms out one level further: **over a model's full lifecycle, from birth to large-scale use, how should compute be allocated?**
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **Recap**: in [From One GPU to a Cluster](./05-gpu-to-cluster.mdx), we moved from a single GPU to racks and clusters, and saw why scale-up really solves bandwidth. This post is not about "how one request runs." It is about **how an AI lab budgets compute** across pretraining, RL, and inference.
 
@@ -98,7 +99,7 @@ $$
 C_{\text{pretrain}} \approx 6N D_{\text{pretrain}}
 $$
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **Do not treat 6 as a constant of nature.** Real training is affected by attention, optimizer choice, communication, activation checkpointing, sequence length, and hardware utilization. But for order-of-magnitude reasoning, `6ND` is a very useful starting point.
 
@@ -160,7 +161,7 @@ It depends on what you call `D_RL`:
 - If `D_RL` means only **high-quality tokens that actually enter gradient updates**, then rollout, verifier, and multi-sample costs are hidden behind each update token; the effective `α` can be greater than `6`.
 - If a task uses many samples, self-checks, or long reasoning traces, whether `α` rises or falls depends on whether those generated tokens are included in the denominator or treated as hidden overhead.
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **Always name the counting convention**. When this post asks whether "RL tokens can exceed pretraining tokens," `D_RL` means **rollout / generation / evaluation tokens inside the RL loop**. Under that convention, a smaller `α` means a larger `D_RL`. If you count only update tokens, the conclusion can flip.
 
@@ -419,7 +420,7 @@ All of that returns to real cost. **The cheapest token does not always produce t
 
 ## XII. One-Paragraph Summary
 
-<Callout type="info" emoji="🗺️">
+<Callout type="info" icon="🗺️">
 
 **The key facts from this post**:
 
@@ -538,7 +539,7 @@ The third condition may be the real bottleneck. Compute can scale and rollouts c
 
 ---
 
-<Callout type="info" emoji="🚀">
+<Callout type="info" icon="🚀">
 
 **Next up**: we return to a harder physical limit: **the memory wall, long-context ceilings, and why context length around 200K / 1M is hard to keep expanding for free**. The earlier pieces on parameter movement, KV cache, rack bandwidth, and lifecycle compute will converge there into one conclusion: LLM prices are not arbitrary. They are squeezed out by physics, architecture, and business model all at once.
 

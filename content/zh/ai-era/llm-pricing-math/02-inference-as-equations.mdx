@@ -1,20 +1,21 @@
-import { Callout } from 'nextra/components'
 import { TComputeMemorySimulator } from '@app/components/t-compute-memory-simulator'
 
-export const metadata = {
+export const frontmatter = {
+  title: "02：把推理过程写成方程",
+  heading: "✏️ LLM 定价的数学原理 02：把推理过程写成方程",
+  seoTitle: "✏️ LLM 定价的数学原理 02：把推理过程写成方程",
   description: '把推理直觉翻译成方程：roofline 分析、T_compute / T_memory 公式、那个神秘的 300，以及最优 batch size 的物理推导。附可拖拽参数的交互模拟器。',
+  firstPublishedAt: '2026-05-07',
   publishedAt: '2026-05-08'
 }
 
-# ✏️ LLM 定价的数学原理 02：把推理过程写成方程
-
-<Callout type="info" emoji="📖">
+<Callout type="info" icon="📖">
 
 上一篇咱们「找找感觉」，理清了 LLM 推理在硬件层面到底是怎么回事。这一篇，咱们正式拿起笔，把那些直觉**翻译成方程**——看完你会发现，现代大模型推理服务的最佳 Batch 为什么稳稳落在「几千」这个量级、长对话又怎么把这个最佳值往大里推。这些数字不是工程师拍脑袋的经验值，是从硬件参数里直接算出来的。
 
 </Callout>
 
-<Callout type="important" emoji="🧭">
+<Callout type="idea" icon="🧭">
 
 **前情提要**：上一篇 [大模型推理是怎么回事——从「搬东西 vs 算东西」说起](./01-how-inference-works.mdx) 我们建立了核心直觉——推理耗时 = 搬东西耗时 + 算东西耗时，谁慢听谁的；Batch 能摊销搬参数的成本，但摊不掉 KV cache。
 
@@ -68,7 +69,7 @@ GPU 每秒能做多少次乘法？这个数叫 **FLOPS**（每秒浮点运算数
 
 比如 DeepSeek V3：`N_total = 671B`，`N_active = 37B`。
 
-<Callout type="info" emoji="📎">
+<Callout type="info" icon="📎">
 
 **严格说一句**：MoE 的稀疏激活只发生在 **FFN（前馈网络）**这一部分——attention 层的 Q/K/V/O 投影对每个 token 都是**全量参与**的。所以 N_active 不是「整模型按比例选一份」，而是「attention 全量 + FFN 里被路由选中的那几个专家」之和。DeepSeek V3 公布的 37B 已经是这个总和。
 
@@ -113,7 +114,7 @@ $$
 T_{\text{搬参数}} = \frac{N_{total}}{BW}
 $$
 
-<Callout type="info" emoji="💡">
+<Callout type="info" icon="💡">
 
 **注意：这一项里没有 B。** 不管多少用户，搬参数的时间都一样——这就是 Batch 能摊销参数搬运的根本原因。
 
@@ -131,7 +132,7 @@ $$
 T_{\text{搬KV}} = \frac{B \times L \times b}{BW}
 $$
 
-<Callout type="warning" emoji="⚠️">
+<Callout type="warning" icon="⚠️">
 
 **这一项有 B**——Batch 越大要搬的 KV 越多，**摊不掉**。这个差别决定了一切。
 
@@ -268,7 +269,7 @@ $$
 
 ### 最终结果
 
-<Callout type="info" emoji="🎯">
+<Callout type="info" icon="🎯">
 综上，我们会获得甜蜜点公式（KV 可忽略时）：
 
 $$

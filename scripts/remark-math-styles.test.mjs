@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { compileMdx } from 'nextra/compile'
+import { compile } from '@mdx-js/mdx'
+import remarkMath from 'remark-math'
 import remarkMathStyles from './remark-math-styles.mjs'
 
 test('loads formula styles for parsed inline and display math only', async () => {
@@ -13,11 +14,9 @@ test('loads formula styles for parsed inline and display math only', async () =>
   ]
 
   for (const [source, expected] of examples) {
-    const compiled = await compileMdx(source, {
-      latex: true,
-      codeHighlight: false,
-      mdxOptions: { remarkPlugins: [remarkMathStyles] }
+    const compiled = await compile(source, {
+      remarkPlugins: [remarkMath, remarkMathStyles]
     })
-    assert.equal(compiled.includes('MathStyles'), expected, source)
+    assert.equal(String(compiled).includes('MathStyles'), expected, source)
   }
 })

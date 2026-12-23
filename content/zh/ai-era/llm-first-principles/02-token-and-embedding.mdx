@@ -1,16 +1,16 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Token 与 Embedding：语言如何变成模型能处理的数字',
+export const frontmatter = {
+  title: "02：Token 与 Embedding",
+  heading: "02：Token 与 Embedding：语言如何变成模型能处理的数字",
+  seoTitle: 'Token 与 Embedding：语言如何变成模型能处理的数字',
   description: '从 token、token id 到 embedding，解释大模型如何把语言切成离散符号，再映射成高维向量，让语义、语法和上下文关系进入神经网络计算。',
+  cover: '/home/embedding.webp',
+  firstPublishedAt: '2026-05-21',
   publishedAt: '2026-06-26'
 }
 
-# 02：Token 与 Embedding：语言如何变成模型能处理的数字
-
 ![抽象语言符号被切分成 token，再映射成 embedding 向量并进入神经网络的封面图](/llm-first-principles/02-token-and-embedding/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 2 篇。上一篇我们讲了大模型的第一性原理：根据已有上下文，预测下一个 token。但 token 是什么？模型是怎么通过 token「看见」语言？人类阅读的载体是字、词和句子，它们如何被转换成模型能处理的数字。本文就从 token 和 embedding 开始，拆开语言进入模型之前发生的第一层转换。
 

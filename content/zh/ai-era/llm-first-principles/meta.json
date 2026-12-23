@@ -1,0 +1,24 @@
+{
+  "title": "🌍 第一性原理理解 LLM",
+  "featured": {
+    "cover": "/home/principles-illustration.webp",
+    "title": "用第一性原理理解 LLM",
+    "description": "从预测下一个词开始，理解大模型如何学习、推理与生成。"
+  },
+  "pages": [
+    "01-next-token-prediction",
+    "02-token-and-embedding",
+    "03-transformer-and-attention",
+    "04-language-as-world-compression",
+    "05-pretraining-finetuning-alignment",
+    "06-scaling-laws-and-emergence",
+    "07-inference-and-generation",
+    "08-hallucination",
+    "09-rag",
+    "10-tool-use",
+    "11-agent",
+    "12-llm-engineering",
+    "13-ai-native-product-design",
+    "14-commercialization-and-future"
+  ]
+}

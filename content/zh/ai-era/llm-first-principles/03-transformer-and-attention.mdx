@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Transformer 与 Attention：模型如何看见上下文',
+export const frontmatter = {
+  title: "03：Transformer 与 Attention",
+  heading: "03：Transformer 与 Attention：模型如何「看见」上下文",
+  seoTitle: 'Transformer 与 Attention：模型如何看见上下文',
   description: '从 embedding 进入 Transformer 开始，解释 Attention 如何为每个 token 找到上下文重点，并通过多层计算把离散 token 更新成能用于生成的上下文表示。',
+  firstPublishedAt: '2026-05-22',
   publishedAt: '2026-06-26'
 }
 
-# 03：Transformer 与 Attention：模型如何「看见」上下文
-
 ![抽象 token 序列进入多层 Transformer，并通过注意力连接生成下一个 token 概率的封面图](/llm-first-principles/03-transformer-and-attention/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 3 篇。上一篇我们讲了 token、token id 和 embedding：语言先被切成 token，再被映射成模型能计算的向量。但这些向量一开始只是「孤立的初始表示」。真正让模型理解一句话里谁和谁有关、哪个词该参考哪个词、当前问题该看哪段上下文的，是 Transformer 和 Attention。本文就来拆这件事：模型到底如何「看见」上下文？
 

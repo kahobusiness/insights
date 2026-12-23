@@ -1,16 +1,16 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Token and Embedding: How Language Becomes Numbers',
+export const frontmatter = {
+  title: "02: Token and Embedding",
+  heading: "02: Token and Embedding: How Language Becomes Numbers",
+  seoTitle: 'Token and Embedding: How Language Becomes Numbers',
   description: 'A beginner-friendly explanation of how LLMs turn text into tokens, token ids, and high-dimensional embeddings so language can enter neural network computation.',
+  cover: '/home/embedding.webp',
+  firstPublishedAt: '2026-05-21',
   publishedAt: '2026-06-26'
 }
 
-# 02: Token and Embedding: How Language Becomes Numbers
-
 ![Abstract language symbols split into tokens, mapped into embedding vectors, and passed into a neural network](/llm-first-principles/02-token-and-embedding/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the second post in the "Understanding LLMs from First Principles" series. In the previous post, we looked at the first principle of LLMs: given the existing context, predict the next token. But what is a token? How does a model "see" language through tokens? Humans read characters, words, and sentences, while the model ultimately processes numbers. This post starts with token and embedding, opening the first conversion layer before language enters the model.
 

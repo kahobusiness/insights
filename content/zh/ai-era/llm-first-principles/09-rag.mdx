@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'RAG：给大模型外挂可追溯的知识',
+export const frontmatter = {
+  title: "09：RAG",
+  heading: "09：RAG：给大模型外挂可追溯的知识",
+  seoTitle: 'RAG：给大模型外挂可追溯的知识',
   description: '从幻觉、知识边界、检索、重排、上下文组装、引用和 grep-style 工具搜索出发，解释大模型如何从凭印象生成走向基于证据生成。',
+  firstPublishedAt: '2026-06-11',
   publishedAt: '2026-06-26'
 }
 
-# 09：RAG：给大模型外挂可追溯的知识
-
 ![外部文档、检索重排层、大模型和带引用答案共同组成 RAG grounding 流程的封面图](/llm-first-principles/09-rag/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 这是「用第一性原理理解大模型」系列的第 9 篇。[第 8 篇：幻觉的本质](./08-hallucination.mdx) 解释了为什么大模型会在缺少事实依据时一本正经地胡说。现在我们继续看一个最常见的系统解法：RAG。如何把外部知识库接到模型上，让回答从「凭印象生成」变成「基于证据生成」？
 

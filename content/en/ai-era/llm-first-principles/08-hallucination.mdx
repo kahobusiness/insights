@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'The Nature of Hallucination: Why Models Confidently Make Things Up',
+export const frontmatter = {
+  title: "08: The Nature of Hallucination",
+  heading: "08: The Nature of Hallucination: Why Models Confidently Make Things Up",
+  seoTitle: 'The Nature of Hallucination: Why Models Confidently Make Things Up',
   description: 'Why LLMs hallucinate, from first principles: next-token prediction, lossy compression, knowledge boundaries, and the systems that keep fabrication in check.',
+  firstPublishedAt: '2026-06-09',
   publishedAt: '2026-06-26'
 }
 
-# 08: The Nature of Hallucination: Why Models Confidently Make Things Up
-
 ![A model generating a fluent answer along a locally plausible token path without factual grounding](/llm-first-principles/08-hallucination/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the eighth post in the "Understanding LLMs from First Principles" series. [Post 07: Inference and Generation](./07-inference-and-generation.mdx) explained how a model computes a next-token distribution from context and generates output step by step through sampling. Now we look at the most famous side effect of that process: hallucination. Why can a model invent papers, facts, links, names, numbers, and explanations while sounding completely confident?
 

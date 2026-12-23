@@ -1,16 +1,15 @@
-import { Callout } from 'nextra/components'
-
-export const metadata = {
-  title: 'Transformer and Attention: How Models See Context',
+export const frontmatter = {
+  title: "03: Transformer and Attention",
+  heading: "03: Transformer and Attention: How Models \"See\" Context",
+  seoTitle: 'Transformer and Attention: How Models See Context',
   description: 'How embeddings enter Transformer, how Attention finds relevant context, and how layered computation creates representations for next-token prediction.',
+  firstPublishedAt: '2026-05-22',
   publishedAt: '2026-06-26'
 }
 
-# 03: Transformer and Attention: How Models "See" Context
-
 ![Abstract token sequence entering layered Transformer blocks, using attention connections to generate next-token probabilities](/llm-first-principles/03-transformer-and-attention/cover.webp)
 
-<Callout type="info" emoji="🧭">
+<Callout type="info" icon="🧭">
 
 This is the third post in the "Understanding LLMs from First Principles" series. In the previous post, we looked at tokens, token ids, and embeddings: language is split into tokens, then mapped into vectors that a model can compute with. But those vectors start as isolated initial representations. What lets a model understand which words relate to which words, which part of the prompt matters right now, and how the current question connects to earlier context is Transformer and Attention. This post opens that box: how does a model "see" context?
 
