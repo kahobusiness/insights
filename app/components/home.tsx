@@ -141,9 +141,8 @@ export function Home({
         </section>
         <section className="more">
           <h2>
-            {zh ? '关于这个小站' : 'More about'}
-            <br />
-            Insights
+            <span aria-hidden="true">💡</span>{' '}
+            {zh ? '关于小站' : 'About this site'}
           </h2>
           <div className="more-grid">
             <Link href={base + '/logs'}>

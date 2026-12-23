@@ -9,8 +9,6 @@ import {
   DocsBody,
   DocsPage,
   DocsDescription,
-  MarkdownCopyButton,
-  ViewOptionsPopover,
   DocsTitle,
   PageLastUpdate,
 } from 'fumadocs-ui/layouts/spacious/page'
@@ -80,7 +78,6 @@ export default async function Page({ params }: Props) {
   const { seoTitle, heading, description, firstPublishedAt, publishedAt } =
     p.data
   const hasTranslation = !!source.getPage(slug, zh ? 'en' : 'zh')
-  const markdownUrl = '/api/markdown' + p.url
   const url = origin + p.url
   const json = {
     '@context': 'https://schema.org',
@@ -182,13 +179,7 @@ export default async function Page({ params }: Props) {
             data-pagefind-ignore={visible(p) ? undefined : 'all'}
           >
             <DocsTitle data-pagefind-meta="title">{heading}</DocsTitle>
-            <DocsDescription className="mb-2">{description}</DocsDescription>
-            {visible(p) && (
-              <div className="mb-4 flex flex-wrap items-center gap-2 border-b pb-6" data-pagefind-ignore="all">
-                <MarkdownCopyButton markdownUrl={markdownUrl} />
-                <ViewOptionsPopover markdownUrl={markdownUrl} pageUrl={url} />
-              </div>
-            )}
+            <DocsDescription className="mb-4 border-b pb-6">{description}</DocsDescription>
             <DocsBody>{content}</DocsBody>
             <PageLastUpdate
               data-pagefind-ignore="all"

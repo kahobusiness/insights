@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (f) => readFileSync(f, 'utf8')
 const app = '.next/server/app'
@@ -34,14 +34,6 @@ for (const path of pages) {
   )
   assert.equal(data.url, host + path)
   const blog = !/\/(say-hello|japan-gallery)$/.test(path)
-  const markdown = app + '/api/markdown' + path + '.body'
-  const exported = blog && !head.includes('noindex')
-  assert.equal(existsSync(markdown), exported, path + ' Markdown visibility')
-  if (exported) {
-    const text = read(markdown)
-    assert.match(text, /^# .+\n\n\S/, path)
-    assert.doesNotMatch(text, /export const frontmatter =/, path)
-  }
   const header = blog
     ? html.split('<article ')[0]
     : html.match(/<header [^>]*id="nd-nav"[^>]*>.*?<\/header>/s)?.[0] ?? ''
