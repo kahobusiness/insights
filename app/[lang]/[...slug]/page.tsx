@@ -23,7 +23,8 @@ import {
 import { ImageRow } from '../../components/image-row'
 import { MathStyles } from '../../components/math-styles-loader'
 import { Album } from '../../components/album'
-import { Home, Header } from '../../components/shell'
+import { Home } from '../../components/home'
+import { Header } from '../../components/shell'
 type Props = { params: Promise<{ lang: string; slug: string[] }> }
 export function generateStaticParams() {
   return source.generateParams()
@@ -122,7 +123,8 @@ export default async function Page({ params }: Props) {
       <Header
         lang={lang}
         section={home ? 0 : album ? 2 : 1}
-        other={source.getPage(slug, zh ? 'en' : 'zh')?.url}
+        blogUrl={blogEntry(lang)}
+        hasTranslation={!!source.getPage(slug, zh ? 'en' : 'zh')}
       />
       {home ? (
         <Home lang={lang}>{content}</Home>

@@ -1,12 +1,10 @@
-import { RootProvider } from 'fumadocs-ui/provider/next'
 import { uiTranslations, i18nProvider } from 'fumadocs-ui/i18n'
 import { zhCN } from '@fumadocs/language/zh-cn'
 import { notFound } from 'next/navigation'
 import { languages, origin } from '../../lib/source'
-import { LocalePreference } from '../components/locale-preference'
+import { SiteProvider } from '../components/locale-preference'
 import { SiteInsights } from '../components/site-insights'
 import type { Locale } from '../../i18n-config'
-import Search from '../components/search'
 import '../globals.css'
 const translations = languages
   .translations()
@@ -29,13 +27,9 @@ export default async function Layout({
   return (
     <html lang={lang} suppressHydrationWarning>
       <body>
-        <RootProvider
-          i18n={i18nProvider(translations, lang)}
-          search={{ SearchDialog: Search }}
-        >
-          <LocalePreference locale={lang} />
+        <SiteProvider locale={lang} i18n={i18nProvider(translations, lang)}>
           {children}
-        </RootProvider>
+        </SiteProvider>
         <SiteInsights enabled={process.env.VERCEL_ENV === 'production'} />
       </body>
     </html>

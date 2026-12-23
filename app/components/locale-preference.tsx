@@ -1,10 +1,15 @@
 'use client'
 
-import Link from 'next/link'
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
+import { RootProvider, type RootProviderProps } from 'fumadocs-ui/provider/next'
+import Search from './search'
 import type { Locale } from '../../i18n-config'
 
-export function LocalePreference({ locale }: { locale: Locale }) {
+export function SiteProvider({
+  locale,
+  i18n,
+  children,
+}: Pick<RootProviderProps, 'i18n' | 'children'> & { locale: Locale }) {
   useEffect(() => {
     // Update only on a real navigation, not a link prefetch. Keeping this out
     // of Proxy lets locale-prefixed pages be served directly from the CDN.
@@ -16,28 +21,24 @@ export function LocalePreference({ locale }: { locale: Locale }) {
     }
   }, [locale])
 
-  return null
-}
+  function changeLocale(next: string) {
+    if (next === locale) return
+    const alternate = document.querySelector<HTMLLinkElement>(
+      `link[rel="alternate"][hreflang|="${next}"]`,
+    )
+    if (!alternate) return
+    const { pathname } = new URL(alternate.href)
+    document.cookie = `NEXT_LOCALE=${next}; Max-Age=31536000; path=/; SameSite=Lax`
+    // A new document lets next-themes initialize before the new [lang] layout hydrates.
+    window.location.assign(pathname)
+  }
 
-export function LanguageLink({
-  children,
-  href,
-  locale,
-}: {
-  children?: ReactNode
-  href: string
-  locale: Locale
-}) {
   return (
-    <Link
-      href={href}
-      hrefLang={locale}
-      prefetch={false}
-      onNavigate={() => {
-        document.cookie = `NEXT_LOCALE=${locale}; Max-Age=31536000; path=/; SameSite=Lax`
-      }}
+    <RootProvider
+      i18n={{ ...i18n, onLocaleChange: changeLocale }}
+      search={{ SearchDialog: Search }}
     >
-      {children ?? (locale === 'en' ? 'EN' : '中文')}
-    </Link>
+      {children}
+    </RootProvider>
   )
 }

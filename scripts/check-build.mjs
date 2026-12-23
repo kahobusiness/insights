@@ -33,11 +33,22 @@ for (const path of pages) {
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
   )
   assert.equal(data.url, host + path)
-  const header = html.match(/<header class="top[^>]*>.*?<\/header>/s)?.[0] ?? ''
-  const menu = header.split('class="header-menu">')[1]?.split('</details>')[0]
-  assert.ok(menu?.includes('header-themes'), path)
-  // Only a translation link belongs here, including on the change log itself.
-  assert.doesNotMatch(menu, /<a (?![^>]*hreflang=)/i, path)
+  const header = html.match(/<header [^>]*id="nd-nav"[^>]*>.*?<\/header>/s)?.[0] ?? ''
+  for (const attribute of ['data-search', 'data-search-full', 'data-theme-toggle']) {
+    assert.ok(header.includes(attribute + '='), path + ' missing ' + attribute)
+  }
+  const translation = path.replace(
+    /^\/(en|zh)\//,
+    path.startsWith('/zh/') ? '/en/' : '/zh/',
+  )
+  assert.equal(
+    header.includes(path.startsWith('/zh/') ? '选择语言' : 'Choose a language'),
+    pages.has(translation),
+    path,
+  )
+  if (pages.has(translation)) {
+    assert.ok(head.includes('href="' + host + translation + '"'), path)
+  }
   assert.ok(!header.includes('github.com/kahobusiness/insights'), path)
   if (path.endsWith('/say-hello')) {
     assert.ok(html.includes('href="https://github.com/kahobusiness/insights"'), path)
