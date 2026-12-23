@@ -78,6 +78,7 @@ body {
 .intro {
   display: grid;
   place-content: center;
+  grid-template-columns: minmax(0, 1fr);
   text-align: center;
   isolation: isolate;
   position: relative;
@@ -122,6 +123,7 @@ body {
   font-size: 17px;
 }
 .intro > div {
+  flex-wrap: wrap;
   gap: 12px;
   justify-content: center;
 }
@@ -141,7 +143,7 @@ body {
 }
 .features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
   border: 1px solid var(--color-fd-border);
   border-radius: 0 0 16px 16px;
 }
@@ -345,7 +347,8 @@ body {
     display: block;
   }
   .features a {
-    display: flex;
+    display: grid;
+    grid-template-columns: min(32%, 108px) minmax(0, 1fr);
     align-items: center;
     gap: 14px;
     padding: 13px;
@@ -356,10 +359,7 @@ body {
   }
   .features img {
     height: 76px;
-    width: 108px;
-  }
-  .features a > div {
-    flex: none;
+    width: 100%;
   }
   .features section {
     padding: 0;
@@ -486,8 +486,80 @@ body {
   }
 }
 @container (max-width: 23rem) {
-  .yuque-flow ol { font-size: 0.75rem; }
-  .yuque-flow li { padding-inline: 0.23rem; }
-  .yuque-flow li + li { margin-inline-start: 1rem; }
-  .yuque-flow li + li::before { left: -1rem; width: 1rem; }
+  .yuque-flow ol {
+    font-size: 0.75rem;
+  }
+  .yuque-flow li {
+    padding-inline: 0.23rem;
+  }
+  .yuque-flow li + li {
+    margin-inline-start: 1rem;
+  }
+  .yuque-flow li + li::before {
+    left: -1rem;
+    width: 1rem;
+  }
+}
+
+.repo-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.repo-link svg {
+  width: 18px;
+}
+.features,
+.latest {
+  scroll-margin-top: calc(var(--bar) + 12px);
+}
+.features section,
+.latest strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --bar: 90px;
+  }
+  .top > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 50px 39px;
+    column-gap: 4px;
+    row-gap: 0;
+    padding-inline: 5%;
+  }
+  .top nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-around;
+    font-size: 14px;
+  }
+  .top nav a {
+    padding-inline: 12px;
+  }
+  .actions > div button {
+    width: 26px;
+    height: 28px;
+  }
+  .intro h1 {
+    font-size: clamp(36px, 11vw, 46px);
+  }
+  .intro > div {
+    gap: 6px;
+  }
+  .intro .pill {
+    gap: 4px;
+    padding-inline: 9px;
+  }
+  .latest h2 {
+    font-size: 19px;
+  }
+  .latest > div {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 }

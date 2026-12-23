@@ -9,6 +9,7 @@ const pages = new Set(
 )
 const map = read(app + '/sitemap.xml.body')
 const host = 'https://insights.kaho.io'
+const indexed = { en: 0, zh: 0 }
 const ids = new Map(),
   links = []
 for (const path of pages) {
@@ -32,6 +33,54 @@ for (const path of pages) {
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
   )
   assert.equal(data.url, host + path)
+  assert.ok(
+    html.includes('href="https://github.com/kahobusiness/insights"'),
+    path,
+  )
+  assert.ok(!html.includes('github.com/kahobusiness/insights/issues/new'), path)
+  if (
+    data['@type'] === 'BlogPosting' &&
+    !head.includes('noindex') &&
+    !path.endsWith('/commercialization/saas')
+  ) {
+    assert.match(data.datePublished, /^\d{4}-\d{2}-\d{2}$/, path)
+    assert.ok(
+      !data.dateModified || data.dateModified >= data.datePublished,
+      path,
+    )
+    assert.ok(
+      head.includes(
+        `property="article:published_time" content="${data.datePublished}"`,
+      ),
+      path,
+    )
+  }
+  if (path.endsWith('/japan-gallery')) {
+    const captions = [...html.matchAll(/<img [^>]*?alt="([^"]*)"/g)].map(
+      (m) => m[1],
+    )
+    assert.ok(
+      captions.length > 0 && captions.every((caption) => caption.trim()),
+      path,
+    )
+    assert.equal(new Set(captions).size, captions.length, path)
+    const home = read(
+      app + path.replace('japan-gallery', 'say-hello') + '.html',
+    )
+    assert.ok(
+      home
+        .replaceAll('<!-- -->', '')
+        .includes(
+          captions.length + (path.startsWith('/zh/') ? ' 张照片' : ' photos'),
+        ),
+      path,
+    )
+  }
+  if (data['@type'] === 'BlogPosting' || path.endsWith('/logs')) {
+    const searchable = !head.includes('noindex')
+    assert.equal(html.includes('data-pagefind-body='), searchable, path)
+    if (searchable) indexed[path.split('/')[1]]++
+  }
   const image = readFileSync(app + '/share' + path + '.png.body')
   assert.equal(image.readUInt32BE(16), 1200)
   assert.equal(image.readUInt32BE(20), 630)
@@ -41,6 +90,13 @@ for (const path of pages) {
     if (url.origin === host) links.push({ path, url })
   }
 }
+for (const [lang, anchors] of Object.entries({
+  zh: ['-系列入口', '-近期发布'],
+  en: ['-series-entrances', '-recently-published'],
+})) {
+  for (const anchor of anchors)
+    assert.ok(ids.get(`/${lang}/say-hello`).has(anchor), anchor)
+}
 for (const { path, url } of links) {
   assert.ok(pages.has(url.pathname), path + ' → ' + url.href)
   if (url.hash)
@@ -48,5 +104,10 @@ for (const { path, url } of links) {
       ids.get(url.pathname).has(decodeURIComponent(url.hash.slice(1))),
       url.href,
     )
+}
+const { languages } = JSON.parse(read('public/_pagefind/pagefind-entry.json'))
+for (const [lang, count] of Object.entries(indexed)) {
+  assert.ok(count > 0, lang)
+  assert.equal(languages[lang]?.page_count, count, lang + ' Pagefind index')
 }
 console.log(pages.size, 'pages verified,', links.length, 'internal links')

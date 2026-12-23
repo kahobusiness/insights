@@ -12,7 +12,8 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 
 - `pnpm install --frozen-lockfile` installs the locked dependency tree.
 - `pnpm dev` runs Turbopack. Webpack is available via `pnpm dev:webpack`.
-- `node --test scripts/*.test.mjs` checks routing, telemetry privacy and math styles.
+- `pnpm new-post ai-era/my-post --zh "中文标题" --en "English title"` creates paired MDX files and updates both navigation files and change logs in an existing section. Fill in descriptions and bodies before building.
+- `pnpm check:content` checks bilingual structure, metadata, navigation and log links. `pnpm verify` runs it with tests, a production build and output checks.
 - `pnpm build` generates static pages, share cards and the bilingual Pagefind index. The dev server reads the last built index.
 - `node scripts/check-build.mjs` verifies local production HTML, metadata, sitemap visibility, share images and internal links after building.
 - `pnpm start` serves the production build.
@@ -20,7 +21,7 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 ## Architecture
 
 - `i18n-config.ts` defines en (default) and zh. Keep the static matcher in `proxy.ts` synchronized. Locale roots redirect to say-hello. Locale-prefixed content bypasses negotiation. Remember preferences only on real visits.
-- `lib/source.ts` defines Fumadocs collections, schema and directory-based i18n. Each MDX file exports frontmatter with title (navigation), heading (H1), seoTitle, description and publishedAt (YYYY-MM-DD). Do not repeat the H1 in the body. Use meta.json for navigation.
+- `lib/source.ts` defines Fumadocs collections, schema and directory-based i18n. Each MDX file exports frontmatter with title (navigation), description, firstPublishedAt (first public release) and publishedAt (content update, YYYY-MM-DD). The optional heading defaults to title, and seoTitle defaults to heading. Do not repeat the H1 in the body. Use meta.json for navigation.
 - `app/[lang]/[...slug]/page.tsx` renders home, album and DocsLayout pages. Use official MDX components directly. Preserve per-article dynamic imports for interactive simulators with SSR enabled. The @app/* alias maps to app/*.
 - `source.config.ts` registers remark-math, conditional MathStyles and rehype-katex before syntax highlighting. Keep KaTeX styles scoped to formula pages.
 - Keep canonical URLs, actual translation alternates, JSON-LD, app/sitemap.ts and app/share in sync. Use robots.index=false to exclude pages from the sitemap, recent posts and search. Navigation visibility is separate.

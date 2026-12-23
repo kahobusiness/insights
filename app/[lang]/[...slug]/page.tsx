@@ -15,6 +15,8 @@ import {
   source,
   origin,
   isArticle,
+  blogEntry,
+  modifiedDate,
   alternates,
   visible,
 } from '../../../lib/source'
@@ -31,7 +33,7 @@ function entry({ lang, slug }: Awaited<Props['params']>) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = entry(await params),
-    { seoTitle: title, description, publishedAt, robots } = p.data
+    { seoTitle: title, description, firstPublishedAt, robots } = p.data
   const img = {
     url: origin + '/share' + p.url + '.png',
     width: 1200,
@@ -45,7 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: origin + p.url, languages: alternates(p) },
     openGraph: {
       ...(isArticle(p)
-        ? { type: 'article' as const, modifiedTime: publishedAt }
+        ? {
+            type: 'article' as const,
+            publishedTime: firstPublishedAt,
+            modifiedTime: modifiedDate(p),
+          }
         : { type: 'website' as const }),
       title,
       description,
@@ -64,7 +70,8 @@ export default async function Page({ params }: Props) {
     home = slug[0] === 'say-hello',
     album = slug[0] === 'japan-gallery'
   const { body: Content, toc } = await p.data.load()
-  const { seoTitle, heading, description, publishedAt } = p.data
+  const { seoTitle, heading, description, firstPublishedAt, publishedAt } =
+    p.data
   const url = origin + p.url
   const json = {
     '@context': 'https://schema.org',
@@ -74,7 +81,7 @@ export default async function Page({ params }: Props) {
     description,
     inLanguage: zh ? 'zh-CN' : 'en',
     image: origin + '/share' + p.url + '.png',
-    dateModified: publishedAt,
+    dateModified: modifiedDate(p),
     author: { '@type': 'Person', name: 'kaho', url: origin },
     publisher: {
       '@type': 'Organization',
@@ -85,6 +92,7 @@ export default async function Page({ params }: Props) {
     ...(isArticle(p)
       ? {
           headline: heading,
+          datePublished: firstPublishedAt,
           mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         }
       : { isPartOf: { '@type': 'WebSite', name: 'Insights', url: origin } }),
@@ -135,12 +143,10 @@ export default async function Page({ params }: Props) {
       ) : (
         <DocsLayout
           tree={source.getPageTree(lang)}
+          sidebar={{ prefetch: false }}
           nav={{
             title: zh ? '文章目录' : 'Contents',
-            url:
-              '/' +
-              lang +
-              '/ai-era/llm-first-principles/01-next-token-prediction',
+            url: blogEntry(lang),
           }}
           themeSwitch={{ enabled: false }}
           slots={{ languageSelect: false }}

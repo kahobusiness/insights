@@ -1,4 +1,10 @@
-import { source, origin, visible, alternates } from '../lib/source'
+import {
+  source,
+  origin,
+  visible,
+  alternates,
+  modifiedDate,
+} from '../lib/source'
 import type { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return source
@@ -6,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(visible)
     .map((p) => ({
       url: origin + p.url,
-      lastModified: p.data.publishedAt,
+      lastModified: modifiedDate(p) ?? p.data.firstPublishedAt,
       alternates: { languages: alternates(p) },
     }))
 }

@@ -4,8 +4,14 @@ import Image from 'next/image'
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch'
 import { SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger'
 import { Aperture, ArrowRight, Images } from 'lucide-react'
-import { posts } from '../../lib/source'
-const first = '/ai-era/llm-first-principles/01-next-token-prediction'
+import { blogEntry, featuredSeries, posts } from '../../lib/source'
+import { albumCover, photos } from '../../lib/japan'
+import { LinkItem, resolveLinkItems } from 'fumadocs-ui/layouts/shared'
+
+const [github] = resolveLinkItems({
+  githubUrl: 'https://github.com/kahobusiness/insights',
+})
+
 export function Header({
   lang,
   section,
@@ -24,10 +30,14 @@ export function Header({
           Insights
         </Link>
         <nav>
-          {['/say-hello', first, '/japan-gallery'].map((url, i) => (
+          {[
+            `/${lang}/say-hello`,
+            blogEntry(lang),
+            `/${lang}/japan-gallery`,
+          ].map((url, i) => (
             <Link
               key={url}
-              href={'/' + lang + url}
+              href={url}
               aria-current={i === section ? 'page' : undefined}
             >
               {(zh ? ['首页', '博客', '相册'] : ['Home', 'Blog', 'Photos'])[i]}
@@ -35,6 +45,15 @@ export function Header({
           ))}
         </nav>
         <div className="actions">
+          {github?.type === 'icon' && (
+            <LinkItem
+              className="repo-link"
+              item={github}
+              aria-label={github.label}
+            >
+              {github.icon}
+            </LinkItem>
+          )}
           <SearchTrigger />
           {other && <LanguageLink href={other} locale={zh ? 'en' : 'zh'} />}
           <ThemeSwitch mode="light-dark-system" />
@@ -53,22 +72,18 @@ export function Home({
   const zh = lang === 'zh',
     base = '/' + lang
   const cards = [
-    [
-      first,
-      '/llm-first-principles/01-next-token-prediction/cover.webp',
-      zh ? '用第一性原理理解 LLM' : 'LLM First Principles',
-    ],
-    [
-      '/ai-era/llm-pricing-math/01-how-inference-works',
-      '/llm-first-principles/12-llm-engineering/cost-stack.webp',
-      zh ? 'LLM 定价的数学原理' : 'The Math Behind LLM Pricing',
-    ],
-    [
-      '/japan-gallery',
-      '/japan-journey/JP-Couple.jpg',
-      zh ? '旅行画册：日本' : 'Japan in photographs',
-    ],
-  ] as const
+    ...featuredSeries(lang).map((series) => ({
+      ...series,
+      unit: zh ? '篇文章' : series.count === 1 ? 'article' : 'articles',
+    })),
+    {
+      url: base + '/japan-gallery',
+      pic: albumCover.src,
+      title: zh ? '旅行画册：日本' : 'Japan in photographs',
+      count: photos.length,
+      unit: zh ? '张照片' : 'photos',
+    },
+  ]
   return (
     <main className="wrap">
       <section className="intro">
@@ -97,7 +112,7 @@ export function Home({
         </h1>
         {children}
         <div>
-          <Link className="pill solid" href={base + first}>
+          <Link className="pill solid" href={blogEntry(lang)}>
             {zh ? '开始阅读' : 'Start reading'} <ArrowRight size={17} />
           </Link>
           <Link className="pill" href={base + '/japan-gallery'}>
@@ -106,9 +121,9 @@ export function Home({
           </Link>
         </div>
       </section>
-      <div className="features">
-        {cards.map(([url, pic, title], i) => (
-          <Link key={url} href={base + url}>
+      <div className="features" id={zh ? '-系列入口' : '-series-entrances'}>
+        {cards.map(({ url, pic, title, count, unit }) => (
+          <Link key={url} href={url}>
             <div>
               <Image
                 loading="eager"
@@ -121,11 +136,7 @@ export function Home({
             </div>
             <section>
               <small>
-                {
-                  (zh
-                    ? ['14 篇文章', '6 篇文章', '30 张照片']
-                    : ['14 articles', '6 articles', '30 photos'])[i]
-                }
+                {count} {unit}
               </small>
               <h2>{title}</h2>
               <b>↗</b>
@@ -133,7 +144,7 @@ export function Home({
           </Link>
         ))}
       </div>
-      <section className="latest">
+      <section className="latest" id={zh ? '-近期发布' : '-recently-published'}>
         <div>
           <h2>{zh ? '近期发布' : 'Latest writing'}</h2>
           <Link href={base + '/logs'}>{zh ? '更新日志' : 'Change log'} →</Link>

@@ -32,6 +32,7 @@ This site will be updated from time to time with insights from a product manager
 
 
 ![preview](public/preview.png)
+
 ## 本地开发 / Development
 
 使用 Node.js 24 和 pnpm 11.9.0。
@@ -43,11 +44,32 @@ pnpm dev
 
 生产构建会生成 Pagefind 双语搜索索引。开发环境使用上一次构建的索引。
 
+### 新增双语文章
+
+在已有栏目下运行一次命令。路径相对于语言目录，不含扩展名。
+
 ```sh
-node --test scripts/*.test.mjs
-pnpm build
-node scripts/check-build.mjs
-pnpm start
+pnpm new-post ai-era/my-post --zh "我的文章" --en "My article"
 ```
 
-新增文章时，在 `content/en` 和 `content/zh` 下创建同路径的 MDX，并同步更新各语言目录的 `meta.json` 和 `logs.mdx`。使用 `export const frontmatter` 声明字段，具体要求见 [AGENTS.md](./AGENTS.md)。
+命令会创建两份 MDX，将链接追加到两份 `meta.json`，再写入两份 `logs.mdx`。默认使用上海当天的日期，可加 `--date 2026-12-23` 指定首发日期。两边已有同名文件时会停止，原文件保持不变。
+
+打开两篇文章，分别填写 `description` 和正文。默认用 `title` 作为正文标题和 SEO 标题。有单独的长标题时填 `heading`，需要另设分享标题时填 `seoTitle`。不必重复写 H1。要调整目录顺序，可同步移动两边 `meta.json` 中的条目。也可继续直接编辑 MDX，详见 [提交检查](./AGENTS.md)。
+
+### 自动检查
+
+```sh
+pnpm check:content  # 日常写作时检查双语内容、目录和日志链接
+pnpm verify         # 顺序运行内容检查、测试、生产构建、页面和索引校验
+pnpm start          # 预览构建后的站点
+```
+
+[GitHub Actions](./.github/workflows/verify.yml) 在推送到 dev、main、codex/** 以及向 dev 或 main 提交 PR 时执行相同检查。无需部署凭据或完整 Git 历史。双语检查比较标题层级、图片、代码块、更新日期和索引状态，允许原有的中文隐藏草稿及三组已知的代码块数量差异。翻译语义、文章是否实质更新和当月更新日志的措辞仍需人工判断。
+
+[迁移性能对照与复测方法](./docs/performance.md)
+
+### 发布与维护
+
+- 文章的 `firstPublishedAt` 记录该语言版本首次公开日期，`publishedAt` 仍是作者指定的内容更新日期。两者使用 YYYY-MM-DD。历史首发日按首次进入 main 的正文记录一次性回填，追溯改名并跳过翻译占位页。草稿和未完成的占位页省略首发日。构建无需 Git 历史。
+- 博客目录中可在系列的任意一篇公开文章上填写 `seriesCover`。首页使用系列目录的标题、顺序和首篇可见文章链接，按目录中可见文章计数。
+- 在 `lib/japan.ts` 维护相册顺序、封面和双语图注。中英文相册及首页共用这份清单。
