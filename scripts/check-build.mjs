@@ -14,6 +14,7 @@ const ids = new Map(),
 for (const path of pages) {
   const html = read(app + path + '.html').split('</body>')[0]
   const head = html.split('</head>')[0]
+  assert.match(head, /<title>[^<]+ \| Insights<\/title>/, path)
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, path)
   assert.ok(head.includes('rel="canonical" href="' + host + path + '"'), path)
   assert.ok(

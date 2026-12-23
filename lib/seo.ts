@@ -20,7 +20,7 @@ export function pageMetadata(p: Entry): Metadata {
     alt: title,
   }
   return {
-    title: p.slugs[0] === 'say-hello' ? { absolute: title } : title,
+    title,
     description,
     robots: robots ?? { index: true, follow: true },
     alternates: { canonical: origin + p.url, languages: alternates(p) },
