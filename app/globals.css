@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-ui/css/generated/spacious.css';
 :root {
   --bar: 3.5rem;
   --site-width: min(75vw, 1200px);
-  --fd-banner-height: var(--bar);
 }
 body {
   font-family:
@@ -125,11 +125,8 @@ body {
 .wall.wide img {
   height: auto;
 }
-#nd-page .prose {
-  line-height: 1.9;
-}
-#nd-page h1 {
-  line-height: 1.35;
+#fd-spacious-layout {
+  --color-fd-primary: #cc8b00;
 }
 #nd-page img {
   border-radius: 10px;
@@ -169,7 +166,7 @@ body {
   }
 }
 
-:root:not(.dark) {
+:root:not(.dark):not(:has(#fd-spacious-layout)) {
   --color-fd-background: #fff;
   --color-fd-card: #f9f9fa;
   --color-fd-border: #e7e7ea;

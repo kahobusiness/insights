@@ -2,13 +2,18 @@ import type { MDXComponents } from 'mdx/types'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DocsLayout } from 'fumadocs-ui/layouts/docs'
+import Image from 'next/image'
+import { BookOpen, House, Images } from 'lucide-react'
+import { DocsLayout } from 'fumadocs-ui/layouts/spacious'
 import {
   DocsBody,
   DocsPage,
+  DocsDescription,
+  MarkdownCopyButton,
+  ViewOptionsPopover,
   DocsTitle,
   PageLastUpdate,
-} from 'fumadocs-ui/layouts/docs/page'
+} from 'fumadocs-ui/layouts/spacious/page'
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
 import mdx, { createRelativeLink } from 'fumadocs-ui/mdx'
 import {
@@ -22,6 +27,7 @@ import {
 } from '../../../lib/source'
 import { ImageRow } from '../../components/image-row'
 import { MathStyles } from '../../components/math-styles-loader'
+import { BlogActions } from '../../components/blog-actions'
 import { Album } from '../../components/album'
 import { Home } from '../../components/home'
 import { Header } from '../../components/shell'
@@ -73,6 +79,8 @@ export default async function Page({ params }: Props) {
   const { body: Content, toc } = await p.data.load()
   const { seoTitle, heading, description, firstPublishedAt, publishedAt } =
     p.data
+  const hasTranslation = !!source.getPage(slug, zh ? 'en' : 'zh')
+  const markdownUrl = '/api/markdown' + p.url
   const url = origin + p.url
   const json = {
     '@context': 'https://schema.org',
@@ -120,12 +128,14 @@ export default async function Page({ params }: Props) {
           __html: JSON.stringify(json).replace(/</g, '\\u003c'),
         }}
       />
-      <Header
-        lang={lang}
-        section={home ? 0 : album ? 2 : 1}
-        blogUrl={blogEntry(lang)}
-        hasTranslation={!!source.getPage(slug, zh ? 'en' : 'zh')}
-      />
+      {(home || album) && (
+        <Header
+          lang={lang}
+          section={home ? 0 : 2}
+          blogUrl={blogEntry(lang)}
+          hasTranslation={hasTranslation}
+        />
+      )}
       {home ? (
         <Home lang={lang}>{content}</Home>
       ) : album ? (
@@ -147,24 +157,43 @@ export default async function Page({ params }: Props) {
           tree={source.getPageTree(lang)}
           sidebar={{ prefetch: false }}
           nav={{
-            title: zh ? '文章目录' : 'Contents',
-            url: blogEntry(lang),
+            title: (
+              <>
+                <Image src="/kaho.png" width={24} height={24} alt="" unoptimized />
+                <span className="max-md:sr-only">Insights</span>
+              </>
+            ),
+            url: `/${lang}/say-hello`,
           }}
-          themeSwitch={{ enabled: false }}
-          slots={{ languageSelect: false }}
-          searchToggle={{ enabled: false }}
+          tabs={[
+            { title: zh ? '首页' : 'Home', url: `/${lang}/say-hello`, icon: <House /> },
+            { title: zh ? '博客' : 'Blog', url: p.url, icon: <BookOpen /> },
+            { title: zh ? '相册' : 'Photos', url: `/${lang}/japan-gallery`, icon: <Images /> },
+          ]}
+          slots={{
+            actions: BlogActions,
+            languageSelect: hasTranslation ? undefined : false,
+          }}
         >
           <DocsPage
             toc={toc}
+            breadcrumb={{ enabled: false }}
             data-pagefind-body={visible(p) ? 'true' : undefined}
             data-pagefind-ignore={visible(p) ? undefined : 'all'}
           >
             <DocsTitle data-pagefind-meta="title">{heading}</DocsTitle>
+            <DocsDescription className="mb-2">{description}</DocsDescription>
+            {visible(p) && (
+              <div className="mb-4 flex flex-wrap items-center gap-2 border-b pb-6" data-pagefind-ignore="all">
+                <MarkdownCopyButton markdownUrl={markdownUrl} />
+                <ViewOptionsPopover markdownUrl={markdownUrl} pageUrl={url} />
+              </div>
+            )}
+            <DocsBody>{content}</DocsBody>
             <PageLastUpdate
               data-pagefind-ignore="all"
               date={new Date(publishedAt + 'T12:00:00Z')}
             />
-            <DocsBody>{content}</DocsBody>
           </DocsPage>
         </DocsLayout>
       )}
