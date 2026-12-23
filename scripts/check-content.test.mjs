@@ -35,7 +35,13 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
       '### 标题\n\n![](/bad.png) [这里](/)\n\n~~~\ncode\n~~~',
   )
   write('en/only.mdx', mdx + 'Untranslated')
-  write('en/meta.json', '{"pages":["logs","only"]}')
+  write(
+    'en/meta.json',
+    JSON.stringify({
+      pages: ['logs', 'only'],
+      featured: { cover: '/missing.webp' },
+    }),
+  )
   const failed = run()
   assert.equal(failed.status, 1)
   for (const message of [
@@ -43,6 +49,9 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
     'missing from navigation',
     'missing from logs',
     'bilingual navigation mismatch',
+    'missing featured description',
+    'missing featured cover',
+    'bilingual featured card mismatch',
     'EMPTY_ALT',
     'GENERIC_ANCHOR',
     'headings mismatch',

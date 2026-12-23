@@ -1,5 +1,10 @@
 {
   "title": "✏️ LLM 定价的数学原理",
+  "featured": {
+    "cover": "/home/pricing-illustration.webp",
+    "tone": "green",
+    "description": "从一次推理开始，算清每个 Token 背后的时间和成本。"
+  },
   "pages": [
     "01-how-inference-works",
     "02-inference-as-equations",

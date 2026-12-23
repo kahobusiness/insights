@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { HomeLayout } from 'fumadocs-ui/layouts/home'
+import type { channels } from '../../lib/source'
 import type { ReactNode } from 'react'
 
 // The home, album and docs pages already supply their own main landmark.
@@ -10,20 +11,14 @@ function HeaderOnly({ children }: { children?: ReactNode }) {
 }
 
 export function Header({
-  lang,
-  blogUrl,
+  links,
   hasTranslation,
   section,
 }: {
-  lang: string
-  blogUrl: string
+  links: ReturnType<typeof channels>
   hasTranslation: boolean
-  section: number
+  section: 'home' | 'album'
 }) {
-  const zh = lang === 'zh'
-  const home = `/${lang}/say-hello`
-  const labels = zh ? ['首页', '博客', '相册'] : ['Home', 'Blog', 'Photos']
-
   return (
     <HomeLayout
       slots={{
@@ -31,19 +26,31 @@ export function Header({
         languageSelect: hasTranslation ? undefined : false,
       }}
       nav={{
-        url: home,
+        url: links[0].url,
         title: (
           <>
-            <Image src="/kaho.png" width={32} height={32} alt="" unoptimized loading="eager" />
+            <Image
+              src="/kaho.png"
+              width={32}
+              height={32}
+              alt=""
+              unoptimized
+              loading="eager"
+            />
             <span className="text-lg font-bold tracking-tight">Insights</span>
           </>
         ),
       }}
-      links={[home, blogUrl, `/${lang}/japan-gallery`].map((url, index) => ({
+      links={links.map(({ id, url, title }) => ({
         url,
-        text: index === section ? (
-          <span aria-current="page" className="text-fd-primary">{labels[index]}</span>
-        ) : labels[index],
+        text:
+          id === section ? (
+            <span aria-current="page" className="text-fd-primary">
+              {title}
+            </span>
+          ) : (
+            title
+          ),
       }))}
       themeSwitch={{ mode: 'light-dark' }}
     />

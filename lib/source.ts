@@ -1,3 +1,6 @@
+import { cache } from 'react'
+import { visit } from 'fumadocs-core/page-tree'
+import { metaSchema, pageSchema } from 'fumadocs-core/source/schema'
 import { loader } from 'fumadocs-core/source'
 import { defineI18n } from 'fumadocs-core/i18n'
 import { defineDocs } from 'fumadocs-mdx/macro'
@@ -12,9 +15,21 @@ export const languages = defineI18n({
 })
 const docs = defineDocs({
   dir: 'content',
+  meta: {
+    schema: metaSchema.extend({
+      featured: z
+        .object({
+          title: z.string().min(1).optional(),
+          description: z.string().min(1),
+          cover: z.string().startsWith('/'),
+          tone: z.enum(['ink', 'green', 'blue', 'paper']).default('ink'),
+        })
+        .optional(),
+    }),
+  },
   docs: {
-    schema: z
-      .object({
+    schema: pageSchema
+      .extend({
         title: z.string().min(1),
         heading: z.string().min(1).optional(),
         seoTitle: z.string().min(1).optional(),
@@ -22,7 +37,6 @@ const docs = defineDocs({
         publishedAt: z.iso.date(),
         firstPublishedAt: z.iso.date().optional(),
         cover: z.string().optional(),
-        seriesCover: z.string().optional(),
         robots: z
           .object({ index: z.boolean(), follow: z.boolean().optional() })
           .optional(),
@@ -65,26 +79,56 @@ export function alternates(p: Entry) {
 }
 
 // Use the order in meta.json for both the series cards and the blog entry.
-export function featuredSeries(lang: string) {
-  return source.getPageTree(lang).children.flatMap((category) =>
-    category.type !== 'folder'
-      ? []
-      : category.children.flatMap((folder) => {
-          if (folder.type !== 'folder') return []
-          const pages = folder.children.flatMap((node) => {
-            if (node.type !== 'page') return []
-            const page = source.getNodePage(node, lang)
-            return page && visible(page) ? [page] : []
-          })
-          const pic = pages.find((page) => page.data.seriesCover)?.data
-            .seriesCover
-          if (!pic || !pages[0]) return []
-          return [
-            { url: pages[0].url, title: folder.name, pic, count: pages.length },
-          ]
-        }),
-  )
-}
-export function blogEntry(lang: string) {
-  return featuredSeries(lang)[0]?.url ?? posts(lang)[0]?.url ?? `/${lang}/logs`
+export const featuredSeries = cache((lang: string) => {
+  const series: {
+    first: Entry
+    count: number
+    title: string
+    description: string
+    pic: string
+    tone: string
+  }[] = []
+  visit(source.getPageTree(lang), (node) => {
+    if (node.type !== 'folder') return
+    const meta = source.getNodeMeta(node, lang)?.data
+    const card = meta?.featured
+    if (!card) return
+    const pages = node.children.flatMap((child) => {
+      if (child.type !== 'page') return []
+      const page = source.getNodePage(child, lang)
+      return page && visible(page) && isArticle(page) ? [page] : []
+    })
+    const first = pages[0]
+    if (!first) return
+    series.push({
+      first,
+      count: pages.length,
+      title:
+        card.title ??
+        meta.title?.replace(/^[^\p{L}\p{N}]+/u, '') ??
+        first.data.title,
+      description: card.description,
+      pic: card.cover,
+      tone: card.tone,
+    })
+  })
+  return series
+})
+
+export function channels(lang: string, currentBlogUrl?: string) {
+  const zh = lang === 'zh'
+  const blog =
+    currentBlogUrl ??
+    featuredSeries(lang)[0]?.first.url ??
+    posts(lang)[0]?.url ??
+    `/${lang}/logs`
+  return [
+    { id: 'home', title: zh ? '首页' : 'Home', url: `/${lang}/say-hello` },
+    { id: 'blog', title: zh ? '博客' : 'Blog', url: blog },
+    {
+      id: 'album',
+      title: zh ? '相册' : 'Photos',
+      url: `/${lang}/japan-gallery`,
+    },
+  ] as const
 }

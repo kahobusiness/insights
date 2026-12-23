@@ -2,10 +2,9 @@ import { readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (f) => readFileSync(f, 'utf8')
 const app = '.next/server/app'
+const files = readdirSync('content', { recursive: true })
 const pages = new Set(
-  readdirSync('content', { recursive: true })
-    .filter((s) => s.endsWith('.mdx'))
-    .map((s) => '/' + s.slice(0, -4)),
+  files.filter((s) => s.endsWith('.mdx')).map((s) => '/' + s.slice(0, -4)),
 )
 const map = read(app + '/sitemap.xml.body')
 const host = 'https://insights.kaho.io'
@@ -33,12 +32,19 @@ for (const path of pages) {
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
   )
   assert.equal(data.url, host + path)
+  assert.equal(data.image, host + '/share' + path + '.png')
+  assert.equal(data.inLanguage, path.startsWith('/zh/') ? 'zh-CN' : 'en')
   const blog = !/\/(say-hello|japan-gallery)$/.test(path)
   const header = blog
     ? html.split('<article ')[0]
-    : html.match(/<header [^>]*id="nd-nav"[^>]*>.*?<\/header>/s)?.[0] ?? ''
+    : (html.match(/<header [^>]*id="nd-nav"[^>]*>.*?<\/header>/s)?.[0] ?? '')
   const controls = blog
-    ? ['id="fd-spacious-layout"', 'id="nd-page-panel"', 'id="nd-subnav"', 'data-search=']
+    ? [
+        'id="fd-spacious-layout"',
+        'id="nd-page-panel"',
+        'id="nd-subnav"',
+        'data-search=',
+      ]
     : ['data-search=', 'data-search-full=', 'data-theme-toggle=']
   for (const control of controls) {
     assert.ok(header.includes(control), path + ' missing ' + control)
@@ -53,11 +59,18 @@ for (const path of pages) {
     path,
   )
   if (pages.has(translation)) {
-    assert.ok(head.includes('href="' + host + translation + '"'), path)
+    const locale = translation.startsWith('/zh/') ? 'zh-CN' : 'en'
+    assert.ok(
+      head.includes(`hrefLang="${locale}" href="${host}${translation}"`),
+      path,
+    )
   }
   assert.ok(!header.includes('github.com/kahobusiness/insights'), path)
   if (path.endsWith('/say-hello')) {
-    assert.ok(html.includes('href="https://github.com/kahobusiness/insights"'), path)
+    assert.ok(
+      html.includes('href="https://github.com/kahobusiness/insights"'),
+      path,
+    )
   }
   assert.ok(!html.includes('github.com/kahobusiness/insights/issues/new'), path)
   if (
@@ -120,6 +133,33 @@ for (const [lang, anchors] of Object.entries({
 })) {
   for (const anchor of anchors)
     assert.ok(ids.get(`/${lang}/say-hello`).has(anchor), anchor)
+}
+// A valid navigation tree can still render the wrong series after reordering.
+for (const file of files.filter((name) => name.endsWith('/meta.json'))) {
+  const { featured, pages: order } = JSON.parse(read('content/' + file))
+  if (!featured) continue
+  const dir = file.slice(0, -'meta.json'.length)
+  const lang = dir.split('/')[0]
+  const articles = order
+    .map((slug) => '/' + dir + slug)
+    .filter(
+      (path) =>
+        pages.has(path) && map.includes('<loc>' + host + path + '</loc>'),
+    )
+  const home = read(app + '/' + lang + '/say-hello.html').split('</main>')[0]
+  const card = [
+    ...home.matchAll(/<a class="feature-tile [^"]+" href="([^"]+)".*?<\/a>/gs),
+  ].find(([, href]) => href.slice(0, href.lastIndexOf('/') + 1) === '/' + dir)
+  assert.equal(card?.[1], articles[0], file + ' first public article')
+  if (card) {
+    assert.ok(
+      card[0].includes(encodeURIComponent(featured.cover)),
+      file + ' cover',
+    )
+    const unit =
+      lang === 'zh' ? '篇文章' : articles.length === 1 ? 'article' : 'articles'
+    assert.ok(card[0].includes(articles.length + ' ' + unit), file + ' count')
+  }
 }
 for (const { path, url } of links) {
   assert.ok(pages.has(url.pathname), path + ' → ' + url.href)

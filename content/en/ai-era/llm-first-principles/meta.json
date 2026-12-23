@@ -1,5 +1,9 @@
 {
   "title": "🌍 LLMs from First Principles",
+  "featured": {
+    "cover": "/home/principles-illustration.webp",
+    "description": "Start with the next token and explore how language models learn and reason."
+  },
   "pages": [
     "01-next-token-prediction",
     "02-token-and-embedding",

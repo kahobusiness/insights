@@ -1,6 +1,6 @@
 import { createProcessor } from '@mdx-js/mdx'
 import remarkMath from 'remark-math'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, basename } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 
@@ -9,6 +9,7 @@ const read = (path) => readFileSync(path, 'utf8')
 const errors = []
 const documents = new Map()
 const navigation = new Map()
+const featured = new Map()
 const files = readdirSync('content', { recursive: true }).map((path) =>
   path.replaceAll('\\', '/'),
 )
@@ -82,8 +83,18 @@ function inspect(file) {
 }
 for (const file of files) {
   if (file.endsWith('/meta.json')) {
-    const { pages } = JSON.parse(read(join('content', file)))
+    const { pages, featured: card } = JSON.parse(read(join('content', file)))
     const dir = dirname(file)
+    if (card) {
+      if (!card.description?.trim())
+        errors.push(file + ' missing featured description')
+      if (
+        !card.cover?.startsWith('/') ||
+        !existsSync(join('public', card.cover))
+      )
+        errors.push(file + ' missing featured cover')
+      featured.set(dir, { cover: card.cover, tone: card.tone ?? 'ink' })
+    }
     const items = pages.map((item) => (item.startsWith('---') ? '---' : item))
     navigation.set(dir, items)
     const seen = new Set()
@@ -102,7 +113,10 @@ for (const file of files) {
 }
 for (const [dir, items] of navigation) {
   const other = dir.startsWith('en') ? 'zh' : 'en'
-  if (!isDeepStrictEqual(items, navigation.get(other + dir.slice(2))))
+  const siblingDir = other + dir.slice(2)
+  if (!isDeepStrictEqual(featured.get(dir), featured.get(siblingDir)))
+    errors.push(dir + '/meta.json bilingual featured card mismatch')
+  if (!isDeepStrictEqual(items, navigation.get(siblingDir)))
     errors.push(dir + '/meta.json bilingual navigation mismatch')
   if (
     dir.includes('/') &&

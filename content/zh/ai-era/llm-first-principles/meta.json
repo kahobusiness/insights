@@ -1,5 +1,10 @@
 {
   "title": "🌍 第一性原理理解 LLM",
+  "featured": {
+    "cover": "/home/principles-illustration.webp",
+    "title": "用第一性原理理解 LLM",
+    "description": "从预测下一个词开始，理解大模型如何学习、推理与生成。"
+  },
   "pages": [
     "01-next-token-prediction",
     "02-token-and-embedding",

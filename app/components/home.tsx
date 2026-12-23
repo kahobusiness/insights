@@ -20,33 +20,19 @@ export function Home({
   const ai = zh ? '人工智能' : 'AI'
   const product = zh ? '产品设计' : 'Product'
   const travel = zh ? '旅行随笔' : 'Travel'
-  const cards: Feature[] = featuredSeries(lang).map((series) => {
-    const pricing = series.url.includes('/llm-pricing-math/')
-    const principles = series.url.includes('/llm-first-principles/')
-    return {
-      ...series,
-      group: ai,
-      count:
-        series.count +
-        (zh ? ' 篇文章' : series.count === 1 ? ' article' : ' articles'),
-      title:
-        principles && zh
-          ? '用第一性原理理解 LLM'
-          : typeof series.title === 'string'
-            ? series.title.replace(/^[^\p{L}\p{N}]+/u, '')
-            : series.title,
-      tone: pricing ? 'green' : 'ink',
-      description: pricing
-        ? zh
-          ? '从一次推理开始，算清每个 Token 背后的时间和成本。'
-          : 'Follow one inference to see where the time and money go.'
-        : principles
-          ? zh
-            ? '从预测下一个词开始，理解大模型如何学习、推理与生成。'
-            : 'Start with the next token and explore how language models learn and reason.'
-          : (series.title?.toString() ?? ''),
-    }
-  })
+  function group(section: string | undefined) {
+    if (section === 'ai-era') return ai
+    if (section === 'japan-journey') return travel
+    return product
+  }
+  const cards: Feature[] = featuredSeries(lang).map(
+    ({ first, count, ...card }) => ({
+      ...card,
+      url: first.url,
+      group: group(first.slugs[0]),
+      count: count + (zh ? ' 篇文章' : count === 1 ? ' article' : ' articles'),
+    }),
+  )
   cards.push(
     {
       group: product,
@@ -104,13 +90,7 @@ export function Home({
             {latest.map((p) => (
               <Link key={p.url} prefetch={false} href={p.url}>
                 <div>
-                  <small>
-                    {p.slugs[0] === 'ai-era'
-                      ? ai
-                      : p.slugs[0] === 'japan-journey'
-                        ? travel
-                        : product}
-                  </small>
+                  <small>{group(p.slugs[0])}</small>
                   <h3>
                     {p.data.heading
                       .replace(/^.*?\d{2}[:：]\s*/u, '')

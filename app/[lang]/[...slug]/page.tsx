@@ -14,15 +14,8 @@ import {
 } from 'fumadocs-ui/layouts/spacious/page'
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
 import mdx, { createRelativeLink } from 'fumadocs-ui/mdx'
-import {
-  source,
-  origin,
-  isArticle,
-  blogEntry,
-  modifiedDate,
-  alternates,
-  visible,
-} from '../../../lib/source'
+import { source, channels, visible } from '../../../lib/source'
+import { pageMetadata, structuredData } from '../../../lib/seo'
 import { ImageRow } from '../../components/image-row'
 import { MathStyles } from '../../components/math-styles-loader'
 import { BlogActions } from '../../components/blog-actions'
@@ -37,36 +30,7 @@ function entry({ lang, slug }: Awaited<Props['params']>) {
   return source.getPage(slug, lang) ?? notFound()
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = entry(await params),
-    { seoTitle: title, description, firstPublishedAt, robots } = p.data
-  const img = {
-    url: origin + '/share' + p.url + '.png',
-    width: 1200,
-    height: 630,
-    alt: title,
-  }
-  return {
-    title: p.slugs[0] === 'say-hello' ? { absolute: title } : title,
-    description,
-    robots: robots ?? { index: true, follow: true },
-    alternates: { canonical: origin + p.url, languages: alternates(p) },
-    openGraph: {
-      ...(isArticle(p)
-        ? {
-            type: 'article' as const,
-            publishedTime: firstPublishedAt,
-            modifiedTime: modifiedDate(p),
-          }
-        : { type: 'website' as const }),
-      title,
-      description,
-      url: origin + p.url,
-      locale: p.locale === 'zh' ? 'zh_CN' : 'en_US',
-      siteName: 'Insights',
-      images: [img],
-    },
-    twitter: { card: 'summary_large_image', title, description, images: [img] },
-  }
+  return pageMetadata(entry(await params))
 }
 export default async function Page({ params }: Props) {
   const { lang, slug } = await params
@@ -75,34 +39,9 @@ export default async function Page({ params }: Props) {
     home = slug[0] === 'say-hello',
     album = slug[0] === 'japan-gallery'
   const { body: Content, toc } = await p.data.load()
-  const { seoTitle, heading, description, firstPublishedAt, publishedAt } =
-    p.data
+  const { heading, description, publishedAt } = p.data
   const hasTranslation = !!source.getPage(slug, zh ? 'en' : 'zh')
-  const url = origin + p.url
-  const json = {
-    '@context': 'https://schema.org',
-    '@type': album ? 'ImageGallery' : isArticle(p) ? 'BlogPosting' : 'WebPage',
-    name: seoTitle,
-    url,
-    description,
-    inLanguage: zh ? 'zh-CN' : 'en',
-    image: origin + '/share' + p.url + '.png',
-    dateModified: modifiedDate(p),
-    author: { '@type': 'Person', name: 'kaho', url: origin },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Insights',
-      url: origin,
-      logo: { '@type': 'ImageObject', url: origin + '/preview.png' },
-    },
-    ...(isArticle(p)
-      ? {
-          headline: heading,
-          datePublished: firstPublishedAt,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        }
-      : { isPartOf: { '@type': 'WebSite', name: 'Insights', url: origin } }),
-  }
+  const links = channels(lang, home || album ? undefined : p.url)
   const content = (
     <Content
       components={
@@ -122,14 +61,13 @@ export default async function Page({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(json).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(structuredData(p)).replace(/</g, '\\u003c'),
         }}
       />
       {(home || album) && (
         <Header
-          lang={lang}
-          section={home ? 0 : 2}
-          blogUrl={blogEntry(lang)}
+          section={home ? 'home' : 'album'}
+          links={links}
           hasTranslation={hasTranslation}
         />
       )}
@@ -156,17 +94,25 @@ export default async function Page({ params }: Props) {
           nav={{
             title: (
               <>
-                <Image src="/kaho.png" width={24} height={24} alt="" unoptimized />
+                <Image
+                  src="/kaho.png"
+                  width={24}
+                  height={24}
+                  alt=""
+                  unoptimized
+                />
                 <span className="max-md:sr-only">Insights</span>
               </>
             ),
-            url: `/${lang}/say-hello`,
+            url: links[0].url,
           }}
-          tabs={[
-            { title: zh ? '首页' : 'Home', url: `/${lang}/say-hello`, icon: <House /> },
-            { title: zh ? '博客' : 'Blog', url: p.url, icon: <BookOpen /> },
-            { title: zh ? '相册' : 'Photos', url: `/${lang}/japan-gallery`, icon: <Images /> },
-          ]}
+          tabs={links.map(({ id, title, url }) => ({
+            title,
+            url,
+            icon: { home: <House />, blog: <BookOpen />, album: <Images /> }[
+              id
+            ],
+          }))}
           slots={{
             actions: BlogActions,
             languageSelect: hasTranslation ? undefined : false,
@@ -179,7 +125,9 @@ export default async function Page({ params }: Props) {
             data-pagefind-ignore={visible(p) ? undefined : 'all'}
           >
             <DocsTitle data-pagefind-meta="title">{heading}</DocsTitle>
-            <DocsDescription className="mb-4 border-b pb-6">{description}</DocsDescription>
+            <DocsDescription className="mb-4 border-b pb-6">
+              {description}
+            </DocsDescription>
             <DocsBody>{content}</DocsBody>
             <PageLastUpdate
               data-pagefind-ignore="all"

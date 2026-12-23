@@ -1,5 +1,10 @@
 {
   "title": "✏️ The Math Behind LLM Pricing",
+  "featured": {
+    "cover": "/home/pricing-illustration.webp",
+    "tone": "green",
+    "description": "Follow one inference to see where the time and money go."
+  },
   "pages": [
     "01-how-inference-works",
     "02-inference-as-equations",
