@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alt: title,
   }
   return {
-    title,
+    title: p.slugs[0] === 'say-hello' ? { absolute: title } : title,
     description,
     robots: robots ?? { index: true, follow: true },
     alternates: { canonical: origin + p.url, languages: alternates(p) },

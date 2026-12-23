@@ -15,7 +15,7 @@ const translations = languages
 export const metadata = {
   metadataBase: new URL(origin),
   title: { default: 'Insights', template: '%s | Insights' },
-  icons: { icon: '/favicon.ico' },
+  icons: { icon: '/favicon.ico?v=kaho' },
 }
 export default async function Layout({
   children,

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import type { Locale } from '../../i18n-config'
 
 export function LocalePreference({ locale }: { locale: Locale }) {
@@ -20,9 +20,11 @@ export function LocalePreference({ locale }: { locale: Locale }) {
 }
 
 export function LanguageLink({
+  children,
   href,
   locale,
 }: {
+  children?: ReactNode
   href: string
   locale: Locale
 }) {
@@ -35,7 +37,7 @@ export function LanguageLink({
         document.cookie = `NEXT_LOCALE=${locale}; Max-Age=31536000; path=/; SameSite=Lax`
       }}
     >
-      {locale === 'en' ? 'EN' : '中文'}
+      {children ?? (locale === 'en' ? 'EN' : '中文')}
     </Link>
   )
 }

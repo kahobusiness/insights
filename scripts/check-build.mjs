@@ -33,10 +33,15 @@ for (const path of pages) {
     html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
   )
   assert.equal(data.url, host + path)
-  assert.ok(
-    html.includes('href="https://github.com/kahobusiness/insights"'),
-    path,
-  )
+  const header = html.match(/<header class="top[^>]*>.*?<\/header>/s)?.[0] ?? ''
+  const menu = header.split('class="header-menu">')[1]?.split('</details>')[0]
+  assert.ok(menu?.includes('header-themes'), path)
+  // Only a translation link belongs here, including on the change log itself.
+  assert.doesNotMatch(menu, /<a (?![^>]*hreflang=)/i, path)
+  assert.ok(!header.includes('github.com/kahobusiness/insights'), path)
+  if (path.endsWith('/say-hello')) {
+    assert.ok(html.includes('href="https://github.com/kahobusiness/insights"'), path)
+  }
   assert.ok(!html.includes('github.com/kahobusiness/insights/issues/new'), path)
   if (
     data['@type'] === 'BlogPosting' &&
@@ -56,8 +61,10 @@ for (const path of pages) {
     )
   }
   if (path.endsWith('/japan-gallery')) {
-    const captions = [...html.matchAll(/<img [^>]*?alt="([^"]*)"/g)].map(
-      (m) => m[1],
+    const album = html.match(/<main class="wrap album">.*?<\/main>/s)?.[0]
+    assert.ok(album, path)
+    const captions = [...album.matchAll(/<img [^>]*>/g)].map(
+      ([img]) => img.match(/ alt="([^"]*)"/)?.[1] ?? '',
     )
     assert.ok(
       captions.length > 0 && captions.every((caption) => caption.trim()),

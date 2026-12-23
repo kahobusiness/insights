@@ -29,7 +29,7 @@ import image27 from '../public/japan-journey/Yiran-putin.jpg'
 import image28 from '../public/japan-journey/Yiran-ramen.jpg'
 import image29 from '../public/japan-journey/bbq.jpg'
 
-export const albumCover = image8
+export const albumCover = image6
 export const photos = [
   { image: image9, zh: 'JR 车站月台', en: 'The platform at a JR station' },
   {

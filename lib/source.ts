@@ -21,6 +21,7 @@ const docs = defineDocs({
         description: z.string().min(1),
         publishedAt: z.iso.date(),
         firstPublishedAt: z.iso.date().optional(),
+        cover: z.string().optional(),
         seriesCover: z.string().optional(),
         robots: z
           .object({ index: z.boolean(), follow: z.boolean().optional() })
