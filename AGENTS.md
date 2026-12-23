@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+Repository instructions for coding agents working on Insights.
 
 ## Project Overview
 
@@ -24,12 +24,27 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 - `lib/source.ts` defines Fumadocs collections, schema and directory-based i18n. Each MDX file exports frontmatter with title (navigation), description, firstPublishedAt (first public release) and publishedAt (content update, YYYY-MM-DD). The optional heading defaults to title, and seoTitle defaults to heading. Do not repeat the H1 in the body. Use meta.json for navigation.
 - `app/[lang]/[...slug]/page.tsx` renders home, album and DocsLayout pages. Use official MDX components directly. Preserve per-article dynamic imports for interactive simulators with SSR enabled. The @app/* alias maps to app/*.
 - `source.config.ts` registers remark-math, conditional MathStyles and rehype-katex before syntax highlighting. Keep KaTeX styles scoped to formula pages.
-- Keep canonical URLs, actual translation alternates, JSON-LD, app/sitemap.ts and app/share in sync. Use robots.index=false to exclude pages from the sitemap, recent posts and search. Navigation visibility is separate.
+- Keep lib/seo.ts canonical URLs, actual translation alternates, JSON-LD, app/sitemap.ts and app/share in sync. Use robots.index=false to exclude pages from the sitemap, recent posts and search. Navigation visibility is separate.
 - `scripts/build-search.mjs` supports both standard Next builds and the Vercel adapter route cache. Keep the copy to .next/output/static/_pagefind for Vercel.
+
+## Publishing and maintenance
+
+- Run `pnpm new-post` with a slug relative to the language directory, without the file extension. The parent section must already exist in both languages. The command stops before writing if either locale already has that path or navigation entry. It uses today's date in Asia/Shanghai unless you pass `--date YYYY-MM-DD`.
+- You can also edit MDX directly. Keep the two `meta.json` page lists in the same order. Use the same slug in both languages and link each translation from its own `logs.mdx`.
+- Set `firstPublishedAt` separately for each translation on first publication. Omit it for drafts and unfinished placeholders. Historical release dates were backfilled from the first substantive version on `main`, following renames and skipping translation placeholders. Builds do not require Git history.
+- The homepage sorts public articles by `publishedAt`. The first three use cards with an optional `cover` image. The archive shows ten articles per page.
+- To feature a series, add `"featured": { "cover": "/home/example.webp", "description": "Series summary" }` to both series directories’ `meta.json` files. Store images under `public/`. Localize the summary and optional `featured.title` override. Match the cover and `featured.tone` across languages. Supported tones are `ink` (default), `green`, `paper` and `blue`. Cards follow the Fumadocs tree order, count only direct public articles and link to the first one.
+- Maintain photo order, album cover and bilingual captions in `lib/japan.ts`. The homepage and both album pages share this list.
+
+## Automated checks
+
+[GitHub Actions](./.github/workflows/verify.yml) runs the `pnpm verify` steps on pushes to `dev`, `main` and `codex/**`, and on pull requests targeting `dev` or `main`. No deployment credentials or deep clone are needed.
+
+`pnpm check:content` compares heading levels, images, code block counts, update dates and indexing flags. It allows one existing Chinese-only hidden draft and three known differences in code block counts. Review translation meaning, substantive revisions and monthly log wording manually. See [performance comparison and retesting](./docs/performance.md).
 
 ## Commit 门禁检测机制
 
-在每次帮助用户提交 commit 时，**必须先执行以下三项检查**，确保双语内容同步和导航配置正确。
+在每次帮助用户提交 commit 时，**必须先执行以下六项检查中适用的项目**，确保双语内容同步和导航配置正确。
 
 ### 检查 1: MDX 文档双语对应检查
 
@@ -74,8 +89,8 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 ```markdown
 ### YYYY-MM
 
-* Published: [文章标题](../path/to/file.mdx)
-* Updated: [文章标题](../path/to/file.mdx)
+* Published: [文章标题](./path/to/file.mdx)
+* Updated: [文章标题](./path/to/file.mdx)
 ```
 
 **检查步骤**:
@@ -120,13 +135,13 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 
 **判断规则**:
 - ✅ **应该更新 publishedAt**：新增文章、重写章节、补充新内容、修复事实错误、推翻论证、加入新比喻或新数据；中英文版应同步更新到同一日期
-- ❌ **不应该更新 publishedAt**：批量改 `metadata.description`（SEO）、统一术语大小写、修错别字、调标点、只改一两个翻译腔短语、改图片 alt、改链接锚文本、纯格式化（如 prettier）、文件改名／重新编号
+- ❌ **不应该更新 publishedAt**：批量改 `frontmatter.description`（SEO）、统一术语大小写、修错别字、调标点、只改一两个翻译腔短语、改图片 alt、改链接锚文本、纯格式化（如 prettier）、文件改名／重新编号
 - ⚖️ **边界情况**：如果一次改动既包含实质内容、又包含批量小修，按"是否值得让读者重新看一眼"判断；倾向更新
 
 **检查步骤**:
 1. 通过 `git diff --cached` 看本次每个 mdx 的实际改动
 2. 对每个文件按上面规则判断是否属于"实质内容更新"
-3. 对应该更新的文件，确认 `metadata.publishedAt` 已被改到今天的日期（格式：`'YYYY-MM-DD'`）
+3. 对应该更新的文件，确认 `frontmatter.publishedAt` 已被改到今天的日期（格式：`'YYYY-MM-DD'`）
 4. 对不应更新的文件，确认 publishedAt 保持原值
 5. **新增 mdx 必须含 `publishedAt` 字段**，否则 frontmatter 检查不通过
 
@@ -141,7 +156,7 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 | 双语对应 | 继续 | 询问是否创建对应语言文件 |
 | meta.json | 继续 | 提示并建议配置 |
 | logs.mdx | 继续 | 提示并建议日志内容 |
-| SEO description | 继续 | 提示并建议补充 metadata.description |
+| SEO description | 继续 | 提示并建议补充 frontmatter.description |
 | 图片 alt / 链接锚文本 | 继续 | 列出问题并建议改写 |
 | publishedAt 是否应更新 | 继续 | 列出建议、与用户确认每篇取值 |
 
