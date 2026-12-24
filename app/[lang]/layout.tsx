@@ -10,6 +10,10 @@ const translations = languages
   .translations()
   .extend(uiTranslations())
   .preset('zh', zhCN())
+  .add({
+    en: { 'Last updated on(page footer)': 'Updated on' },
+    zh: { 'Last updated on(page footer)': '更新于' },
+  })
 export const metadata = {
   metadataBase: new URL(origin),
   title: { default: 'Insights', template: '%s | Insights' },

@@ -1,0 +1,120 @@
+export const frontmatter = {
+  title: "05 Designing Coupons for KaPark",
+  heading: "Designing Coupons for KaPark",
+  description: "Why were residents paying more to park outside an empty garage? A look at how that question led to KaPark’s coupon system.",
+  cover: "/archive/05-coupons/cover.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2015-11-24"
+}
+
+## Coupons
+
+Coupons are a familiar way for merchants to maximize profit through price discrimination. They also make good advertising. Here’s how we designed KaPark’s coupon system, from the problem through requirements, features and flows to the screens themselves.
+
+### 1. Starting with the problem
+
+Once KaPark went into operation, questions and requests started pouring in from marketing and operations. In several residential developments that had just launched shared parking, underground spaces sat empty overnight while residents paid more to park outdoors elsewhere. Our surveys suggested two main reasons.
+
+1. Residents didn’t know their building had joined KaPark.
+2. Those who knew found it a nuisance to check availability every day. They preferred an outdoor lot with guaranteed space and no booking.
+
+The feedback told us we needed to get our name out, turn residents into users and encourage rentals, especially within the same building or complex. That business need gave rise to coupons.
+
+### 2. How coupons work and why
+
+Coupons come in countless forms, paper and electronic. The underlying idea is the same. **Price discrimination separates the “poor” from the “rich” and gets each to pay as close as possible to their maximum willingness to pay, maximizing the merchant’s profit.** That maximum is the most someone would pay for a given product. Here “poor” and “rich” describe willingness to pay for that particular item, whatever your income. And whether paper or digital, coupons sit in a wallet people flip through, deliberately or by accident. That makes them good reminders of a brand.
+
+Coupons have a couple of advantages over a conventional price cut.
+
+1. A blanket discount applies to everyone. It attracts those willing to pay less, but also changes what the high-willingness group actually pays, eating into profit.
+2. The psychological contrast a coupon creates lasts longer.
+
+Coupons save money but impose other costs. You might spend time hunting online or sharing and liking posts. A coupon may only apply to certain items. Those constraints are good at separating customers. Someone less willing to pay will put up with the restrictions for the pleasure of getting a deal. Someone willing to pay more may prefer the freedom and prestige of paying full price. That contrast lingers. The pleasure of a coupon can outlast the short rush of interest in a sale.
+
+> Say a product costs ¥10 to make. Ten people in group A would pay ¥20 for it. Five in group B would pay only ¥15.
+>
+> At ¥20 only A buys. Your profit is 10 × (20 − 10) = ¥100.
+>
+> Drop the price to ¥15 to bring in B and you get (10 + 5) × (15 − 10) = ¥75. Profit actually falls. The lower margin more than offsets the extra customers.
+>
+> A clever merchant keeps the sticker price and gives B a coupon bringing the price down to ¥15. The less price-sensitive customers in A still pay ¥20. B saves ¥5. Profit reaches 10 × (20 − 10) + 5 × (15 − 10) = ¥125. The trick is to set different prices for different customers so a concession to the “stingy” ones preserves what you earn from the “generous” ones.
+
+### 3. How other services use coupons
+
+| Service | Issue | Claim | Use |
+| --- | --- | --- | --- |
+| Uber sign-up | Existing riders invite friends with a code | Enter code at sign-up | Apply to the next order |
+| Ele.me delivery | Diners share a link after ordering | Claim on social media | Apply at once |
+| Group deals | Shops list deals on Meituan or similar sites | Buy on the site | Show at ordering for a set meal or save on the final bill if it meets the minimum |
+| Draws and events | Shops run offers online or in person | Repost, enter a draw or scan a code | Use at checkout |
+
+### 4. Patterns
+
+I see two common threads in those examples.
+
+1. Prompt people to share and promote the platform when they’re happiest.
+2. Make the discount available immediately.
+
+### 5. Designing the flow
+
+#### Existing users
+
+Besides those patterns, we had to consider who used the platform and where. Broadly there are owners sharing spaces and drivers renting them. Most renters book close to the garage and drive straight in.
+
+The original rental flow had four steps.
+
+> Original flow
+> Rent online → Enter → Park → Exit
+
+If there’s a coupon in the account, the obvious place to select it is when booking online.
+
+That gives us the first variation.
+
+> Variation 1
+> Rent online and use coupon → Enter → Park → Exit
+
+But what if someone has no coupon and wants a discount on this very stay? That’s a great moment to invite them to tell people about us.
+
+- Psychologically, the high point comes just after parking ~~what a relief~~.
+- Practically, parking is when people finally get out of the car. During booking, entry and exit, they’re generally driving. At the barriers there may be a line of cars right behind them. They’re in a hurry and can hardly use a phone.
+
+The walk out of the garage, between parking and getting on with the day, is a good time to invite a social post. People have a moment, they’re safe, and the discount is especially appealing.
+
+That gives us a second variation.
+
+> Variation 2
+> Rent online → Enter → Park → Share and claim coupon → Apply coupon → Exit
+
+We could reinforce that prompt with physical ads, perhaps a sign in the garage elevator explaining that sharing earns a parking discount.
+
+Commuting follows a rhythm. When one person has just pulled in and posts about us, others are probably looking for parking too. That should help the message land.
+
+People also need a page where they can browse their coupons. My Wallet feels like the right home. Orders on the home screen should show whether a coupon has been applied and offer a shortcut if one hasn’t.
+
+#### New users
+
+When someone claims a coupon by scanning a code or following a shared link, guide them through registration first, then take them to the home screen for everything else.
+
+### 6. Designing the screens
+
+Next we worked out the details, settled the wireframes and designed the screens.
+
+First, guiding a new user through registration after claiming a coupon.
+
+![Claiming a coupon after registration](/archive/05-coupons/01.webp)
+
+Existing users can redeem a coupon immediately or save it for later. If they have several active orders, they choose which one gets the discount.
+
+![Applying a coupon to a parking order](/archive/05-coupons/02.webp)
+
+On the home screen, tap the label at the upper right of an order to apply a coupon.
+
+![Quick coupon selection in an order](/archive/05-coupons/03.webp)
+
+Finally, the coupon collection lets people browse what’s in their account. It lives in My Wallet.
+
+![Viewing collected coupons in the account](/archive/05-coupons/04.webp)
+
+### 7. A final thought
+
+I’ll close with the coupon instructions we made for users. This project let me see what it takes to build something from scratch. We spotted a problem, worked out what people needed, gathered examples, shaped the features and flows and finally designed the pages. Thanks to every colleague and classmate who talked it through with me. I learned a tremendous amount.

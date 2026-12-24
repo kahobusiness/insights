@@ -1,0 +1,74 @@
+export const frontmatter = {
+  title: "02 Renting a Space",
+  heading: "KaPark 1.0, Part 2 — Renting a Space",
+  description: "Maps, filters, recommended spaces and order confirmation, plus a rush-hour trip that exposed a flaw in how we sorted available spaces.",
+  cover: "/archive/02-renting/cover.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2015-07-27"
+}
+
+Renting is one of KaPark’s two main services and our most frequently used feature. When people need somewhere to park, they really need it. That makes it worth polishing every step and keeping the interface clear and easy to use.
+
+## 1. Improving the whole flow
+
+The old rental process spanned too many screens, with related information scattered all over the place. Here’s how it worked.
+
+![Five screens from search to rental confirmation in the old app](/archive/02-renting/01.webp)
+
+These were the main problems.
+
+1. We made poor use of the map.
+2. Too much information competed for attention, with very little organization.
+3. The list had no filters to help people find a lot quickly. It simply showed every lot, topped by a grid of six recent choices.
+4. Sections lacked labels. On “Choose a space,” for instance, nothing clearly distinguished the lot details above from the space selection below.
+5. In tests, “Add a license plate” offered too little guidance at confirmation. People often picked the wrong plate. Listing so many plates together also made the page hard to read.
+6. The confirmation repeated information. We wanted to show how much time remained on the space, in line with the home and selection screens, instead of just the hours of availability.
+
+For 1.0 we reworked the main rental screens, rebuilt the map and revised the visuals and interactions together.
+
+![The new rental flow from the map to order confirmation](/archive/02-renting/02.webp)
+
+Here’s what changed.
+
+1. Search opens on a map so you can see where you are relative to the lots. **Our data suggested most people only take out their phones to rent a space once they get close ~~because the meter starts the moment you rent~~.** A map makes nearby lots easier to spot. More on that in section two.
+2. The list now lives in the map’s search box.
+3. We grouped related information. “Recommended available space” uses an algorithm to pick a default. If it doesn’t suit you, tap “More spaces” below. There’s much less to read. I’ll come back to this in section three.
+4. We added headings to explain each section.
+5. We redesigned the license plate area and gave selecting, adding and deleting plates a separate screen.
+6. We trimmed the confirmation screen, standardized how we display durations and added a coupon picker for promotions.
+
+With the map now the default, there was no need to link the address back to it. We used that spot in the lot details for a floor plan to help drivers find their space once inside.
+
+## 2. List or map?
+
+As I mentioned, a map seemed like a better way to find a nearby lot. We folded the list into the search bar along with recent choices and filters. Before you picked a district it showed your recent lots. Afterward it showed all the spaces in the area, with fuzzy search. It all sounded wonderful.
+
+![The original list alongside the new map search](/archive/02-renting/03.webp)
+
+Then we tried it. Our network was still so small that quite often there wasn’t a single lot nearby. We had to zoom out so far to show even one that you lost all sense of your position relative to it. There went the whole point of the map.
+
+With so few lots, a list was clearer. Given the state of the business, we made the following improvements to it.
+
+![Filters and sorting options for the parking lot list](/archive/02-renting/04.webp)
+
+1. Tags name nearby landmarks to help you place a lot mentally.
+2. “Smart sort” uses your location to put the nearest lots first. You can also sort by highest rating or nicest surroundings.
+3. Filters speed up the search.
+4. Each lot shows its current rental price to help you decide.
+5. We refined the visual design.
+
+## 3. Choosing a space
+
+Our main change was to recommend the space we thought would suit you best. Less information to scan should make the app easier to understand. Our first algorithm was simple. Pick the space you could rent longest on your balance so you could stay as long as you needed without topping up. **Reality proved more complicated. Plenty of drivers wanted a space that matched their stay exactly, which surprised us ~~perhaps most people are kind and don’t want to inconvenience others~~. Drivers also preferred familiar spaces or ones close to the entrance to save time parking.** Next we plan to learn how long people usually stay and where they park, and base our recommendations on those habits.
+
+We removed the barely relevant 400 hotline from this page and put the minimum balance requirement in one consistent place. This cleared out repetition and made room for our new discounts on individual spaces.
+
+![Recommended spaces, alternatives and parking details](/archive/02-renting/05.webp)
+
+Lots have different and often complicated rates, including separate day and night prices. By default we only show the rate that applies now. Tap “Rate details” to see the full rules as pictured above.
+
+After the redesign I tried the whole process myself. Around 7 p.m. on a weekday I rented a shared space at Yuedaoxuan. Guangzhou traffic was terrible. Near the garage I opened KaPark, hoping to book a spot during a lull in the jam. I wanted to be near the entrance or exit. I knew A058, A094 and A095 were good choices, yet it took ages to locate even one of them.
+
+Once I’d parked, I sat thinking about why and what to do. We’d fixed the sort order at available time. Anyone looking for a particular space had to comb through a jumble of numbers. In a future version I want to offer sorting by name, available time or discount. Tap the corresponding column heading, “Space number,” “Available time” or “Discount,” to switch between ascending and descending order.
+
+The new rental flow is live on Android, iOS and WeChat. I’m looking forward to seeing what the data tells us to improve next. : )

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import {
   alternates,
   isArticle,
+  isGallery,
   modifiedDate,
   origin,
   type Entry,
@@ -48,12 +49,11 @@ export function structuredData(p: Entry) {
   const url = origin + p.url
   return {
     '@context': 'https://schema.org',
-    '@type':
-      p.slugs[0] === 'japan-gallery'
-        ? 'ImageGallery'
-        : isArticle(p)
-          ? 'BlogPosting'
-          : 'WebPage',
+    '@type': isGallery(p)
+      ? 'ImageGallery'
+      : isArticle(p)
+        ? 'BlogPosting'
+        : 'WebPage',
     name: seoTitle,
     url,
     description,

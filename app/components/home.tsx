@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { featuredSeries, posts } from '../../lib/source'
-import { photos, albumCover } from '../../lib/japan'
+import { featuredSeries, posts, source } from '../../lib/source'
+import { photoCount } from '../../lib/gallery'
 import { ArticleArchive, FeatureRail, type Feature } from './home-controls'
 import './home.css'
 
@@ -17,6 +17,7 @@ export function Home({
   const zh = lang === 'zh'
   const base = '/' + lang
   const writing = posts(lang)
+  const gallery = source.getPage(['gallery'], lang)!
   const ai = zh ? '人工智能' : 'AI'
   const product = zh ? '产品设计' : 'Product'
   const travel = zh ? '旅行随笔' : 'Travel'
@@ -42,18 +43,16 @@ export function Home({
       description: zh
         ? '做一款产品之前，先问自己七个关于用户、价值和团队的问题。'
         : 'Seven questions about people, value and the team behind a product.',
-      tone: 'paper',
+      tone: 'blue',
     },
     {
       group: travel,
-      count: photos.length + (zh ? ' 张照片' : ' photos'),
-      pic: albumCover.src,
-      url: base + '/japan-gallery',
-      title: zh ? '旅行画册：日本' : 'Japan in photographs',
-      description: zh
-        ? '从大阪的街头到奈良的鹿，收集旅途中的片刻日常。'
-        : 'Everyday moments from Osaka’s streets to the deer of Nara.',
-      tone: 'blue',
+      count: photoCount + (zh ? ' 张照片' : ' photos'),
+      pic: '/gallery/qinghai-gansu-grand-tour/08.webp',
+      url: gallery.url,
+      title: gallery.data.title,
+      description: gallery.data.description,
+      tone: 'paper',
     },
     {
       group: travel,
@@ -131,8 +130,8 @@ export function Home({
                 {zh ? '更新日志' : 'Change log'} <ArrowUpRight />
               </span>
             </Link>
-            <Link href={base + '/japan-gallery'}>
-              <h3>{zh ? '镜头里的日本' : 'Japan in pictures'}</h3>
+            <Link href={base + '/gallery'}>
+              <h3>{zh ? '旅行画册' : 'Travel albums'}</h3>
               <span>
                 {zh ? '浏览相册' : 'View photos'} <ArrowUpRight />
               </span>

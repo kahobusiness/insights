@@ -1,0 +1,61 @@
+export const frontmatter = {
+  title: "04 Sharing a Space",
+  heading: "KaPark 1.0, Part 4 — Sharing a Space",
+  description: "How we cut space sharing from four screens to two, simplified repeat schedules and left one small history feature on the drawing board.",
+  cover: "/archive/04-sharing/cover.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2015-08-17"
+}
+
+## Sharing a space
+
+Sharing is KaPark’s other core service. Owners make their idle spaces available, helping someone else and earning a little themselves. That’s what we mean by mutual help.
+
+### 1. Simplifying the process
+
+The old sharing flow was downright hostile. Unless you were willing to explore and quick to learn, you could barely get through it. This needed fixing urgently.
+
+![Four screens to schedule a space in the original app](/archive/04-sharing/01.webp)
+
+Let me walk you through the old flow first.
+
+1. The red “My shares” button at the bottom of the home screen was the only way into scheduling.
+2. The scheduling screen had three sections. You selected a space at the top. The middle and bottom showed its sharing status and changed whenever you picked a different space.
+3. Once you’d selected the right space, you tapped the middle or bottom section to open its settings.
+4. Set the hours and you were done.
+
+Two flaws were obvious.
+
+1. The home screen already listed each space and its status. Why couldn’t we tap a row and edit that space directly?
+2. Squeezing space selection and sharing modes onto the same screen made it overloaded and hard to grasp.
+
+**So the key change was on the home screen. Tap a space to edit its status.**
+
+![Opening sharing settings directly from a parking space](/archive/04-sharing/02.webp)
+
+1. Every space now has its own page.
+2. We cut an intermediate step. You can finish setup in two screens.
+3. **We added a “Long-term sharing” switch. Owners who won’t need a space for ages can share it without a complicated setup.**
+4. We also improved scheduling. More on that below.
+
+### 2. Scheduling
+
+Setting the hours is the last step. How easily people get through it has a big bearing on whether they finish sharing at all. Many couldn’t make sense of the old screen without help.
+
+![Original sharing modes and time slots](/archive/04-sharing/03.webp)
+
+As you can see, we listed one-time and recurring shares together, often with several entries under each. Just an “Enabled” label and a little tick told you which mode was active. Three whole screens to set a time. No wonder people got lost.
+
+That made the fix fairly clear. We put scheduling on one page with three mutually exclusive switches. Only the settings for the active mode appear. We wanted unrelated information out of the way until you actually needed it.
+
+![Choosing one sharing mode at a time](/archive/04-sharing/04.webp)
+
+We embedded small date and time pickers directly in the page.
+
+![Inline date and time pickers](/archive/04-sharing/05.webp)
+
+Finally, the weekly repeat control. This one came to me in a flash. It takes less space and looks nicer than the old checklist. On smaller phones it might be hard to tap precisely ~~even though I did allow 44 × 44 pixels per target~~.
+
+![Thursday and Friday selected for weekly repeats](/archive/04-sharing/06.webp)
+
+Originally this little strip also held your history. It would show your last selection by default. Swipe right for the one before that, left for a fresh selection in all gray. The times above would update to match. It turned out to be too difficult to build, so that part never shipped.

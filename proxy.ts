@@ -67,5 +67,5 @@ export const config = {
   // Keep /en and /zh roots matched for their redirect to say-hello. These
   // literal locales must stay in sync with i18n-config.ts (Next requires a
   // statically analyzable matcher).
-  matcher: ["/((?!(?:en|zh)/.+|api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|_pagefind(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[gG][iI][fF]|[sS][vV][gG]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[iI][cC][oO]|[bB][mM][pP]|[tT][xX][tT]|[xX][mM][lL]|[jJ][sS][oO][nN]|[pP][dD][fF]|[wW][oO][fF][fF]2?|[tT][tT][fF]|[eE][oO][tT]|[mM][pP]4|[mM][pP]3|[zZ][iI][pP]|[rR][aA][rR]|[cC][sS][sS]|[jJ][sS]|[mM][jJ][sS]|[mM][aA][pP])$).*)"],
+  matcher: ["/((?!(?:en|zh)/.+|api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|_pagefind(?:/|$)|\\.well-known(?:/|$)|.*\\.(?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[gG][iI][fF]|[sS][vV][gG]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[iI][cC][oO]|[bB][mM][pP]|[tT][xX][tT]|[xX][mM][lL]|[jJ][sS][oO][nN]|[pP][dD][fF]|[xX][lL][sS][xX]|[wW][oO][fF][fF]2?|[tT][tT][fF]|[eE][oO][tT]|[mM][pP]4|[mM][pP]3|[zZ][iI][pP]|[rR][aA][rR]|[cC][sS][sS]|[jJ][sS]|[mM][jJ][sS]|[mM][aA][pP])$).*)"],
 };

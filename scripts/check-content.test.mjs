@@ -29,6 +29,26 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
   }
   const passed = run()
   assert.equal(passed.status, 0, passed.stderr)
+  for (const lang of ['en', 'zh']) {
+    mkdirSync(join(cwd, 'content', lang, 'notes'))
+    write(lang + '/meta.json', '{"pages":["logs","post","...notes"]}')
+    write(lang + '/notes/meta.json', '{"pages":["trip"]}')
+    write(lang + '/notes/trip.mdx', mdx + 'Trip')
+    write(
+      lang + '/logs.mdx',
+      mdx + '[Post](./post.mdx) [Trip](./notes/trip.mdx)',
+    )
+  }
+  const flat = run()
+  assert.equal(flat.status, 0, flat.stderr)
+  for (const lang of ['en', 'zh']) {
+    mkdirSync(join(cwd, 'content', lang, 'projects'))
+    write(lang + '/meta.json', '{"pages":["logs","projects"]}')
+    write(lang + '/projects/meta.json', '{"pages":["../post","../notes"]}')
+  }
+  const regrouped = run()
+  assert.equal(regrouped.status, 0, regrouped.stderr)
+  write('zh/notes/meta.json', '{"pages":["trip","../post","../projects"]}')
   write(
     'zh/post.mdx',
     mdx.replace('01-01', '01-02') +
@@ -38,7 +58,7 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
   write(
     'en/meta.json',
     JSON.stringify({
-      pages: ['logs', 'only'],
+      pages: ['logs', 'only', 'notes', '...notes', '...post'],
       featured: { cover: '/missing.webp' },
     }),
   )
@@ -48,6 +68,11 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
     'missing translation',
     'missing from navigation',
     'missing from logs',
+    'duplicate ../post',
+    'duplicate ../projects',
+    'en/projects missing from parent navigation',
+    'duplicate notes',
+    'unknown ...post',
     'bilingual navigation mismatch',
     'missing featured description',
     'missing featured cover',

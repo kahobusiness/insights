@@ -53,8 +53,9 @@ export const source = loader(docs.toFumadocsSource(), {
   i18n: languages,
 })
 export type Entry = ReturnType<typeof source.getPages>[number]
+export const isGallery = (p: Entry) => p.slugs[0] === 'gallery'
 export const isArticle = (p: Entry) =>
-  !['say-hello', 'logs', 'japan-gallery'].includes(p.slugs[0]!)
+  !isGallery(p) && !['say-hello', 'logs'].includes(p.slugs[0]!)
 export const visible = (p: Entry) => p.data.robots?.index !== false
 // A manuscript can predate its first public release. Don't claim a revision before release.
 export function modifiedDate({ data }: Entry) {
@@ -128,7 +129,7 @@ export function channels(lang: string, currentBlogUrl?: string) {
     {
       id: 'album',
       title: zh ? '相册' : 'Photos',
-      url: `/${lang}/japan-gallery`,
+      url: `/${lang}/gallery`,
     },
   ] as const
 }

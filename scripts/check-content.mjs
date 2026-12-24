@@ -1,7 +1,7 @@
 import { createProcessor } from '@mdx-js/mdx'
 import remarkMath from 'remark-math'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { dirname, join, basename } from 'node:path'
+import { dirname, join, posix } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 
 const processor = createProcessor({ remarkPlugins: [remarkMath] })
@@ -97,19 +97,41 @@ for (const file of files) {
     }
     const items = pages.map((item) => (item.startsWith('---') ? '---' : item))
     navigation.set(dir, items)
-    const seen = new Set()
-    for (const name of items) {
-      if (name === '---') continue
-      if (seen.has(name)) errors.push(file + ' duplicate ' + name)
-      seen.add(name)
-      if (
-        !files.includes(dir + '/' + name + '.mdx') &&
-        !files.includes(dir + '/' + name + '/meta.json')
-      )
-        errors.push(file + ' unknown ' + name)
-    }
   }
   if (file.endsWith('.mdx')) documents.set(file.slice(0, -4), inspect(file))
+}
+// Fumadocs resolves paths relative to each meta.json. Follow the actual tree
+// from each locale root so moving a sidebar entry needn't change its URL.
+const listed = new Set()
+function visitNavigation(dir) {
+  for (const item of navigation.get(dir) ?? []) {
+    if (item === '---') continue
+    const spread = item.startsWith('...')
+    const name = spread ? item.slice(3) : item
+    const target = posix.join(dir, name)
+    if (
+      !target.startsWith(dir.split('/')[0] + '/') ||
+      (!navigation.has(target) && (spread || !documents.has(target)))
+    ) {
+      errors.push(dir + '/meta.json unknown ' + item)
+      continue
+    }
+    if (listed.has(target)) {
+      errors.push(dir + '/meta.json duplicate ' + name)
+      continue
+    }
+    listed.add(target)
+    if (navigation.has(target)) visitNavigation(target)
+  }
+}
+for (const lang of ['en', 'zh']) {
+  visitNavigation(lang)
+  // The photo channel has its own navigation outside the blog sidebar.
+  const gallery = lang + '/gallery'
+  if (documents.has(gallery) && navigation.has(gallery)) {
+    listed.add(gallery)
+    visitNavigation(gallery)
+  }
 }
 for (const [dir, items] of navigation) {
   const other = dir.startsWith('en') ? 'zh' : 'en'
@@ -118,10 +140,7 @@ for (const [dir, items] of navigation) {
     errors.push(dir + '/meta.json bilingual featured card mismatch')
   if (!isDeepStrictEqual(items, navigation.get(siblingDir)))
     errors.push(dir + '/meta.json bilingual navigation mismatch')
-  if (
-    dir.includes('/') &&
-    !navigation.get(dirname(dir))?.includes(basename(dir))
-  )
+  if (dir.includes('/') && !listed.has(dir))
     errors.push(dir + ' missing from parent navigation')
 }
 for (const [key, doc] of documents) {
@@ -130,11 +149,7 @@ for (const [key, doc] of documents) {
   const sibling = documents.get((lang === 'en' ? 'zh' : 'en') + '/' + slug)
   if (!sibling && !(doc.hidden && drafts.has(key)))
     errors.push(key + ' missing translation')
-  if (
-    !doc.hidden &&
-    !['say-hello', 'japan-gallery'].includes(slug) &&
-    !navigation.get(dirname(key))?.includes(basename(key))
-  )
+  if (!doc.hidden && slug !== 'say-hello' && !listed.has(key))
     errors.push(key + ' missing from navigation')
   if (
     !doc.hidden &&

@@ -1,0 +1,59 @@
+export const frontmatter = {
+  title: "03 Top-ups and Withdrawals",
+  heading: "KaPark 1.0, Part 3 — Top-ups and Withdrawals",
+  description: "Reworking the wallet so drivers can add funds quickly at the gate and catch account mistakes before withdrawing money.",
+  cover: "/archive/03-wallet/cover.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2015-07-28"
+}
+
+import { ImageZoom as Image } from 'fumadocs-ui/components/image-zoom'
+
+## Adding and withdrawing money
+
+Top-ups and withdrawals are central to the business. Making people confident about putting money in and comfortable taking it out is where the app’s commercial value meets its value to users. A drawn-out process can scare people off. Drivers often need their first top-up on their first rental, already at the gate and desperate to get in. At the same time, money is involved. We have to help people avoid mistakes and feel safe. Those were the two priorities of this redesign.
+
+### 1. My Wallet
+
+The old wallet was, in a word, ugly. We gave it a cleaner layout, added lifetime earnings to encourage sharing and tucked the shortcuts at the bottom behind a plus sign. Now you can read your transactions easily, grouped by date with less clutter in each row.
+
+<Image
+  src="/archive/03-wallet/01.webp"
+  alt="Expanding and collapsing actions in My Wallet"
+  width={640}
+  height={1136}
+  unoptimized
+/>
+
+~~A quick Photoshop animation. Go easy on me =。=~~ Here’s the side-by-side comparison.
+
+![Wallet balance and transaction history before and after the redesign](/archive/03-wallet/02.webp)
+
+### 2. Top-ups
+
+![Top-up screen before and after removing redundant fields](/archive/03-wallet/03.webp)
+
+The old page had four main problems.
+
+1. The structure was cluttered. There was no need to show information like the current account.
+2. The balance didn’t need a row of its own.
+3. Our usage data showed that few people used the preset amounts at the bottom. They duplicated what the custom field already did.
+4. The confirmation button sat at the bottom, where the keyboard covered it as soon as you typed an amount.
+
+We made four corresponding changes.
+
+1. Removed the withdrawal account row.
+2. Restyled the balance so it could share a row.
+3. Dropped the presets and kept just the amount field.
+4. Moved the confirmation button up.
+
+### 3. Withdrawals
+
+Besides the same problems, withdrawals had a more serious one. People entered the wrong Alipay account surprisingly often. We found two main reasons.
+
+1. A general reminder took up the confirmation dialog. That was the moment people needed to check what they’d entered.
+2. We did too little to prevent mistakes during entry.
+
+We moved the reminder onto the withdrawal page. Once you finish typing a phone number, we fill in the associated name. We show the entered details again in the confirmation dialog for one last check to reduce mistakes.
+
+![Comparing withdrawal forms and account checks](/archive/03-wallet/04.webp)

@@ -12,7 +12,7 @@ const pages = {
   home: 'say-hello',
   article: 'ai-era/llm-first-principles/01-next-token-prediction',
   simulator: 'ai-era/llm-pricing-math/03-latency-to-cost',
-  album: 'japan-gallery',
+  album: 'gallery/a-tour-to-japan-osaka-day-1',
 }
 const targets = { before: process.argv[2], after: process.argv[3] }
 const rounds = Number(process.argv[4] || 5)

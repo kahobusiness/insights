@@ -27,12 +27,13 @@
   margin: auto;
 }
 .landing main {
-  padding-block: clamp(32px, 2.55vw, 46px) 4.8vw;
+  padding-block: var(--title-spacing) 4.8vw;
 }
 .landing section[id] {
   scroll-margin-top: calc(var(--bar) + 16px);
 }
 .journal-title {
+  margin-top: 8px;
   font-size: clamp(24px, 8vw, 42px);
   font-weight: 800;
   line-height: 1.38;
@@ -62,7 +63,7 @@
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
-  margin: clamp(26px, 2.35vw, 40px) 0 clamp(20px, 1.7vw, 30px);
+  margin: var(--title-spacing) 0 clamp(20px, 1.7vw, 30px);
 }
 .home-filters button,
 .news-grid small {

@@ -1,0 +1,98 @@
+export const frontmatter = {
+  title: "Rethinking Information Architecture for Analytics Platform 4.0",
+  description: "A half-year review of the research, design choices and usability tests behind version 4.0 of our analytics platform.",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2017-11-09"
+}
+
+The first half of fiscal 2018 has come to a close. Time to look back at the last six months.
+
+## Project background
+
+I worked mainly on design requirements for two products, a data analytics platform and a data development platform.
+
+| Analytics platform | Data development platform |
+| --- | --- |
+| Datasets and smart analysis in 3.0<br />Information architecture and workbook design in 4.0<br />The “Build the Experience Together” initiative | Interaction and visual design for 1.0<br />Information architecture research for 2.0 |
+
+The project I most want to share is the analytics platform’s 4.0 redesign. Here’s what we accomplished on that project.
+
+- Design led the process.
+- We followed a systematic design method.
+- We did in-depth research with users and on competing products.
+- Research findings guided our decisions.
+- We organized our deliverables systematically.
+
+## A systematic process led by design
+
+Early this year we reviewed the analytics platform. Satisfaction surveys, expert reviews and other sources revealed several problems.
+
+1. The main reporting workflow was awkward.
+2. Charts containing the results of an analysis were buried too deep to find easily.
+3. Tracing the data upstream or downstream from a report or chart was difficult.
+4. Newcomers struggled to understand the product and get started.
+
+After discussing it as a group, we suspected the information architecture was at fault. We initiated a design-led iteration to improve the product systematically.
+
+We divided the work into five stages.
+
+![Five stages of the design process from discovery to delivery](/archive/2017-s1-review/01.webp)
+
+- Discovery. Expert walkthroughs and user research helped us diagnose problems with the experience.
+- Focus. We investigated the problems we’d found, looking for root causes and possible solutions.
+- Concept. We developed the directions identified in the previous stage into one or two viable proposals.
+- Testing. We tested usability, gathered feedback and iterated until we settled on the design to implement.
+- Delivery. We worked with product managers and developers to see the design through and maintain quality across the product.
+
+I was mainly responsible for the focus and concept stages.
+
+## Going deeper with card sorting and competitive analysis
+
+Finding what’s wrong is only half the job. Once we traced the problems to information architecture, we needed a direction for the redesign.
+
+“What would a good information architecture look like?”
+
+We split into two groups to tackle the question from different angles. We used card sorting to get the users’ perspective and competitive analysis for the industry view.
+
+![Research combining user and competitor perspectives](/archive/2017-s1-review/02.webp)
+
+We ended up with two possible directions.
+
+![Conceptual relationships in two proposed structures](/archive/2017-s1-review/03.webp)
+
+## Making the design decision
+
+We turned those directions into two proposals. Comparing them, we faced a familiar trade-off.
+
+- The conservative proposal stayed close to the live version. Users would have less to relearn and engineers could reuse most of the implementation. It left part of the problem unresolved.
+- The more inventive proposal reduced the number of concepts people had to learn. The structure was simpler, the controls were together and it was easy to pick up. It tackled the problem more thoroughly, but would cost a great deal to build.
+
+Two roads diverged in a wood…
+
+We had to choose.
+
+How? Back to first principles. The product exists to serve its users. Our research showed several layers of need.
+
+![User needs from reporting to automated exploration](/archive/2017-s1-review/04.webp)
+
+Making reports was fundamental and had to come first. Beyond that, people wanted to investigate and explore the data. Best of all would be a way to automate that exploration.
+
+Drawing on what users and designers had experienced in analytics tools, we mapped out the steps an analyst typically takes.
+
+![How analysts move from a data set to detailed exploration](/archive/2017-s1-review/05.webp)
+
+The second proposal fit those needs and the way users think more closely. We chose it as the basis for detailed design.
+
+## User testing and implementation
+
+Once we had a concept, we needed to test whether it worked and was easy to use. Because we’d picked the more adventurous proposal, we were especially interested in how people received and rated it.
+
+1. Could people operate the product, even down to finding where to start?
+2. Did they understand concepts like publishing and sharing?
+3. How did the new interactions feel?
+
+We asked people to carry out tasks in the prototype and rate their satisfaction on several dimensions. That gave us both qualitative and quantitative feedback.
+
+In the usability test, 90% completed the assigned tasks smoothly. Watching them revealed many details we could still improve. Overall, though, they liked the structure and felt it would make their work easier.
+
+After testing and refining the proposal, we handed it to the developers. We revised it again to account for costs and what was feasible, then helped the project team review how closely the implementation matched the design.
