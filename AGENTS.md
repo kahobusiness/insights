@@ -34,7 +34,7 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 - Set `firstPublishedAt` separately for each translation on first publication. Omit it for drafts and unfinished placeholders. Historical release dates were backfilled from the first substantive version on `main`, following renames and skipping translation placeholders. Builds do not require Git history.
 - The homepage sorts public articles by `publishedAt`. The first three use cards with an optional `cover` image. The archive shows ten articles per page.
 - To feature a series, add `"featured": { "cover": "/home/example.webp", "description": "Series summary" }` to both series directories’ `meta.json` files. Store images under `public/`. Localize the summary and optional `featured.title` override. Match the cover and `featured.tone` across languages. Supported tones are `ink` (default), `green`, `paper` and `blue`. Cards follow the Fumadocs tree order, count only direct public articles and link to the first one.
-- Maintain photo order, album cover and bilingual captions in `lib/japan.ts`. The homepage and both album pages share this list.
+- Maintain photo order, layouts, covers and bilingual captions in `lib/gallery.ts`. The homepage and both locales share the photos. Keep the album order in the two `gallery/meta.json` files in sync.
 
 ## Automated checks
 

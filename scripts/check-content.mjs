@@ -124,7 +124,15 @@ function visitNavigation(dir) {
     if (navigation.has(target)) visitNavigation(target)
   }
 }
-for (const lang of ['en', 'zh']) visitNavigation(lang)
+for (const lang of ['en', 'zh']) {
+  visitNavigation(lang)
+  // The photo channel has its own navigation outside the blog sidebar.
+  const gallery = lang + '/gallery'
+  if (documents.has(gallery) && navigation.has(gallery)) {
+    listed.add(gallery)
+    visitNavigation(gallery)
+  }
+}
 for (const [dir, items] of navigation) {
   const other = dir.startsWith('en') ? 'zh' : 'en'
   const siblingDir = other + dir.slice(2)
@@ -141,11 +149,7 @@ for (const [key, doc] of documents) {
   const sibling = documents.get((lang === 'en' ? 'zh' : 'en') + '/' + slug)
   if (!sibling && !(doc.hidden && drafts.has(key)))
     errors.push(key + ' missing translation')
-  if (
-    !doc.hidden &&
-    !['say-hello', 'japan-gallery'].includes(slug) &&
-    !listed.has(key)
-  )
+  if (!doc.hidden && slug !== 'say-hello' && !listed.has(key))
     errors.push(key + ' missing from navigation')
   if (
     !doc.hidden &&

@@ -13,7 +13,7 @@ test('removes query and hash without mutating SDK events or losing locale', () =
 })
 
 test('groups gallery and article vitals separately on the Next.js catch-all', () => {
-  for (const path of ['/zh/japan-gallery', '/en/ai-era/article']) {
+  for (const path of ['/zh/gallery/shanghai', '/en/ai-era/article']) {
     assert.deepEqual(groupArticleVital({
       type: 'vital', url: `https://insights.kaho.io${path}?q=private`, route: '/[lang]/[...slug]'
     }), { type: 'vital', url: `https://insights.kaho.io${path}`, route: path })

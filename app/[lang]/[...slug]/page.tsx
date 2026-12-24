@@ -1,7 +1,6 @@
 import type { MDXComponents } from 'mdx/types'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import Image from 'next/image'
 import { BookOpen, House, Images } from 'lucide-react'
 import { DocsLayout } from 'fumadocs-ui/layouts/spacious'
@@ -14,12 +13,12 @@ import {
 } from 'fumadocs-ui/layouts/spacious/page'
 import { ImageZoom } from 'fumadocs-ui/components/image-zoom'
 import mdx, { createRelativeLink } from 'fumadocs-ui/mdx'
-import { source, channels, visible } from '../../../lib/source'
+import { source, channels, isGallery, visible } from '../../../lib/source'
 import { pageMetadata, structuredData } from '../../../lib/seo'
 import { ImageRow } from '../../components/image-row'
 import { MathStyles } from '../../components/math-styles-loader'
 import { BlogActions } from '../../components/blog-actions'
-import { Album } from '../../components/album'
+import { AlbumPage, Gallery } from '../../components/gallery'
 import { Home } from '../../components/home'
 import { Header } from '../../components/shell'
 type Props = { params: Promise<{ lang: string; slug: string[] }> }
@@ -37,7 +36,7 @@ export default async function Page({ params }: Props) {
   const p = entry({ lang, slug }),
     zh = lang === 'zh',
     home = slug[0] === 'say-hello',
-    album = slug[0] === 'japan-gallery'
+    album = isGallery(p)
   const { body: Content, toc } = await p.data.load()
   const { heading, description, publishedAt } = p.data
   const hasTranslation = !!source.getPage(slug, zh ? 'en' : 'zh')
@@ -50,7 +49,8 @@ export default async function Page({ params }: Props) {
           a: createRelativeLink(source, p),
           img: ImageZoom,
           ImageRow,
-          Album,
+          Album: () => <AlbumPage page={p} />,
+          Gallery: () => <Gallery page={p} />,
           MathStyles,
         } as MDXComponents
       }
@@ -74,19 +74,7 @@ export default async function Page({ params }: Props) {
       {home ? (
         <Home lang={lang}>{content}</Home>
       ) : album ? (
-        <main className="wrap album">
-          <div className="albumhead">
-            <div>
-              <small>JAPAN &nbsp; / &nbsp; 2025</small>
-              <h1>{zh ? '旅行画册：日本' : 'Japan in photographs'}</h1>
-              <p>{description}</p>
-            </div>
-            <Link className="pill" href={`/${lang}/japan-journey`}>
-              {zh ? '阅读游记' : 'Travel journal'} →
-            </Link>
-          </div>
-          {content}
-        </main>
+        <main className="wrap album">{content}</main>
       ) : (
         <DocsLayout
           tree={source.getPageTree(lang)}

@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { albums, photoCount } from '../lib/gallery.ts'
 const read = (f) => readFileSync(f, 'utf8')
 const app = '.next/server/app'
 const files = readdirSync('content', { recursive: true })
@@ -35,7 +36,8 @@ for (const path of pages) {
   assert.equal(data.url, host + path)
   assert.equal(data.image, host + '/share' + path + '.png')
   assert.equal(data.inLanguage, path.startsWith('/zh/') ? 'zh-CN' : 'en')
-  const blog = !/\/(say-hello|japan-gallery)$/.test(path)
+  const gallery = /^\/(en|zh)\/gallery(?:\/|$)/.test(path)
+  const blog = !gallery && !path.endsWith('/say-hello')
   const header = blog
     ? html.split('<article ')[0]
     : (html.match(/<header [^>]*id="nd-nav"[^>]*>.*?<\/header>/s)?.[0] ?? '')
@@ -68,6 +70,20 @@ for (const path of pages) {
   }
   assert.ok(!header.includes('github.com/kahobusiness/insights'), path)
   if (path.endsWith('/say-hello')) {
+    const galleryPath = path.replace('say-hello', 'gallery')
+    const card = [
+      ...html.matchAll(
+        /<a class="feature-tile [^"]+" href="([^"]+)".*?<\/a>/gs,
+      ),
+    ].find(([, href]) => href === galleryPath)
+    assert.ok(
+      card?.[0]
+        .replaceAll('<!-- -->', '')
+        .includes(
+          photoCount + (path.startsWith('/zh/') ? ' 张照片' : ' photos'),
+        ),
+      path + ' gallery card',
+    )
     assert.ok(
       html.includes('href="https://github.com/kahobusiness/insights"'),
       path,
@@ -87,28 +103,37 @@ for (const path of pages) {
       path,
     )
   }
-  if (path.endsWith('/japan-gallery')) {
+  if (gallery) {
+    assert.equal(data['@type'], 'ImageGallery', path)
     const album = html.match(/<main class="wrap album">.*?<\/main>/s)?.[0]
     assert.ok(album, path)
-    const captions = [...album.matchAll(/<img [^>]*>/g)].map(
-      ([img]) => img.match(/ alt="([^"]*)"/)?.[1] ?? '',
-    )
+    const images = [...album.matchAll(/<img [^>]*>/g)].map(([img]) => img)
+    const captions = images.map((img) => img.match(/ alt="([^"]*)"/)?.[1] ?? '')
     assert.ok(
       captions.length > 0 && captions.every((caption) => caption.trim()),
       path,
     )
     assert.equal(new Set(captions).size, captions.length, path)
-    const home = read(
-      app + path.replace('japan-gallery', 'say-hello') + '.html',
+    const slug = path.split('/')[3]
+    const { pages: order } = JSON.parse(
+      read('content/' + path.slice(1, 3) + '/gallery/meta.json'),
     )
-    assert.ok(
-      home
-        .replaceAll('<!-- -->', '')
-        .includes(
-          captions.length + (path.startsWith('/zh/') ? ' 张照片' : ' photos'),
-        ),
-      path,
-    )
+    if (!slug) {
+      const hrefs = [...album.matchAll(/href="([^"]+\/gallery\/[^"]+)"/g)]
+      assert.deepEqual(
+        hrefs.map((m) => m[1]),
+        order.map((s) => path + '/' + s),
+        path,
+      )
+    }
+    const expected = slug
+      ? albums[slug].photos.map(([file]) => `/gallery/${slug}/${file}.webp`)
+      : order.map((s) => `/gallery/${s}/${albums[s].cover}.webp`)
+    const rendered = images.map((img) => {
+      const src = new URL(img.match(/ src="([^"]+)"/)[1], host)
+      return src.searchParams.get('url') ?? src.pathname
+    })
+    assert.deepEqual(rendered, expected, path)
   }
   if (data['@type'] === 'BlogPosting' || path.endsWith('/logs')) {
     const searchable = !head.includes('noindex')
