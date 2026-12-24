@@ -1,0 +1,32 @@
+export const frontmatter = {
+  title: "01 Home",
+  heading: "KaPark 1.0, Part 1 — Home",
+  description: "The start of a redesign diary from my KaPark internship, covering parking status, shortcuts for individual spaces and the tab bar.",
+  cover: "/archive/01-home/cover.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2015-07-14"
+}
+
+## Before we start
+
+I’ve been interning at KaPark for nearly six months. I’ve handled most of the design work, from improving the iOS, Android and WeChat interfaces for our parking platform to developing and maintaining our visual identity and designing marketing materials. The focus has shifted from development to promotion, so work’s a little quieter ~~and I no longer have to stay up all night revising designs~~. Time to plot a series of posts about what I’ve learned in six months.
+
+## The home screen
+
+The home screen is the gateway to everything in the app and the page people see most. Our beta design made it painfully hard to read and use.
+
+![Parking space and vehicle status tabs in the beta](/archive/01-home/01.webp)
+
+Three problems stood out in the beta.
+
+1. The status bar displayed “Ready to share,” “Available to rent” and “Rented out” all at once. That wasted space and made the screen hard to scan.
+2. The only way to reach “Manage spaces” and “Find parking” was through the red buttons below. People expected to tap the relevant status bar and edit it directly.
+3. The tab bar at the bottom barely looked like one. We’d used so much gray that the inactive tabs looked disabled.
+
+For 1.0 we worked on both the appearance and the behavior of the status bars for spaces and vehicles.
+
+![Individual parking space controls on the new home screen](/archive/01-home/02.webp)
+
+1. Each space now shows only its current status. The same goes for “Renting” on the vehicle page. Much easier to read.
+2. Each space has its own management shortcut. We kept the bulk action too. There’s more of the screen you can actually tap.
+3. We restyled the tab bar. It looks a lot more like a tab bar now.

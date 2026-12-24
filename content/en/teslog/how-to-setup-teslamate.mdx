@@ -1,0 +1,312 @@
+export const frontmatter = {
+  title: "Setting Up TeslaMate from Scratch",
+  description: "My 2022 TeslaMate setup on Ubuntu with Docker Compose, Apache and HTTPS, from the first server settings to viewing driving data in Grafana.",
+  cover: "/teslog/overview.webp",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2022-08-26"
+}
+
+> **Archive note.** This is my 2022 setup, with the versions, commands and screens from that time. For a new installation, start with the current [TeslaMate installation guide](https://docs.teslamate.org/docs/installation/docker/) and [Apache reverse proxy instructions](https://docs.teslamate.org/docs/advanced_guides/apache/). Don’t reuse the example passwords or submit real passwords to a third-party website.
+
+## An introduction to TeslaMate
+
+Driving a Tesla is quite a different experience from driving a gasoline car. You’ve probably heard about one-pedal driving and driver assistance features like EAP and FSD. People call a Tesla a giant gadget. There’s the electric motor, of course, and all sorts of flashy entertainment features. But the tool I want to show you today, TeslaMate, brings out that side of the car even more.
+
+### What can TeslaMate do?
+
+TeslaMate can record and display where each drive began and ended, its length, the exact route, changes in elevation and speed, average speed, battery levels, total energy used and efficiency. It also tracks charging sessions, including how much energy you added, the cost, duration and charging speed. You get driving and charging reports, energy loss while parked, a history of vehicle states and a map of everywhere you’ve driven.
+
+![TeslaMate home screen showing parking time, estimated range, battery level and vehicle software version](/teslog/vehicle.webp)
+
+*TeslaMate gives you the car’s current status at a glance.*
+
+![Grafana’s Overview dashboard with vehicle readings on the left and battery level and charging history on the right](/teslog/overview.webp)
+
+*Overview summarizes the vehicle’s key data.*
+
+- **Timeline** shows the history of the car’s states.
+- **Drive Details** breaks down each individual drive.
+- **Trip** groups drives by day. You can change the time interval.
+
+And TeslaMate can do a lot more. Pretty neat, isn’t it? Follow along and you can have a driving journal of your own, complete with analytics. Let’s get started.
+
+## Choosing an installation method
+
+When I set this up, the TeslaMate documentation described three options.
+
+1. Use Docker without encryption. This suited a home NAS and was unsuitable for a server reachable from the internet.
+2. Use Docker with encrypted access for an internet-facing server.
+3. Use Docker with encrypted access and let Apache2 route the requests. That way you could run other applications, such as a blog, on the same internet-facing server.
+
+If you have a home NAS or aren’t very familiar with Linux, you might prefer one of the first two options. See [One-click installation for TeslaMate](https://zhuanlan.zhihu.com/p/437404623) (in Chinese).
+
+I’ll concentrate on the third option. I used Apache2 to route requests, free certificates from Let’s Encrypt to enable SSL and Docker to run TeslaMate behind that encrypted connection.
+
+## Getting ready
+
+1. Get an internet-facing server. I used [Alibaba Cloud](https://www.aliyun.com/activity/new?scm=20140722.5056.3.8620). A monthly or annual subscription with one CPU core and 2 GB of memory was enough. I picked a 40 GB disk, plenty for now with room to expand later. I chose 64-bit Ubuntu 22.04.
+2. In the Alibaba Cloud console, go to ECS → your new instance → Security Groups → the default group. Under Security Group Rules → Access Rules → Inbound, use Quick Add to allow HTTP on port 80 and HTTPS on port 443.
+3. Get a domain. You can buy one from [Alibaba Cloud’s domain service](https://wanwang.aliyun.com/) as well. For my mainland China setup I also needed to complete the [ICP filing](https://beian.aliyun.com/).
+4. In the console’s DNS management section, add two A records to the new domain. Point both `teslamate` and `grafana` to your server’s IP address.
+
+That gives us one server and two hostnames pointing to it, `teslamate.yourdomain.com` and `grafana.yourdomain.com`.
+
+## Installation and configuration
+
+### Connect to the server
+
+Open the ECS instance details in the Alibaba Cloud console. Connect remotely and enter your password. My initial password arrived by text message and I could change it afterward.
+
+Run `sudo su` to switch to the administrator account, then `apt-get update` to refresh the package lists.
+
+### Install and configure Apache2
+
+I used [Ubuntu’s Apache documentation](https://ubuntu.com/server/docs/web-servers-apache).
+
+1. Run `apt install apache2` to install Apache2.
+2. Run `a2enmod proxy proxy_http proxy_wstunnel rewrite ssl` to enable the `proxy`, `proxy_http`, `proxy_wstunnel`, `rewrite` and `ssl` modules.
+3. Restart Apache2 with `systemctl restart apache2`.
+4. Check its status with `systemctl status apache2`.
+
+### Get certificates with Certbot
+
+Install and configure Certbot to obtain SSL certificates and enable HTTPS. See the [Certbot instructions for Apache](https://certbot.eff.org/instructions?ws=apache&os=ubuntufocal).
+
+1. Run `snap install core; sudo snap refresh core` to bring snapd up to date.
+2. Run `snap install --classic certbot` to install Certbot.
+3. Run `ln -s /snap/bin/certbot /usr/bin/certbot` to make the executable available through a symbolic link. Think of a shortcut that always points to the same file.
+4. Run `certbot certonly --apache` to obtain a certificate. Mine expired every three months.
+
+You’ll be prompted for an email address to register with Let’s Encrypt and a domain name for the certificate. Run the command twice, once for `teslamate.yourdomain.com` and once for `grafana.yourdomain.com`. Remember to replace `yourdomain.com` with your own domain.
+
+### Install Docker and Docker Compose
+
+I followed [this Docker and Docker Compose tutorial](https://dev.to/rohansawant/installing-docker-and-docker-compose-on-the-raspberry-pi-in-5-simple-steps-3mgl).
+
+First, install and start Docker.
+
+```bash
+curl -sSL https://get.docker.com | sh
+systemctl daemon-reload
+systemctl start docker
+```
+
+Then download Docker Compose and make it executable.
+
+```bash
+curl -L https://get.daocloud.io/docker/compose/releases/download/1.29.2/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+```
+
+### Configure TeslaMate
+
+I used the [TeslaMate guide to Apache](https://docs.teslamate.org/docs/advanced_guides/apache/). Run `mkdir /opt/teslamate` to create the directory, then `cd /opt/teslamate` to enter it.
+
+Run `vi docker-compose.yml` to create the file and insert the following configuration.
+
+```yaml
+version: "3"
+
+services:
+  teslamate:
+    image: teslamate/teslamate:latest
+    restart: always
+    environment:
+      - ENCRYPTION_KEY=${TM_ENCRYPTION_KEY}
+      - DATABASE_USER=${TM_DB_USER}
+      - DATABASE_PASS=${TM_DB_PASS}
+      - DATABASE_NAME=${TM_DB_NAME}
+      - DATABASE_HOST=database
+      - MQTT_HOST=mosquitto
+      - VIRTUAL_HOST=${FQDN_TM}
+      - CHECK_ORIGIN=true
+      - TZ=${TM_TZ}
+    volumes:
+      - ./import:/opt/app/import
+    ports:
+      - 127.0.0.1:4000:4000
+    cap_drop:
+      - all
+
+  database:
+    image: postgres:14
+    restart: always
+    environment:
+      - POSTGRES_USER=${TM_DB_USER}
+      - POSTGRES_PASSWORD=${TM_DB_PASS}
+      - POSTGRES_DB=${TM_DB_NAME}
+    volumes:
+      - teslamate-db:/var/lib/postgresql/data
+
+  grafana:
+    image: teslamate/grafana:latest
+    restart: always
+    environment:
+      - DATABASE_USER=${TM_DB_USER}
+      - DATABASE_PASS=${TM_DB_PASS}
+      - DATABASE_NAME=${TM_DB_NAME}
+      - DATABASE_HOST=database
+      - GRAFANA_PASSWD=${GRAFANA_PW}
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PW}
+      - GF_AUTH_BASIC_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_SERVER_ROOT_URL=https://${FQDN_GRAFANA}
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - teslamate-grafana-data:/var/lib/grafana
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: always
+    command: mosquitto -c /mosquitto-no-auth.conf
+    ports:
+      - 127.0.0.1:1883:1883
+    volumes:
+      - mosquitto-conf:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+
+volumes:
+  teslamate-db:
+  teslamate-grafana-data:
+  mosquitto-conf:
+  mosquitto-data:
+```
+
+Press `Esc` to leave insert mode, then type `:wq` to save the file and exit Vim.
+
+### Set the environment variables
+
+Run `vi .env` to create the `.env` file. Replace each placeholder marked with `#` with your own value.
+
+```dotenv
+TM_ENCRYPTION_KEY= #your_encrypt_key
+TM_DB_USER=teslamate
+TM_DB_PASS= #your_pw
+TM_DB_NAME=teslamate
+
+GRAFANA_USER=admin
+GRAFANA_PW=admin
+
+FQDN_GRAFANA= #grafana.yourdomain.com
+FQDN_TM= #teslamate.yourdomain.com
+
+TM_TZ=Asia/Shanghai
+
+LETSENCRYPT_EMAIL= #your@email.com
+```
+
+Press `Esc` to leave insert mode, then type `:wq` to save the file and exit Vim.
+
+### Configure the Apache virtual hosts
+
+Run `vi /etc/apache2/sites-available/teslamate.conf` to create `teslamate.conf`. Replace `yourdomain.com` on the first line with your domain.
+
+```text
+Define MYDOMAIN yourdomain.com
+Define LOG access.teslamate.log
+
+<VirtualHost *:80>
+  ProxyPreserveHost On
+  ServerName teslamate.${MYDOMAIN}
+  CustomLog /var/log/apache2/${LOG} combined
+  RewriteEngine on
+  RewriteCond %{SERVER_NAME} =teslamate.${MYDOMAIN}
+  RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+
+<VirtualHost *:80>
+  ProxyPreserveHost On
+  ServerName grafana.${MYDOMAIN}
+  CustomLog /var/log/apache2/${LOG} combined
+  RewriteEngine on
+  RewriteCond %{SERVER_NAME} =grafana.${MYDOMAIN}
+  RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+
+<IfModule mod_ssl.c>
+  <VirtualHost *:443>
+    ProxyPreserveHost On
+    ServerName teslamate.${MYDOMAIN}
+    ProxyPass /live/websocket ws://127.0.0.1:4000/live/websocket
+    ProxyPassReverse /live/websocket ws://127.0.0.1:4000/live/websocket
+    ProxyPass / http://127.0.0.1:4000/
+    ProxyPassReverse / http://127.0.0.1:4000/
+    CustomLog /var/log/apache2/${LOG} combined
+    <Proxy *>
+      Authtype Basic
+      Authname "Password Required"
+      AuthUserFile /etc/apache2/.htpasswd
+      <RequireAny>
+        <RequireAll>
+          Require expr %{REQUEST_URI} =~ m#^/live/websocket.*#
+        </RequireAll>
+        Require valid-user
+      </RequireAny>
+    </Proxy>
+    SSLCertificateFile /etc/letsencrypt/live/teslamate.${MYDOMAIN}/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/teslamate.${MYDOMAIN}/privkey.pem
+    Include /etc/letsencrypt/options-ssl-apache.conf
+  </VirtualHost>
+</IfModule>
+
+<IfModule mod_ssl.c>
+  <VirtualHost *:443>
+    ProxyPreserveHost On
+    ServerName grafana.${MYDOMAIN}
+    ProxyPass / http://127.0.0.1:3000/
+    ProxyPassReverse / http://127.0.0.1:3000/
+    CustomLog /var/log/apache2/${LOG} combined
+    SSLCertificateFile /etc/letsencrypt/live/grafana.${MYDOMAIN}/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/grafana.${MYDOMAIN}/privkey.pem
+    Include /etc/letsencrypt/options-ssl-apache.conf
+  </VirtualHost>
+</IfModule>
+```
+
+Press `Esc` to leave insert mode, then type `:wq` to save the file and exit Vim.
+
+### Require a login
+
+Since the server was reachable from the internet, I needed a username and password to keep my driving data private.
+
+At the time I used Hosting Canada’s htpasswd generator. I entered a username and password, selected BCrypt under Mode, clicked Create and copied the first line of the result. Today you can generate the entry locally with [Apache’s htpasswd tool](https://httpd.apache.org/docs/2.4/programs/htpasswd.html) to avoid sending your password to a third party.
+
+Run `vi /etc/apache2/.htpasswd` to create the `.htpasswd` file and store the entry you generated. Here’s the sample format from the original post.
+
+```text
+User:$2y$10$eZEZEZXvnhc7HkYEPjWiIuqXiZ0c9y5cqH58KfgP3xbvwSvUMCL4C
+```
+
+### Start the services
+
+1. Enable the TeslaMate virtual host with `a2ensite teslamate`.
+2. Reload Apache2 with `systemctl reload apache2`.
+3. Fetch the Docker images with `docker-compose pull`.
+4. Start the containers with `docker-compose up -d`.
+
+## Connect the car and open Grafana
+
+Once the application is installed and running, visit `https://teslamate.yourdomain.com` and sign in with the username and password you set. On your first visit, TeslaMate needs tokens for your Tesla account to retrieve vehicle data. I used [Tesla Auth for macOS, Linux and Windows](https://github.com/adriankumpf/tesla_auth). Enter the tokens in the corresponding fields.
+
+![TeslaMate sign-in form with separate Access Token and Refresh Token fields](/teslog/tokens.webp)
+
+*Get your tokens and enter them here.*
+
+After entering the tokens, you’ll reach the TeslaMate home page. Open Settings on the right of the navigation bar, scroll to the bottom and fill in the URLs.
+
+- **Web App** — `https://teslamate.yourdomain.com`
+- **Dashboards** — `https://grafana.yourdomain.com`
+
+Remember to replace `yourdomain.com` with your domain. Once you’ve saved the settings, the Dashboards option appears on the right of the navigation bar. Use it to open Grafana.
+
+![TeslaMate’s Dashboards menu with links to charging, drives, efficiency and timeline views](/teslog/dashboards.webp)
+
+*Choose any item in the Dashboards menu to open Grafana.*
+
+Grafana asks you to sign in on your first visit. The default credentials at the time were `admin/admin`. You could change the password after signing in. Remember to change it!
+
+![Grafana’s welcome screen with username and password fields](/teslog/grafana-login.webp)
+
+That’s it. Everything’s set up and you have your very own driving journal and analytics tool. Enjoy!

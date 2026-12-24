@@ -124,15 +124,17 @@ export default async function Page({ params }: Props) {
             data-pagefind-body={visible(p) ? 'true' : undefined}
             data-pagefind-ignore={visible(p) ? undefined : 'all'}
           >
-            <DocsTitle data-pagefind-meta="title">{heading}</DocsTitle>
+            <header className="flex flex-col gap-2">
+              <PageLastUpdate
+                data-pagefind-ignore="all"
+                date={new Date(publishedAt + 'T12:00:00Z')}
+              />
+              <DocsTitle data-pagefind-meta="title">{heading}</DocsTitle>
+            </header>
             <DocsDescription className="mb-4 border-b pb-6">
               {description}
             </DocsDescription>
             <DocsBody>{content}</DocsBody>
-            <PageLastUpdate
-              data-pagefind-ignore="all"
-              date={new Date(publishedAt + 'T12:00:00Z')}
-            />
           </DocsPage>
         </DocsLayout>
       )}

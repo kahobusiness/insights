@@ -1,0 +1,115 @@
+export const frontmatter = {
+  title: "Designing a File Tree",
+  description: "An IDE file tree raises surprisingly tricky questions about creating folders, revealing search matches, filtering and handling clicks.",
+  firstPublishedAt: "2026-12-24",
+  publishedAt: "2018-05-02"
+}
+
+import { ImageZoom as Image } from 'fumadocs-ui/components/image-zoom'
+
+File trees turn up in all kinds of interfaces. They organize files into a hierarchy of folders and let people create items, search, filter and manage directories. Here are some things I learned designing a tree for an IDE.
+
+![Project file tree on the left side of an IDE](/archive/file-tree/01.webp)
+
+On the left is a typical file tree. I’ll go through the interactions one feature at a time.
+
+- Creating items
+- Search and filters
+- Node actions
+- Other behavior
+
+## Creating items
+
+One basic operation is creating a file or folder. There are two common ways to choose where it goes.
+
+### Two ways to choose a parent folder
+
+Option one. Click New → Open a dialog → Enter a name and choose a parent → Create the item at that location in the tree.
+
+![Selecting a parent folder in the creation dialog](/archive/file-tree/02.webp)
+
+- Works well for very large trees.
+
+Option two. Click New → Create the file or folder in place, using the current selection and the rules below.
+
+<Image
+  src="/archive/file-tree/03.webp"
+  alt="Creating a folder at the current selection"
+  width={750}
+  height={477}
+  unoptimized
+/>
+
+- Works well for small trees.
+
+The main distinction is size, both depth and number of nodes. In a small tree the two approaches are about equally efficient, so I prefer the second for its direct, what-you-see-is-what-you-get interaction. Large trees often load asynchronously to ease the strain on browser and server. That makes the second approach slower. You wait for each folder to expand and wade through irrelevant files on the way to your destination. In that case I’d use the first.
+
+### Where the new item goes
+
+1. 📁 With a folder selected, create the file or subfolder inside it.
+2. 📃 With a file selected, create a sibling file or folder.
+
+## Search and filters
+
+Both help people find a particular file or folder quickly.
+
+### Search
+
+![Expanded matching nodes in a file tree search](/archive/file-tree/04.webp)
+
+Two goals need to be balanced when designing search.
+
+1. How quickly people can find something.
+2. How accurately they can identify it.
+
+People generally work down a tree one level at a time. It resembles breadth-first search. Scan the current level until something looks relevant, click to expand it and repeat until you find the file.
+
+For **speed**, we can open the tree right down to the matches. Reveal every node containing the keyword. If a matching folder is a leaf in the subtree of matches, leave it collapsed. Here’s what that looks like.
+
+![How matching nodes and their subtrees appear](/archive/file-tree/05.webp)
+
+The system has essentially done a round of “find the relevant nodes and open them” for you. All you have to do is scan the results and pick a file.
+
+Our original design rolled the results up. Each subtree containing matching nodes would appear collapsed, with only its root visible.
+
+We wanted to fit as many distinct folders as possible into a small area, assuming nodes nearer the root had less in common. People could spot a relevant directory quickly, then drill down. Think of looking up a Chinese character by pinyin. Pick the initial letter from A to Z, find the right combination of initial and final, then choose among the homophones. Imagine instead having to scan the entire Xinhua Dictionary from 阿, the first character, to 做, the last.
+
+In practice, folders got so similar deep in the tree that people couldn’t tell which branch was right. They resorted to a painfully slow depth-first search.
+
+So we changed the display in the next iteration.
+
+**Accuracy** is the other half of the problem.
+
+Hiding every node that doesn’t match might seem fastest. But showing matches alone leaves people wondering whether they’ve picked the right one.
+
+![Search results with and without their folder hierarchy](/archive/file-tree/06.webp)
+
+On the right, hiding everything without the keyword leaves the results ambiguous.
+
+To help people check their choice, we show the path to each match. Ancestors along that path open by default even when they don’t contain the keyword.
+
+![Expanded path leading to a matching file](/archive/file-tree/07.webp)
+
+A few extra nodes make it easier to identify the right result and give people a better sense of control.
+
+### Filters
+
+Two details matter here. People need to know when a filter is active and how the conditions combine.
+
+![Filter icons and options before and after activation](/archive/file-tree/08.webp)
+
+- Highlight the filter icon while any filter is active.
+- Use OR within each group and AND between groups.
+
+## Node actions
+
+| Event | File | Folder |
+| --- | --- | --- |
+| onClick | Select task | Expand or collapse |
+| onDoubleClick | Open task | Expand or collapse |
+| onRightClick | Show context menu | Show context menu |
+| onDrag | Start moving the item | Start moving the item |
+
+## Other behavior
+
+(To be added.)

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (f) => readFileSync(f, 'utf8')
 const app = '.next/server/app'
@@ -74,11 +74,7 @@ for (const path of pages) {
     )
   }
   assert.ok(!html.includes('github.com/kahobusiness/insights/issues/new'), path)
-  if (
-    data['@type'] === 'BlogPosting' &&
-    !head.includes('noindex') &&
-    !path.endsWith('/commercialization/saas')
-  ) {
+  if (data['@type'] === 'BlogPosting' && !head.includes('noindex')) {
     assert.match(data.datePublished, /^\d{4}-\d{2}-\d{2}$/, path)
     assert.ok(
       !data.dateModified || data.dateModified >= data.datePublished,
@@ -163,6 +159,10 @@ for (const file of files.filter((name) => name.endsWith('/meta.json'))) {
   }
 }
 for (const { path, url } of links) {
+  if (/\.xlsx$/i.test(url.pathname)) {
+    assert.ok(statSync('public' + url.pathname).isFile(), path + ' → ' + url.href)
+    continue
+  }
   assert.ok(pages.has(url.pathname), path + ' → ' + url.href)
   if (url.hash)
     assert.ok(
