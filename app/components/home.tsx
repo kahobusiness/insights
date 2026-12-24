@@ -17,6 +17,7 @@ export function Home({
   const zh = lang === 'zh'
   const base = '/' + lang
   const writing = posts(lang)
+  const hongKong = source.getPage(['archive', 'notes', 'hong-kong'], lang)!
   const gallery = source.getPage(['gallery'], lang)!
   const ai = zh ? '人工智能' : 'AI'
   const product = zh ? '产品设计' : 'Product'
@@ -36,19 +37,23 @@ export function Home({
   )
   cards.push(
     {
-      group: product,
-      pic: '/home/product.webp',
-      url: base + '/user/the-7-question',
-      title: zh ? '产品七问' : 'Seven product questions',
-      description: zh
-        ? '做一款产品之前，先问自己七个关于用户、价值和团队的问题。'
-        : 'Seven questions about people, value and the team behind a product.',
+      group: travel,
+      pic: '/archive/hong-kong/06.webp',
+      landscapeCrop: { objectPosition: '60% center' },
+      url: hongKong.url,
+      title: hongKong.data.title,
+      description: hongKong.data.description,
       tone: 'blue',
     },
     {
       group: travel,
       count: photoCount + (zh ? ' 张照片' : ' photos'),
       pic: '/gallery/qinghai-gansu-grand-tour/08.webp',
+      landscapeCrop: {
+        objectPosition: '37% center',
+        scale: 1.03,
+        transformOrigin: 'center bottom',
+      },
       url: gallery.url,
       title: gallery.data.title,
       description: gallery.data.description,
