@@ -14,6 +14,44 @@ export type Feature = {
   count?: string
   tone: string
 }
+
+function enableRailWheel(rail: HTMLDivElement | null) {
+  if (!rail) return
+
+  const onWheel = (event: WheelEvent) => {
+    if (
+      !event.cancelable ||
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.deltaX !== 0 ||
+      event.deltaY === 0
+    )
+      return
+
+    const { scrollLeft, scrollWidth, clientWidth } = rail
+    const max = scrollWidth - clientWidth
+    // The last snap point can be less than a full card from the previous one.
+    const stops = Array.from(
+      rail.querySelectorAll<HTMLElement>('.feature-tile'),
+      (tile) => Math.min(tile.offsetLeft, max),
+    )
+    const left =
+      event.deltaY > 0
+        ? stops.find((x) => x > scrollLeft + 1)
+        : stops.findLast((x) => x < scrollLeft - 1)
+    if (left === undefined) return
+
+    event.preventDefault()
+    rail.scrollTo({ left })
+  }
+
+  rail.addEventListener('wheel', onWheel, { passive: false })
+  return () => rail.removeEventListener('wheel', onWheel)
+}
+
 export function FeatureRail({ items, zh }: { items: Feature[]; zh: boolean }) {
   const [group, setGroup] = useState('')
   const shown = group ? items.filter((item) => item.group === group) : items
@@ -33,7 +71,7 @@ export function FeatureRail({ items, zh }: { items: Feature[]; zh: boolean }) {
           </button>
         ))}
       </div>
-      <div className="home-rail" key={group}>
+      <div className="home-rail" key={group} ref={enableRailWheel}>
         {shown.map((item, index) => (
           <Link
             key={item.url}

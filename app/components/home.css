@@ -317,6 +317,9 @@
   margin-top: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .home-rail {
+    scroll-behavior: smooth;
+  }
   .tile-image img,
   .more-grid svg,
   .news-grid img {
