@@ -39,7 +39,7 @@ test('keeps locale-prefixed content off Proxy for every configured language', ()
 test('skips assets, search and telemetry endpoints', () => {
   for (const url of [
     '/robots.txt', '/sitemap.xml', '/cover.JpEg', '/photo.avif',
-    '/archive/analytics-products/sales.xlsx',
+    '/files/example.xlsx',
     '/_next/static/chunks/app.js', '/_next/image?url=cover.png',
     '/_pagefind/pagefind.js', '/_pagefind/fragment.pf_fragment',
     '/_vercel/insights/script.js', '/_vercel/speed-insights/vitals',
