@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -8,12 +8,22 @@ import Link from 'next/link'
 export type Feature = {
   url: string
   pic: string
+  landscapeCrop?: Pick<
+    CSSProperties,
+    'objectPosition' | 'scale' | 'transformOrigin'
+  >
   title: ReactNode
   group: string
   description: string
   count?: string
   tone: string
 }
+
+const tileSizes =
+  '(max-width: 680px) 79vw, (max-width: 980px) 42vw, (max-width: 1600px) 25vw, 390px'
+// A 16:9 photo fills the square by height, so request its full width before cropping.
+const landscapeSizes =
+  '(max-width: 680px) min(140vw, 630px), (max-width: 980px) 76vw, (max-width: 1120px) 51vw, (max-width: 1600px) 44vw, 690px'
 
 function enableRailWheel(rail: HTMLDivElement | null) {
   if (!rail) return
@@ -83,10 +93,11 @@ export function FeatureRail({ items, zh }: { items: Feature[]; zh: boolean }) {
               <Image
                 alt=""
                 src={item.pic}
-                width={900}
+                width={item.landscapeCrop ? 1600 : 900}
                 height={900}
+                style={item.landscapeCrop}
                 loading={index === 0 ? 'eager' : 'lazy'}
-                sizes="(max-width: 680px) 79vw, (max-width: 980px) 42vw, (max-width: 1600px) 25vw, 390px"
+                sizes={item.landscapeCrop ? landscapeSizes : tileSizes}
               />
             </div>
             <div className="tile-body">
