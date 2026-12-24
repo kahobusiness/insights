@@ -1,6 +1,12 @@
 'use client'
 
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -25,63 +31,85 @@ const tileSizes =
 const landscapeSizes =
   '(max-width: 680px) min(140vw, 630px), (max-width: 980px) 76vw, (max-width: 1120px) 51vw, (max-width: 1600px) 44vw, 690px'
 
-function enableRailWheel(rail: HTMLDivElement | null) {
-  if (!rail) return
-
-  const onWheel = (event: WheelEvent) => {
-    if (
-      !event.cancelable ||
-      event.defaultPrevented ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.deltaX !== 0 ||
-      event.deltaY === 0
-    )
-      return
-
-    const { scrollLeft, scrollWidth, clientWidth } = rail
-    const max = scrollWidth - clientWidth
-    // The last snap point can be less than a full card from the previous one.
-    const stops = Array.from(
-      rail.querySelectorAll<HTMLElement>('.feature-tile'),
-      (tile) => Math.min(tile.offsetLeft, max),
-    )
-    const left =
-      event.deltaY > 0
-        ? stops.find((x) => x > scrollLeft + 1)
-        : stops.findLast((x) => x < scrollLeft - 1)
-    if (left === undefined) return
-
-    event.preventDefault()
-    rail.scrollTo({ left })
-  }
-
-  rail.addEventListener('wheel', onWheel, { passive: false })
-  return () => rail.removeEventListener('wheel', onWheel)
-}
-
 export function FeatureRail({ items, zh }: { items: Feature[]; zh: boolean }) {
   const [group, setGroup] = useState('')
   const shown = group ? items.filter((item) => item.group === group) : items
+  const rail = useRef<HTMLDivElement>(null)
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
+
+  useEffect(() => {
+    const el = rail.current!
+    function update() {
+      setAtStart(el.scrollLeft <= 1)
+      setAtEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 1)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    el.addEventListener('scroll', update)
+    update()
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', update)
+    }
+  }, [group])
+
+  function move(direction: -1 | 1) {
+    const el = rail.current!
+    const max = el.scrollWidth - el.clientWidth
+    // The last card may only need a partial step to come fully into view.
+    const stops = Array.from(
+      el.querySelectorAll<HTMLElement>('.feature-tile'),
+      (tile) => Math.min(tile.offsetLeft, max),
+    )
+    const left =
+      direction > 0
+        ? stops.find((x) => x > el.scrollLeft + 1)
+        : stops.findLast((x) => x < el.scrollLeft - 1)
+    if (left === undefined) return
+    el.scrollTo({
+      left,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    })
+  }
+
   return (
     <section
       aria-label={zh ? '精选内容' : 'Highlights'}
       id={zh ? '-系列入口' : '-series-entrances'}
     >
-      <div className="home-filters">
-        {['', ...new Set(items.map((item) => item.group))].map((name) => (
+      <div className="rail-toolbar">
+        <div className="home-filters">
+          {['', ...new Set(items.map((item) => item.group))].map((name) => (
+            <button
+              key={name}
+              aria-pressed={name === group}
+              onClick={() => setGroup(name)}
+            >
+              {name || (zh ? '全部' : 'All')}
+            </button>
+          ))}
+        </div>
+        <div className="rail-controls">
           <button
-            key={name}
-            aria-pressed={name === group}
-            onClick={() => setGroup(name)}
+            disabled={atStart}
+            aria-label={zh ? '上一张' : 'Previous card'}
+            onClick={() => move(-1)}
           >
-            {name || (zh ? '全部' : 'All')}
+            <ChevronLeft size={18} />
           </button>
-        ))}
+          <button
+            disabled={atEnd}
+            aria-label={zh ? '下一张' : 'Next card'}
+            onClick={() => move(1)}
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
       </div>
-      <div className="home-rail" key={group} ref={enableRailWheel}>
+      <div className="home-rail" key={group} ref={rail}>
         {shown.map((item, index) => (
           <Link
             key={item.url}
