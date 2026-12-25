@@ -4,6 +4,7 @@
     "dev": "next dev --turbopack",
     "dev:turbo": "next dev --turbopack",
     "dev:webpack": "next dev --webpack",
+    "write": "concurrently --kill-others --names blog,studio \"next dev --turbopack --hostname localhost --port 3000\" \"fumadocs-studio\"",
     "build": "next build && node scripts/build-search.mjs",
     "start": "next start",
     "test": "node --test scripts/*.test.mjs",
@@ -35,6 +36,7 @@
     "zod": "~4.6.7"
   },
   "devDependencies": {
+    "@fumadocs-editor/studio": "0.3.2",
     "@mdx-js/mdx": "3.1.1",
     "@tailwindcss/postcss": "^4",
     "@types/mdx": "^2",
@@ -42,6 +44,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "concurrently": "10.1.0",
     "prettier": "^3",
     "tailwindcss": "^4",
     "typescript": "^7.1.2"

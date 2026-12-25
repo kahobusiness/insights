@@ -1,0 +1,17 @@
+.studio-preview {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 5;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--fde-border);
+  border-radius: 1rem;
+  background: var(--fde-background);
+  color: var(--fde-foreground);
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px #0001;
+}
+.studio-preview:hover {
+  text-decoration: underline;
+}
