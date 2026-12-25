@@ -289,9 +289,14 @@ body {
   }
 }
 
-:root:not(.dark):not(:has(#fd-spacious-layout)) {
+:root:not(.dark) {
   --color-fd-background: #fff;
   --color-fd-card: #f9f9fa;
+}
+:root:not(.dark) #nd-sidebar-mobile {
+  background-color: var(--color-fd-card);
+}
+:root:not(.dark):not(:has(#fd-spacious-layout)) {
   --color-fd-border: #e7e7ea;
 }
 #nd-page .katex-display {
