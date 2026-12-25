@@ -1,11 +1,11 @@
 {
   "title": "AI Era",
   "pages": [
+    "dictionary",
     "vibe-coding",
     "intent",
     "rag",
     "annotation-reply",
-    "dictionary",
     "model-distillation",
     "llm-first-principles",
     "llm-pricing-math"
