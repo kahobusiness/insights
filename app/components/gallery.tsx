@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import en from '../../content/en/gallery/meta.json'
-import zh from '../../content/zh/gallery/meta.json'
+import en from '../../content/en/albums/meta.json'
+import zh from '../../content/zh/albums/meta.json'
 import { albums, photoCount } from '../../lib/gallery'
-import { source, type Entry } from '../../lib/source'
+import { japanJourney, source, type Entry } from '../../lib/source'
 import { Album } from './album'
 
 function collection(locale: string) {
@@ -105,7 +105,7 @@ export function AlbumPage({ page }: { page: Entry }) {
           <p>{page.data.description}</p>
         </div>
         {japan && (
-          <Link className="pill" href={`/${lang}/japan-journey`}>
+          <Link className="pill" href={japanJourney(lang).url}>
             {chinese ? '阅读游记' : 'Travel journal'} →
           </Link>
         )}

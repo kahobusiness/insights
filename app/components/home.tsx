@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
-import { featuredSeries, posts, source } from '../../lib/source'
+import { featuredSeries, japanJourney, posts, source } from '../../lib/source'
 import { photoCount } from '../../lib/gallery'
 import { ArticleArchive, FeatureRail, type Feature } from './home-controls'
 import './home.css'
@@ -17,14 +17,14 @@ export function Home({
   const zh = lang === 'zh'
   const base = '/' + lang
   const writing = posts(lang)
-  const hongKong = source.getPage(['archive', 'notes', 'hong-kong'], lang)!
+  const hongKong = source.getPage(['life', '2019', 'hong-kong'], lang)!
   const gallery = source.getPage(['gallery'], lang)!
   const ai = zh ? '人工智能' : 'AI'
   const product = zh ? '产品设计' : 'Product'
   const travel = zh ? '旅行随笔' : 'Travel'
   function group(section: string | undefined) {
     if (section === 'ai-era') return ai
-    if (section === 'japan-journey') return travel
+    if (section === 'life') return zh ? '生活随记' : 'Life Notes'
     return product
   }
   const cards: Feature[] = featuredSeries(lang).map(
@@ -62,7 +62,7 @@ export function Home({
     {
       group: travel,
       pic: '/japan-journey/Senbon-Torii.jpg',
-      url: base + '/japan-journey',
+      url: japanJourney(lang).url,
       title: zh ? '端午日本游记' : 'A journey through Japan',
       description: zh
         ? '和朋友一起，走过大阪、京都和奈良，记下沿途的风景。'

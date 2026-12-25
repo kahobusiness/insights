@@ -1,4 +1,5 @@
 import { defineConfig } from '@fumadocs-editor/studio'
+import { contentUrl } from './lib/content-path.mjs'
 
 const blog = 'http://localhost:3000'
 
@@ -39,9 +40,9 @@ if (typeof document !== 'undefined') {
   preview.rel = 'noopener'
   preview.textContent = '预览文章 ↗'
   function updatePreview() {
-    const page = document.title.match(/^((?:zh|en)\/[a-z0-9/-]+)\.mdx$/)
-    preview.hidden = !page
-    if (page) preview.href = blog + '/' + page[1]
+    const file = document.title
+    preview.hidden = !/^(?:zh|en)\/[a-z0-9/-]+\.mdx$/.test(file)
+    if (!preview.hidden) preview.href = blog + contentUrl(file)
   }
   new MutationObserver(updatePreview).observe(document.querySelector('title'), {
     childList: true,

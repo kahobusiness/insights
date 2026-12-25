@@ -1,5 +1,8 @@
 {
   "pages": [
+    "!say-hello",
+    "!gallery",
+    "!albums",
     "logs",
     "---Product Thinking---",
     "ai-era",

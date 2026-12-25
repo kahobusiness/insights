@@ -1,12 +1,11 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { albums, photoCount } from '../lib/gallery.ts'
+import { contentUrl } from '../lib/content-path.mjs'
 const read = (f) => readFileSync(f, 'utf8')
 const app = '.next/server/app'
 const files = readdirSync('content', { recursive: true })
-const pages = new Set(
-  files.filter((s) => s.endsWith('.mdx')).map((s) => '/' + s.slice(0, -4)),
-)
+const pages = new Set(files.filter((s) => s.endsWith('.mdx')).map(contentUrl))
 const map = read(app + '/sitemap.xml.body')
 const host = 'https://insights.kaho.io'
 const indexed = { en: 0, zh: 0 }
@@ -116,7 +115,7 @@ for (const path of pages) {
     assert.equal(new Set(captions).size, captions.length, path)
     const slug = path.split('/')[3]
     const { pages: order } = JSON.parse(
-      read('content/' + path.slice(1, 3) + '/gallery/meta.json'),
+      read('content/' + path.slice(1, 3) + '/albums/meta.json'),
     )
     if (!slug) {
       const hrefs = [...album.matchAll(/href="([^"]+\/gallery\/[^"]+)"/g)]

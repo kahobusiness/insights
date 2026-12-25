@@ -3,7 +3,7 @@
   "pages": [
     "yuque",
     "analytics",
-    "../archive/kapark",
-    "../archive/design/interaction-checklist"
+    "kapark",
+    "interaction-checklist"
   ]
 }

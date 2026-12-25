@@ -3,10 +3,25 @@ import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import sharp from 'sharp'
 import { albums } from '../lib/gallery.ts'
+import { contentUrl } from '../lib/content-path.mjs'
+
+test('Studio previews keep the gallery overview and album URLs', () => {
+  for (const lang of ['en', 'zh']) {
+    assert.equal(contentUrl(lang + '/gallery.mdx'), '/' + lang + '/gallery')
+    assert.equal(
+      contentUrl(lang + '/albums/shanghai.mdx'),
+      '/' + lang + '/gallery/shanghai',
+    )
+    assert.equal(
+      contentUrl(lang + '/life/2024/japan-journey.mdx'),
+      '/' + lang + '/life/2024/japan-journey',
+    )
+  }
+})
 
 test('gallery navigation lists all local albums and photos in order', async () => {
   const { pages } = JSON.parse(
-    readFileSync('content/en/gallery/meta.json', 'utf8'),
+    readFileSync('content/en/albums/meta.json', 'utf8'),
   )
   assert.deepEqual([...pages].sort(), Object.keys(albums).sort())
   for (const [slug, { photos, cover, rows }] of Object.entries(albums)) {
