@@ -29,15 +29,34 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
   }
   const passed = run()
   assert.equal(passed.status, 0, passed.stderr)
+  const logs =
+    mdx +
+    '[Home](./say-hello.mdx) [Gallery](./gallery.mdx) ' +
+    '[Album](./albums/trip.mdx) [Post](./post.mdx)'
+  for (const lang of ['en', 'zh']) {
+    mkdirSync(join(cwd, 'content', lang, 'albums'))
+    write(lang + '/albums/meta.json', '{"pages":["trip"]}')
+    write(lang + '/albums/trip.mdx', mdx + 'Album')
+    write(lang + '/gallery.mdx', mdx + 'Gallery')
+    write(lang + '/say-hello.mdx', mdx + 'Home')
+    write(
+      lang + '/meta.json',
+      '{"pages":["!say-hello","!gallery","!albums","logs","post"]}',
+    )
+    write(lang + '/logs.mdx', logs)
+  }
+  const studio = run()
+  assert.equal(studio.status, 0, studio.stderr)
+  write('zh/meta.json', '{"pages":["!missing","logs","!post"]}')
+  const excluded = run()
+  assert.match(excluded.stderr, /unknown !missing/)
+  assert.match(excluded.stderr, /zh\/post missing from navigation/)
   for (const lang of ['en', 'zh']) {
     mkdirSync(join(cwd, 'content', lang, 'notes'))
     write(lang + '/meta.json', '{"pages":["logs","post","...notes"]}')
     write(lang + '/notes/meta.json', '{"pages":["trip"]}')
     write(lang + '/notes/trip.mdx', mdx + 'Trip')
-    write(
-      lang + '/logs.mdx',
-      mdx + '[Post](./post.mdx) [Trip](./notes/trip.mdx)',
-    )
+    write(lang + '/logs.mdx', logs + ' [Trip](./notes/trip.mdx)')
   }
   const flat = run()
   assert.equal(flat.status, 0, flat.stderr)
@@ -55,6 +74,7 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
       '### 标题\n\n![](/bad.png) [这里](/)\n\n~~~\ncode\n~~~',
   )
   write('en/only.mdx', mdx + 'Untranslated')
+  write('en/albums.mdx', mdx + 'Conflicting page')
   write(
     'en/meta.json',
     JSON.stringify({
@@ -65,6 +85,7 @@ test('checks both trees and reports broken navigation, dates, structure and SEO'
   const failed = run()
   assert.equal(failed.status, 1)
   for (const message of [
+    'en/albums.mdx and en/albums/ share a Studio navigation key',
     'missing translation',
     'missing from navigation',
     'missing from logs',

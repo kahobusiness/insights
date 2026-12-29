@@ -6,6 +6,7 @@ import { defineI18n } from 'fumadocs-core/i18n'
 import { defineDocs } from 'fumadocs-mdx/macro'
 import { z } from 'zod'
 import { i18n } from '../i18n-config'
+import { publicSlugs } from './content-path.mjs'
 export const languages = defineI18n({
   languages: [...i18n.locales],
   defaultLanguage: i18n.defaultLocale,
@@ -51,8 +52,11 @@ const docs = defineDocs({
 export const source = loader(docs.toFumadocsSource(), {
   baseUrl: '/',
   i18n: languages,
+  slugs: (_, next) => publicSlugs(next()),
 })
 export type Entry = ReturnType<typeof source.getPages>[number]
+export const japanJourney = (lang: string) =>
+  source.getPage(['life', '2024', 'japan-journey'], lang)!
 export const isGallery = (p: Entry) => p.slugs[0] === 'gallery'
 export const isArticle = (p: Entry) =>
   !isGallery(p) && !['say-hello', 'logs'].includes(p.slugs[0]!)

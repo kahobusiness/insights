@@ -108,11 +108,14 @@
   overscroll-behavior-x: contain;
 }
 .feature-tile {
+  --tile-color: #262626;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   flex: 0 0 var(--card);
   min-width: 0;
   overflow: hidden;
+  background: var(--tile-color);
   color: white;
   border-radius: var(--radius);
   scroll-snap-align: start;
@@ -120,6 +123,11 @@
 .feature-tile:focus-visible {
   outline: -webkit-focus-ring-color auto 3px;
   outline-offset: -4px;
+}
+/* Keep the cover and glass behind the card's inset focus ring. */
+.tile-image,
+.tile-body {
+  z-index: -1;
 }
 .tile-image {
   aspect-ratio: 1;
@@ -131,25 +139,53 @@
   height: 100%;
   object-fit: cover;
 }
-.feature-tile.ink {
-  background: #262626;
-}
 .feature-tile.green {
-  background: #00874b;
+  --tile-color: #007e46;
 }
 .feature-tile.paper {
-  background: #faf4ef;
+  --tile-color: #faf4ef;
   color: #202020;
 }
 .feature-tile.blue {
-  background: #134cc1;
+  --tile-color: #134cc1;
 }
 .tile-body {
+  position: relative;
   min-height: calc(var(--card) * 0.59);
   padding: clamp(18px, 1.5vw, 25px);
   display: flex;
   flex-direction: column;
   flex: 1;
+}
+@supports (backdrop-filter: blur(1px)) {
+  /* Extend the cover under the glass without cropping the illustration. */
+  .tile-image {
+    -webkit-box-reflect: below -1px
+      linear-gradient(to top, black 10%, transparent 27%);
+  }
+  .tile-body::before {
+    --overlap: calc(var(--card) * 0.035);
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--overlap)) 0 auto;
+    height: calc(var(--card) * 0.36);
+    backdrop-filter: blur(9px) saturate(130%);
+    mask-image: linear-gradient(black 85%, transparent);
+    background: radial-gradient(
+      ellipse 60% 100% at right top,
+      color-mix(in srgb, var(--tile-color) 30%, transparent),
+      var(--tile-color)
+    );
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .tile-image {
+    -webkit-box-reflect: initial;
+  }
+  .tile-body::before {
+    content: none;
+  }
 }
 .tile-body small {
   font-size: 14px;

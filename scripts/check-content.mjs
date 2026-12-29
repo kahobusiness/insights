@@ -106,8 +106,9 @@ const listed = new Set()
 function visitNavigation(dir) {
   for (const item of navigation.get(dir) ?? []) {
     if (item === '---') continue
+    const excluded = item.startsWith('!')
     const spread = item.startsWith('...')
-    const name = spread ? item.slice(3) : item
+    const name = excluded ? item.slice(1) : spread ? item.slice(3) : item
     const target = posix.join(dir, name)
     if (
       !target.startsWith(dir.split('/')[0] + '/') ||
@@ -116,6 +117,7 @@ function visitNavigation(dir) {
       errors.push(dir + '/meta.json unknown ' + item)
       continue
     }
+    if (excluded) continue
     if (listed.has(target)) {
       errors.push(dir + '/meta.json duplicate ' + name)
       continue
@@ -128,12 +130,17 @@ for (const lang of ['en', 'zh']) {
   visitNavigation(lang)
   // The photo channel has its own navigation outside the blog sidebar.
   const gallery = lang + '/gallery'
-  if (documents.has(gallery) && navigation.has(gallery)) {
+  const albums = lang + '/albums'
+  if (documents.has(gallery) && navigation.has(albums)) {
     listed.add(gallery)
-    visitNavigation(gallery)
+    listed.add(albums)
+    visitNavigation(albums)
   }
 }
 for (const [dir, items] of navigation) {
+  // Studio saves both file and folder positions using their extensionless name.
+  if (documents.has(dir))
+    errors.push(dir + '.mdx and ' + dir + '/ share a Studio navigation key')
   const other = dir.startsWith('en') ? 'zh' : 'en'
   const siblingDir = other + dir.slice(2)
   if (!isDeepStrictEqual(featured.get(dir), featured.get(siblingDir)))

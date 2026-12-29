@@ -34,7 +34,7 @@ Use Node.js 24 and the pnpm version pinned in package.json. Keep pnpm-lock.yaml 
 - Set `firstPublishedAt` separately for each translation on first publication. Omit it for drafts and unfinished placeholders. Historical release dates were backfilled from the first substantive version on `main`, following renames and skipping translation placeholders. Builds do not require Git history.
 - The homepage sorts public articles by `publishedAt`. The first three use cards with an optional `cover` image. The archive shows ten articles per page.
 - To feature a series, add `"featured": { "cover": "/home/example.webp", "description": "Series summary" }` to both series directories’ `meta.json` files. Store images under `public/`. Localize the summary and optional `featured.title` override. Match the cover and `featured.tone` across languages. Supported tones are `ink` (default), `green`, `paper` and `blue`. Cards follow the Fumadocs tree order, count only direct public articles and link to the first one.
-- Maintain photo order, layouts, covers and bilingual captions in `lib/gallery.ts`. The homepage and both locales share the photos. Keep the album order in the two `gallery/meta.json` files in sync.
+- Maintain photo order, layouts, covers and bilingual captions in `lib/gallery.ts`. The homepage and both locales share the photos. Keep the album order in the two `albums/meta.json` files in sync. Studio needs distinct names for `gallery.mdx` and `albums/`. Album URLs stay under `/gallery/` via `lib/content-path.mjs`.
 
 ## Automated checks
 
@@ -171,3 +171,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
